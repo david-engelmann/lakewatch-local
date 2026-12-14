@@ -21,6 +21,9 @@ fn top_level_help_and_version_document_exit_codes() {
     assert!(stdout.contains("compile-sigma"));
     assert!(stdout.contains("coverage"));
     assert!(stdout.contains("replay-investigation"));
+    assert!(stdout.contains("init"));
+    assert!(stdout.contains("export-cli"));
+    assert!(stdout.contains("completions"));
     assert!(stdout.contains("Exit codes:"));
     assert!(stdout.contains("0  Success"));
     assert!(stdout.contains("1  Validation, rule test, or runtime error"));
@@ -29,7 +32,7 @@ fn top_level_help_and_version_document_exit_codes() {
     let ver = Command::new(bin_path()).arg("--version").output().unwrap();
     assert!(ver.status.success());
     let ver_out = String::from_utf8_lossy(&ver.stdout);
-    assert!(ver_out.contains("lakewatch-local 0.1.0"));
+    assert!(ver_out.contains("lakewatch-local 0.2.0"));
 }
 
 #[test]
@@ -42,6 +45,9 @@ fn every_subcommand_help_succeeds() {
         "compile-sigma",
         "coverage",
         "replay-investigation",
+        "init",
+        "export-cli",
+        "completions",
     ] {
         let out = Command::new(bin_path())
             .args([sub, "--help"])
@@ -187,4 +193,214 @@ fn cli_test_pack_and_coverage_subcommands_run_cleanly() {
     assert_eq!(test_json["total_rules"], 12);
     assert_eq!(test_json["passed"], 12);
     assert_eq!(test_json["results"].as_array().unwrap().len(), 12);
+}
+
+#[test]
+fn cli_v02_features_init_export_completions_sarif_presets_atlas_and_compiler_flag() {
+    let tmp = tempfile::TempDir::new().unwrap();
+    let starter = tmp.path().join("my-pack");
+
+    // 1. `init` + `test --pack`
+    let init_out = Command::new(bin_path())
+        .args([
+            "init",
+            "--dir",
+            starter.to_str().unwrap(),
+            "--name",
+            "My Starter",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        init_out.status.success(),
+        "init failed: {}",
+        String::from_utf8_lossy(&init_out.stderr)
+    );
+    let init_test = Command::new(bin_path())
+        .args([
+            "test",
+            "--pack",
+            starter.to_str().unwrap(),
+            "--now",
+            "2026-12-10T12:00:00Z",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        init_test.status.success(),
+        "starter pack test failed: {}",
+        String::from_utf8_lossy(&init_test.stderr)
+    );
+    assert!(String::from_utf8_lossy(&init_test.stdout).contains("All 1 rules passed"));
+
+    // 2. `export-cli` for parser and rule
+    let exp_parser = Command::new(bin_path())
+        .args([
+            "export-cli",
+            "--parser",
+            starter
+                .join("parsers/my_starter_events.yaml")
+                .to_str()
+                .unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(exp_parser.status.success());
+    let exp_parser_json: serde_json::Value = serde_json::from_slice(&exp_parser.stdout).unwrap();
+    assert_eq!(exp_parser_json["parser_name"], "my_starter_events");
+    assert!(exp_parser_json["spec"].as_str().unwrap().contains("time:"));
+
+    let exp_rule = Command::new(bin_path())
+        .args([
+            "export-cli",
+            "--rule",
+            starter
+                .join("rules/sample_deny_spike.yaml")
+                .to_str()
+                .unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(exp_rule.status.success());
+    let exp_rule_json: serde_json::Value = serde_json::from_slice(&exp_rule.stdout).unwrap();
+    assert_eq!(exp_rule_json["name"], "sample_deny_spike");
+    assert_eq!(exp_rule_json["fidelity"], "HIGH");
+
+    // 3. `completions zsh`
+    let comp = Command::new(bin_path())
+        .args(["completions", "zsh"])
+        .output()
+        .unwrap();
+    assert!(comp.status.success());
+    assert!(String::from_utf8_lossy(&comp.stdout).contains("#compdef lakewatch-local"));
+
+    // 4. `parse` starter fixture -> `run --format sarif`
+    let pack = repo_root().join("packs/agent-security");
+    let parsed_parquet = tmp.path().join("starter.parquet");
+    let parse_starter = Command::new(bin_path())
+        .args([
+            "parse",
+            "--parser",
+            starter
+                .join("parsers/my_starter_events.yaml")
+                .to_str()
+                .unwrap(),
+            "--input",
+            starter
+                .join("fixtures/sample_deny_spike_positive.jsonl")
+                .to_str()
+                .unwrap(),
+            "--out",
+            parsed_parquet.to_str().unwrap(),
+            "--fail-on-unmatched",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        parse_starter.status.success(),
+        "parse starter failed: {}",
+        String::from_utf8_lossy(&parse_starter.stderr)
+    );
+
+    let sarif_path = tmp.path().join("alerts.sarif");
+    let run_sarif = Command::new(bin_path())
+        .args([
+            "run",
+            "--rules",
+            starter
+                .join("rules/sample_deny_spike.yaml")
+                .to_str()
+                .unwrap(),
+            "--table",
+            &format!("unified_traces={}", parsed_parquet.display()),
+            "--now",
+            "2026-12-10T12:00:00Z",
+            "--format",
+            "sarif",
+            "--out",
+            sarif_path.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        run_sarif.status.success(),
+        "run sarif failed: {}",
+        String::from_utf8_lossy(&run_sarif.stderr)
+    );
+    let sarif: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&sarif_path).unwrap()).unwrap();
+    assert_eq!(sarif["version"], "2.1.0");
+    assert_eq!(sarif["runs"][0]["results"].as_array().unwrap().len(), 1);
+
+    // 5. `compile-sigma` with `--profile unity-gateway` and batch directory output
+    let sigma_src_dir = tmp.path().join("sigma_src");
+    let sigma_out_dir = tmp.path().join("sigma_out");
+    std::fs::create_dir_all(&sigma_src_dir).unwrap();
+    std::fs::write(
+        sigma_src_dir.join("ps_encoded.yml"),
+        "title: Encoded Tool Arg\ndetection:\n  sel:\n    CommandLine|windash|contains: -enc\n    User: bot@example.test\n  condition: sel\n",
+    )
+    .unwrap();
+    let sigma_batch = Command::new(bin_path())
+        .args([
+            "compile-sigma",
+            "--input",
+            sigma_src_dir.to_str().unwrap(),
+            "--profile",
+            "unity-gateway",
+            "--out",
+            sigma_out_dir.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        sigma_batch.status.success(),
+        "batch compile-sigma failed: {}",
+        String::from_utf8_lossy(&sigma_batch.stderr)
+    );
+    let compiled_file =
+        std::fs::read_to_string(sigma_out_dir.join("encoded_tool_arg.yaml")).unwrap();
+    assert!(compiled_file.contains("tool_args"));
+    assert!(compiled_file.contains("principal_email"));
+
+    // 6. `coverage --format atlas-navigator-json`
+    let atlas_nav = Command::new(bin_path())
+        .args([
+            "coverage",
+            "--rules",
+            pack.join("rules").to_str().unwrap(),
+            "--format",
+            "atlas-navigator-json",
+        ])
+        .output()
+        .unwrap();
+    assert!(atlas_nav.status.success());
+    let atlas_json: serde_json::Value = serde_json::from_slice(&atlas_nav.stdout).unwrap();
+    assert_eq!(atlas_json["domain"], "mitre-atlas");
+    assert!(!atlas_json["techniques"].as_array().unwrap().is_empty());
+
+    // 7. `--pipe-compiler` flag behavior
+    let pipesql_check = Command::new(bin_path())
+        .args([
+            "validate",
+            "--rules",
+            starter
+                .join("rules/sample_deny_spike.yaml")
+                .to_str()
+                .unwrap(),
+            "--pipe-compiler",
+            "pipesql",
+        ])
+        .output()
+        .unwrap();
+    if cfg!(feature = "pipesql") {
+        assert!(
+            pipesql_check.status.success(),
+            "pipesql validate failed: {}",
+            String::from_utf8_lossy(&pipesql_check.stderr)
+        );
+    } else {
+        assert_eq!(pipesql_check.status.code(), Some(1));
+        assert!(String::from_utf8_lossy(&pipesql_check.stderr).contains("--features pipesql"));
+    }
 }

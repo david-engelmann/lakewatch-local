@@ -1,21 +1,29 @@
 use chrono::{DateTime, Utc};
-use clap::{Parser, Subcommand};
+use clap::{CommandFactory, Parser, Subcommand};
+use clap_complete::Shell;
 use lw_attack::{
-    analyze_rule_dir, analyze_rules, render_json, render_markdown, render_navigator_json,
-    validate_technique_ids, RuleInput,
+    analyze_rule_dir, analyze_rules, render_atlas_navigator_json, render_json, render_markdown,
+    render_navigator_json, validate_technique_ids, RuleInput,
 };
+#[cfg(feature = "pipesql")]
+use lw_engine::PipesqlCoreCompiler;
 use lw_engine::{
-    load_rule_file, load_rules_from_dir, parse_duration_str, replay_investigation,
+    load_rule_file, load_rules_from_dir, parse_duration_str, render_sarif, replay_investigation,
     validate_rule_query, Alert, BuiltinPipeSqlCompiler, DetectionEngine, DetectionRule,
+    PipeSqlCompiler,
 };
 use lw_parser::{
     load_parser_file, write_parsed_jsonl, write_parsed_parquet, ParserPipeline, ParserSpec,
 };
-use lw_sigma::{compile_sigma_file, CompileMode, CompileOptions};
+use lw_sigma::{
+    compile_sigma_dir, compile_sigma_file, load_field_map_file, CompileMode, CompileOptions,
+    FieldMapPreset,
+};
 use serde::Deserialize;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use std::sync::Arc;
 use std::time::Instant;
 
 #[derive(Parser)]
@@ -61,7 +69,13 @@ enum Commands {
         /// Deterministic UTC timestamp override for TIMERANGE_NOW() in RFC3339 format.
         #[arg(long, value_name = "RFC3339")]
         now: Option<String>,
-        /// Optional output path for emitted alerts (.jsonl or .json); defaults to stdout JSONL.
+        /// Output format: jsonl, json, or sarif (defaults from --out extension, else jsonl).
+        #[arg(long, value_name = "FORMAT")]
+        format: Option<String>,
+        /// Pipe SQL compiler backend: builtin or pipesql (requires `--features pipesql`).
+        #[arg(long, default_value = "builtin", value_name = "COMPILER")]
+        pipe_compiler: String,
+        /// Optional output path for emitted alerts (.jsonl, .json, or .sarif); defaults to stdout.
         #[arg(long, value_name = "PATH")]
         out: Option<PathBuf>,
     },
@@ -73,6 +87,9 @@ enum Commands {
         /// Detection rule YAML file or directory to validate.
         #[arg(long, value_name = "PATH")]
         rules: Option<PathBuf>,
+        /// Pipe SQL compiler backend: builtin or pipesql (requires `--features pipesql`).
+        #[arg(long, default_value = "builtin", value_name = "COMPILER")]
+        pipe_compiler: String,
         /// Emit machine-readable JSON validation summary.
         #[arg(long)]
         json: bool,
@@ -85,13 +102,16 @@ enum Commands {
         /// Optional RFC3339 timestamp override for TIMERANGE_NOW().
         #[arg(long, value_name = "RFC3339")]
         now: Option<String>,
+        /// Pipe SQL compiler backend: builtin or pipesql (requires `--features pipesql`).
+        #[arg(long, default_value = "builtin", value_name = "COMPILER")]
+        pipe_compiler: String,
         /// Emit machine-readable JSON test report.
         #[arg(long)]
         json: bool,
     },
-    /// Compile a Sigma YAML detection rule into Lakewatch SQL or Pipe Syntax YAML.
+    /// Compile Sigma YAML rule(s) into Lakewatch SQL or Pipe Syntax YAML.
     CompileSigma {
-        /// Path to the input Sigma YAML rule file.
+        /// Path to an input Sigma YAML rule file or directory of Sigma rule files.
         #[arg(long, value_name = "PATH")]
         input: PathBuf,
         /// Target Lakewatch rule mode: streaming, scheduled-sql, or scheduled-pipe.
@@ -103,7 +123,13 @@ enum Commands {
         /// Optional lookback window in minutes (defaults to Sigma detection.timeframe or 15m).
         #[arg(long, value_name = "MINUTES")]
         lookback: Option<u64>,
-        /// Optional output YAML file path; prints to stdout when omitted.
+        /// Built-in Sigma field-mapping preset: identity, unity-gateway, or ocsf.
+        #[arg(long, default_value = "identity", value_name = "PROFILE")]
+        profile: String,
+        /// Optional YAML/JSON custom field-mapping file merged on top of `--profile`.
+        #[arg(long, value_name = "PATH")]
+        field_map: Option<PathBuf>,
+        /// Optional output YAML file (or directory when `--input` is a directory); defaults to stdout.
         #[arg(long, value_name = "PATH")]
         out: Option<PathBuf>,
     },
@@ -112,7 +138,7 @@ enum Commands {
         /// Path to a directory of Lakewatch detection rule YAML files.
         #[arg(long, value_name = "PATH")]
         rules: PathBuf,
-        /// Output format: markdown, navigator-json, or json.
+        /// Output format: markdown, navigator-json, atlas-navigator-json, or json.
         #[arg(long, default_value = "markdown", value_name = "FORMAT")]
         format: String,
         /// Optional output file path; prints to stdout when omitted.
@@ -130,6 +156,33 @@ enum Commands {
         /// Optional output JSON file path; prints to stdout when omitted.
         #[arg(long, value_name = "PATH")]
         out: Option<PathBuf>,
+    },
+    /// Scaffold a starter Detection-as-Code pack (parser, rule, and positive/negative fixtures).
+    Init {
+        /// Target directory to initialize.
+        #[arg(long, default_value = ".", value_name = "PATH")]
+        dir: PathBuf,
+        /// Optional pack name (defaults to directory basename or `starter-pack`).
+        #[arg(long, value_name = "NAME")]
+        name: Option<String>,
+    },
+    /// Export a Lakewatch parser or rule YAML into Databricks CLI (`databricks lakewatch`) JSON payload.
+    ExportCli {
+        /// Path to a Lakewatch parser YAML file to export.
+        #[arg(long, value_name = "PATH")]
+        parser: Option<PathBuf>,
+        /// Path to a Lakewatch rule YAML file to export.
+        #[arg(long, value_name = "PATH")]
+        rule: Option<PathBuf>,
+        /// Optional output JSON file path; prints to stdout when omitted.
+        #[arg(long, value_name = "PATH")]
+        out: Option<PathBuf>,
+    },
+    /// Generate shell completion scripts (bash, zsh, fish, powershell, elvish).
+    Completions {
+        /// Target shell.
+        #[arg(value_enum)]
+        shell: Shell,
     },
 }
 
@@ -182,27 +235,65 @@ async fn run_cli(cli: Cli) -> Result<(), String> {
             tables,
             lookups,
             now,
+            format,
+            pipe_compiler,
             out,
-        } => cmd_run(&rules, &tables, &lookups, now.as_deref(), out.as_deref()).await,
+        } => {
+            cmd_run(
+                &rules,
+                &tables,
+                &lookups,
+                now.as_deref(),
+                format.as_deref(),
+                &pipe_compiler,
+                out.as_deref(),
+            )
+            .await
+        }
         Commands::Validate {
             parser,
             rules,
+            pipe_compiler,
             json,
-        } => cmd_validate(&parser, rules.as_deref(), json),
-        Commands::Test { pack, now, json } => cmd_test(&pack, now.as_deref(), json).await,
+        } => cmd_validate(&parser, rules.as_deref(), &pipe_compiler, json),
+        Commands::Test {
+            pack,
+            now,
+            pipe_compiler,
+            json,
+        } => cmd_test(&pack, now.as_deref(), &pipe_compiler, json).await,
         Commands::CompileSigma {
             input,
             mode,
             table,
             lookback,
+            profile,
+            field_map,
             out,
-        } => cmd_compile_sigma(&input, &mode, &table, lookback, out.as_deref()),
+        } => cmd_compile_sigma(
+            &input,
+            &mode,
+            &table,
+            lookback,
+            &profile,
+            field_map.as_deref(),
+            out.as_deref(),
+        ),
         Commands::Coverage { rules, format, out } => cmd_coverage(&rules, &format, out.as_deref()),
         Commands::ReplayInvestigation {
             alerts,
             window,
             out,
         } => cmd_replay_investigation(&alerts, &window, out.as_deref()),
+        Commands::Init { dir, name } => cmd_init(&dir, name.as_deref()),
+        Commands::ExportCli { parser, rule, out } => {
+            cmd_export_cli(parser.as_deref(), rule.as_deref(), out.as_deref())
+        }
+        Commands::Completions { shell } => {
+            let mut cmd = Cli::command();
+            clap_complete::generate(shell, &mut cmd, "lakewatch-local", &mut std::io::stdout());
+            Ok(())
+        }
     }
 }
 
@@ -260,15 +351,41 @@ fn cmd_parse(
     Ok(())
 }
 
+fn resolve_pipe_compiler(choice: &str) -> Result<Arc<dyn PipeSqlCompiler>, String> {
+    match choice.trim().to_ascii_lowercase().as_str() {
+        "builtin" => Ok(Arc::new(BuiltinPipeSqlCompiler)),
+        "pipesql" => {
+            #[cfg(feature = "pipesql")]
+            {
+                Ok(Arc::new(PipesqlCoreCompiler))
+            }
+            #[cfg(not(feature = "pipesql"))]
+            {
+                Err(
+                    "pipe compiler 'pipesql' requires building with `--features pipesql`"
+                        .to_string(),
+                )
+            }
+        }
+        other => Err(format!(
+            "unsupported --pipe-compiler '{other}' (expected builtin or pipesql)"
+        )),
+    }
+}
+
 async fn cmd_run(
     rules_path: &Path,
     tables: &[String],
     lookups: &[String],
     now: Option<&str>,
+    format: Option<&str>,
+    pipe_compiler: &str,
     out: Option<&Path>,
 ) -> Result<(), String> {
     let now_dt = parse_now(now)?;
-    let engine = DetectionEngine::new(now_dt);
+    let compiler = resolve_pipe_compiler(pipe_compiler)?;
+    let alert_format = resolve_alerts_format(format, out)?;
+    let engine = DetectionEngine::with_compiler(now_dt, compiler);
 
     for spec in tables {
         let (name, path) = split_kv(spec, "--table")?;
@@ -291,8 +408,9 @@ async fn cmd_run(
         .await
         .map_err(|e| e.to_string())?;
 
+    let rendered = format_alerts(&alerts, alert_format)?;
     if let Some(out_path) = out {
-        write_alerts_output(&alerts, out_path)?;
+        write_text_file(out_path, &rendered)?;
         eprintln!(
             "executed {} rules -> {} alert(s) written to {}",
             rules.len(),
@@ -300,12 +418,7 @@ async fn cmd_run(
             out_path.display()
         );
     } else {
-        for alert in &alerts {
-            println!(
-                "{}",
-                serde_json::to_string(alert).map_err(|e| e.to_string())?
-            );
-        }
+        print!("{rendered}");
         eprintln!(
             "executed {} rules -> {} alert(s)",
             rules.len(),
@@ -319,11 +432,13 @@ async fn cmd_run(
 fn cmd_validate(
     parser_paths: &[PathBuf],
     rules_path: Option<&Path>,
+    pipe_compiler: &str,
     json: bool,
 ) -> Result<(), String> {
     if parser_paths.is_empty() && rules_path.is_none() {
         return Err("provide at least one `--parser PATH` or `--rules PATH`".to_string());
     }
+    let compiler = resolve_pipe_compiler(pipe_compiler)?;
 
     let mut validated_parsers = Vec::new();
     for path in parser_paths {
@@ -346,10 +461,9 @@ fn cmd_validate(
     let mut validated_rules = Vec::new();
     if let Some(r_path) = rules_path {
         let rules = load_rules_any(r_path)?;
-        let compiler = BuiltinPipeSqlCompiler;
         let mut rule_inputs = Vec::with_capacity(rules.len());
         for rule in &rules {
-            validate_rule_query(rule, &compiler)
+            validate_rule_query(rule, compiler.as_ref())
                 .map_err(|e| format!("rule '{}': {e}", rule.name))?;
             rule_inputs.push(rule_to_input(rule));
             validated_rules.push(serde_json::json!({
@@ -396,8 +510,14 @@ fn rule_to_input(r: &DetectionRule) -> RuleInput {
     }
 }
 
-async fn cmd_test(pack_dir: &Path, now_override: Option<&str>, json: bool) -> Result<(), String> {
+async fn cmd_test(
+    pack_dir: &Path,
+    now_override: Option<&str>,
+    pipe_compiler: &str,
+    json: bool,
+) -> Result<(), String> {
     let suite_start = Instant::now();
+    let compiler = resolve_pipe_compiler(pipe_compiler)?;
     let LoadedPack {
         manifest,
         parsers,
@@ -451,6 +571,15 @@ async fn cmd_test(pack_dir: &Path, now_override: Option<&str>, json: bool) -> Re
         );
     }
 
+    let fixture_ctx = FixtureRunCtx {
+        pipeline: &pipeline,
+        primary_parser,
+        table_name: &manifest.table,
+        lookups: &lookups,
+        now_dt,
+        compiler: &compiler,
+    };
+
     for (rule_path, rule) in rule_files.iter().zip(rules.iter()) {
         let rule_start = Instant::now();
         let stem = rule_path
@@ -478,27 +607,8 @@ async fn cmd_test(pack_dir: &Path, now_override: Option<&str>, json: bool) -> Re
             continue;
         }
 
-        let pos_alerts = run_fixture_for_rule(
-            &pipeline,
-            primary_parser,
-            &manifest.table,
-            &lookups,
-            now_dt,
-            rule,
-            &pos_path,
-        )
-        .await?;
-
-        let neg_alerts = run_fixture_for_rule(
-            &pipeline,
-            primary_parser,
-            &manifest.table,
-            &lookups,
-            now_dt,
-            rule,
-            &neg_path,
-        )
-        .await?;
+        let pos_alerts = run_fixture_for_rule(&fixture_ctx, rule, &pos_path).await?;
+        let neg_alerts = run_fixture_for_rule(&fixture_ctx, rule, &neg_path).await?;
 
         let elapsed_ms = rule_start.elapsed().as_secs_f64() * 1000.0;
         let pos_ok = !pos_alerts.is_empty();
@@ -580,18 +690,25 @@ async fn cmd_test(pack_dir: &Path, now_override: Option<&str>, json: bool) -> Re
     Ok(())
 }
 
-async fn run_fixture_for_rule(
-    pipeline: &ParserPipeline,
-    primary_parser: &ParserSpec,
-    table_name: &str,
-    lookups: &[(String, PathBuf)],
+struct FixtureRunCtx<'a> {
+    pipeline: &'a ParserPipeline,
+    primary_parser: &'a ParserSpec,
+    table_name: &'a str,
+    lookups: &'a [(String, PathBuf)],
     now_dt: DateTime<Utc>,
+    compiler: &'a Arc<dyn PipeSqlCompiler>,
+}
+
+async fn run_fixture_for_rule(
+    ctx: &FixtureRunCtx<'_>,
     rule: &DetectionRule,
     fixture_path: &Path,
 ) -> Result<Vec<Alert>, String> {
-    let report = pipeline
-        .parse_jsonl_file(fixture_path)
-        .map_err(|e| format!("failed to parse {}: {e}", fixture_path.display()))?;
+    let report = ctx.pipeline.parse_jsonl_str(
+        &std::fs::read_to_string(fixture_path)
+            .map_err(|e| format!("failed to read {}: {e}", fixture_path.display()))?,
+        &fixture_path.display().to_string(),
+    );
 
     if report.unmatched_count > 0 {
         return Err(format!(
@@ -606,11 +723,11 @@ async fn run_fixture_for_rule(
         ));
     }
 
-    let engine = DetectionEngine::new(now_dt);
+    let engine = DetectionEngine::with_compiler(ctx.now_dt, Arc::clone(ctx.compiler));
     engine
-        .register_parsed_rows(table_name, primary_parser, &report.matched_rows)
+        .register_parsed_rows(ctx.table_name, ctx.primary_parser, &report.matched_rows)
         .map_err(|e| e.to_string())?;
-    for (name, path) in lookups {
+    for (name, path) in ctx.lookups {
         engine
             .register_lookup_path(name, path)
             .map_err(|e| e.to_string())?;
@@ -682,23 +799,54 @@ fn cmd_compile_sigma(
     mode: &str,
     table: &str,
     lookback: Option<u64>,
+    profile: &str,
+    field_map_path: Option<&Path>,
     out: Option<&Path>,
 ) -> Result<(), String> {
     let compile_mode = CompileMode::from_cli_str(mode).map_err(|e| e.to_string())?;
+    let preset = FieldMapPreset::from_cli_str(profile).map_err(|e| e.to_string())?;
+    let mut field_map = preset.default_mapping();
+    if let Some(map_path) = field_map_path {
+        let custom = load_field_map_file(map_path).map_err(|e| e.to_string())?;
+        field_map.extend(custom);
+    }
+
     let opts = CompileOptions {
         mode: compile_mode,
         table: table.to_string(),
         lookback_minutes: lookback,
+        field_map,
     };
-    let yaml = compile_sigma_file(input, &opts).map_err(|e| e.to_string())?;
 
-    if let Some(out_path) = out {
-        if let Some(parent) = out_path.parent() {
-            if !parent.as_os_str().is_empty() {
-                std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+    if input.is_dir() {
+        let compiled = compile_sigma_dir(input, &opts).map_err(|e| e.to_string())?;
+        if let Some(out_dir) = out {
+            std::fs::create_dir_all(out_dir).map_err(|e| e.to_string())?;
+            for (_, rule) in &compiled {
+                let target = out_dir.join(format!("{}.yaml", rule.name));
+                let yaml = serde_saphyr::to_string(rule).map_err(|e| e.to_string())?;
+                std::fs::write(&target, &yaml).map_err(|e| e.to_string())?;
+            }
+            println!(
+                "compiled {} Sigma rule(s) -> {}",
+                compiled.len(),
+                out_dir.display()
+            );
+        } else {
+            for (idx, (_, rule)) in compiled.iter().enumerate() {
+                if idx > 0 {
+                    println!("---");
+                }
+                let yaml = serde_saphyr::to_string(rule).map_err(|e| e.to_string())?;
+                print!("{yaml}");
             }
         }
-        std::fs::write(out_path, &yaml).map_err(|e| e.to_string())?;
+        return Ok(());
+    }
+
+    let yaml = compile_sigma_file(input, &opts).map_err(|e| e.to_string())?;
+    if let Some(out_path) = out {
+        write_text_file(out_path, &yaml)?;
         println!("compiled Sigma rule -> {}", out_path.display());
     } else {
         print!("{yaml}");
@@ -713,21 +861,19 @@ fn cmd_coverage(rules_dir: &Path, format: &str, out: Option<&Path>) -> Result<()
         "navigator-json" | "navigator" => {
             render_navigator_json(&report).map_err(|e| e.to_string())?
         }
+        "atlas-navigator-json" | "atlas-navigator" => {
+            render_atlas_navigator_json(&report).map_err(|e| e.to_string())?
+        }
         "json" => render_json(&report).map_err(|e| e.to_string())?,
         other => {
             return Err(format!(
-                "unsupported coverage format '{other}' (expected markdown, navigator-json, or json)"
+                "unsupported coverage format '{other}' (expected markdown, navigator-json, atlas-navigator-json, or json)"
             ));
         }
     };
 
     if let Some(out_path) = out {
-        if let Some(parent) = out_path.parent() {
-            if !parent.as_os_str().is_empty() {
-                std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
-            }
-        }
-        std::fs::write(out_path, &rendered).map_err(|e| e.to_string())?;
+        write_text_file(out_path, &rendered)?;
         println!("wrote coverage report -> {}", out_path.display());
     } else {
         println!("{rendered}");
@@ -765,18 +911,174 @@ fn cmd_replay_investigation(
     let json = serde_json::to_string_pretty(&bundle).map_err(|e| e.to_string())?;
 
     if let Some(out_path) = out {
-        if let Some(parent) = out_path.parent() {
-            if !parent.as_os_str().is_empty() {
-                std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
-            }
-        }
-        std::fs::write(out_path, &json).map_err(|e| e.to_string())?;
+        write_text_file(out_path, &json)?;
         println!(
             "correlated {} alert(s) into {} investigation(s) -> {}",
             bundle.total_alerts,
             bundle.total_investigations,
             out_path.display()
         );
+    } else {
+        println!("{json}");
+    }
+    Ok(())
+}
+
+fn cmd_init(dir: &Path, name: Option<&str>) -> Result<(), String> {
+    if dir.join("pack.yaml").exists() {
+        return Err(format!(
+            "refusing to overwrite existing pack manifest at {}",
+            dir.join("pack.yaml").display()
+        ));
+    }
+
+    let raw_name = name
+        .map(str::to_string)
+        .or_else(|| {
+            dir.file_name()
+                .and_then(|s| s.to_str())
+                .map(str::to_string)
+                .filter(|s| !s.is_empty() && s != "." && s != "..")
+        })
+        .unwrap_or_else(|| "starter-pack".to_string());
+    let parser_name = raw_name
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() {
+                c.to_ascii_lowercase()
+            } else {
+                '_'
+            }
+        })
+        .collect::<String>();
+    let parser_name = if parser_name.is_empty() {
+        "gateway_events".to_string()
+    } else {
+        format!("{}_events", parser_name.trim_matches('_'))
+    };
+
+    std::fs::create_dir_all(dir.join("parsers")).map_err(|e| e.to_string())?;
+    std::fs::create_dir_all(dir.join("rules")).map_err(|e| e.to_string())?;
+    std::fs::create_dir_all(dir.join("fixtures")).map_err(|e| e.to_string())?;
+
+    let pack_yaml = format!(
+        "name: {raw_name}\ndefault_now: \"2026-12-10T12:00:00Z\"\ntable: unified_traces\nparsers:\n  - parsers/{parser_name}.yaml\n"
+    );
+    let parser_yaml = format!(
+        "name: {parser_name}\ndescription: Starter Lakewatch parser scaffolded by `lakewatch-local init`\ntime:\n  coalesce:\n    - path: start_time\n      time_formats: [\"#rfc3339\"]\nfields:\n  - name: trace_id\n    type: STRING\n    required: true\n  - name: principal_email\n    type: STRING\n    path: principal_email\n    observables: [email]\n  - name: source_ip\n    type: STRING\n    path: source_ip\n    observables: [ip]\n  - name: policy_outcome\n    type: STRING\n    path: policy_outcome\n"
+    );
+    let rule_yaml = r#"kind: Rule
+name: sample_deny_spike
+mode: scheduled
+severity: HIGH
+fidelity: HIGH
+category: AI_AGENT_ABUSE
+objective: Execution
+mitre_attack:
+  - T1059
+mitre_atlas:
+  - AML.T0051
+mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+description: Detects repeated policy denials from the same actor within 5 minutes.
+false_positives:
+  - Authorised integration tests triggering expected policy denials
+query: |
+  FROM unified_traces
+  |> WHERE policy_outcome = 'DENY' AND time >= TIMERANGE_NOW() - INTERVAL 5 MINUTE
+  |> AGGREGATE COUNT(*) AS deny_count GROUP BY principal_email, source_ip
+  |> WHERE deny_count >= 3
+enabled: true
+"#;
+    let positive_jsonl = concat!(
+        r#"{"start_time":"2026-12-10T11:58:00Z","trace_id":"t-1","principal_email":"agent-bot@example.test","source_ip":"198.51.100.42","policy_outcome":"DENY"}"#,
+        "\n",
+        r#"{"start_time":"2026-12-10T11:58:30Z","trace_id":"t-2","principal_email":"agent-bot@example.test","source_ip":"198.51.100.42","policy_outcome":"DENY"}"#,
+        "\n",
+        r#"{"start_time":"2026-12-10T11:59:00Z","trace_id":"t-3","principal_email":"agent-bot@example.test","source_ip":"198.51.100.42","policy_outcome":"DENY"}"#,
+        "\n",
+    );
+    let negative_jsonl = concat!(
+        r#"{"start_time":"2026-12-10T11:59:00Z","trace_id":"t-ok","principal_email":"user@example.test","source_ip":"198.51.100.10","policy_outcome":"ALLOW"}"#,
+        "\n",
+    );
+
+    std::fs::write(dir.join("pack.yaml"), pack_yaml).map_err(|e| e.to_string())?;
+    std::fs::write(
+        dir.join("parsers").join(format!("{parser_name}.yaml")),
+        parser_yaml,
+    )
+    .map_err(|e| e.to_string())?;
+    std::fs::write(dir.join("rules").join("sample_deny_spike.yaml"), rule_yaml)
+        .map_err(|e| e.to_string())?;
+    std::fs::write(
+        dir.join("fixtures")
+            .join("sample_deny_spike_positive.jsonl"),
+        positive_jsonl,
+    )
+    .map_err(|e| e.to_string())?;
+    std::fs::write(
+        dir.join("fixtures")
+            .join("sample_deny_spike_negative.jsonl"),
+        negative_jsonl,
+    )
+    .map_err(|e| e.to_string())?;
+
+    println!(
+        "initialized Lakewatch detection pack '{}' at {}",
+        raw_name,
+        dir.display()
+    );
+    println!("next step: lakewatch-local test --pack {}", dir.display());
+    Ok(())
+}
+
+fn cmd_export_cli(
+    parser: Option<&Path>,
+    rule: Option<&Path>,
+    out: Option<&Path>,
+) -> Result<(), String> {
+    let payload = match (parser, rule) {
+        (Some(p_path), None) => {
+            let spec = load_parser_file(p_path).map_err(|e| e.to_string())?;
+            let raw_spec = std::fs::read_to_string(p_path).map_err(|e| e.to_string())?;
+            serde_json::json!({
+                "parser_name": spec.effective_name(),
+                "description": spec.description,
+                "spec": raw_spec,
+            })
+        }
+        (None, Some(r_path)) => {
+            let r = load_rule_file(r_path).map_err(|e| e.to_string())?;
+            validate_rule_query(&r, &BuiltinPipeSqlCompiler).map_err(|e| e.to_string())?;
+            serde_json::json!({
+                "name": r.name,
+                "mode": format!("{:?}", r.mode).to_ascii_lowercase(),
+                "severity": r.severity.to_string(),
+                "description": r.description,
+                "query": r.query,
+                "enabled": r.enabled,
+                "mitre_attack": r.mitre_attack,
+                "mitre_atlas": r.mitre_atlas,
+                "mitre_version": r.mitre_version,
+                "false_positives": r.false_positives,
+                "fidelity": r.fidelity,
+                "category": r.category,
+                "objective": r.objective,
+                "runbook": r.runbook,
+                "deduplication": r.deduplication,
+                "deduplication_time_window": r.deduplication_time_window,
+                "suppress_until_time": r.suppress_until_time,
+            })
+        }
+        _ => {
+            return Err("provide exactly one of `--parser PATH` or `--rule PATH`".to_string());
+        }
+    };
+
+    let json = serde_json::to_string_pretty(&payload).map_err(|e| e.to_string())?;
+    if let Some(out_path) = out {
+        write_text_file(out_path, &json)?;
+        println!("exported CLI JSON payload -> {}", out_path.display());
     } else {
         println!("{json}");
     }
@@ -828,28 +1130,73 @@ fn collect_yaml_files(dir: &Path) -> Result<Vec<PathBuf>, String> {
     Ok(files)
 }
 
-fn write_alerts_output(alerts: &[Alert], out_path: &Path) -> Result<(), String> {
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum AlertsOutputFormat {
+    Jsonl,
+    Json,
+    Sarif,
+}
+
+fn resolve_alerts_format(
+    format: Option<&str>,
+    out: Option<&Path>,
+) -> Result<AlertsOutputFormat, String> {
+    if let Some(fmt) = format {
+        return match fmt.trim().to_ascii_lowercase().as_str() {
+            "jsonl" | "ndjson" => Ok(AlertsOutputFormat::Jsonl),
+            "json" => Ok(AlertsOutputFormat::Json),
+            "sarif" => Ok(AlertsOutputFormat::Sarif),
+            other => Err(format!(
+                "unsupported --format '{other}' (expected jsonl, json, or sarif)"
+            )),
+        };
+    }
+    if let Some(out_path) = out {
+        let name = out_path
+            .file_name()
+            .and_then(|s| s.to_str())
+            .unwrap_or("")
+            .to_ascii_lowercase();
+        if name.ends_with(".sarif") || name.ends_with(".sarif.json") {
+            return Ok(AlertsOutputFormat::Sarif);
+        }
+        if name.ends_with(".json") {
+            return Ok(AlertsOutputFormat::Json);
+        }
+    }
+    Ok(AlertsOutputFormat::Jsonl)
+}
+
+fn format_alerts(alerts: &[Alert], format: AlertsOutputFormat) -> Result<String, String> {
+    match format {
+        AlertsOutputFormat::Jsonl => {
+            let mut lines = String::new();
+            for a in alerts {
+                lines.push_str(&serde_json::to_string(a).map_err(|e| e.to_string())?);
+                lines.push('\n');
+            }
+            Ok(lines)
+        }
+        AlertsOutputFormat::Json => {
+            let mut s = serde_json::to_string_pretty(alerts).map_err(|e| e.to_string())?;
+            s.push('\n');
+            Ok(s)
+        }
+        AlertsOutputFormat::Sarif => {
+            let mut s = render_sarif(alerts).map_err(|e| e.to_string())?;
+            s.push('\n');
+            Ok(s)
+        }
+    }
+}
+
+fn write_text_file(out_path: &Path, content: &str) -> Result<(), String> {
     if let Some(parent) = out_path.parent() {
         if !parent.as_os_str().is_empty() {
             std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
         }
     }
-    let is_json_array = out_path
-        .extension()
-        .and_then(|e| e.to_str())
-        .is_some_and(|e| e.eq_ignore_ascii_case("json"));
-    if is_json_array {
-        let json = serde_json::to_string_pretty(alerts).map_err(|e| e.to_string())?;
-        std::fs::write(out_path, json).map_err(|e| e.to_string())?;
-    } else {
-        let mut lines = String::new();
-        for a in alerts {
-            lines.push_str(&serde_json::to_string(a).map_err(|e| e.to_string())?);
-            lines.push('\n');
-        }
-        std::fs::write(out_path, lines).map_err(|e| e.to_string())?;
-    }
-    Ok(())
+    std::fs::write(out_path, content).map_err(|e| e.to_string())
 }
 
 #[cfg(test)]
@@ -868,7 +1215,7 @@ mod tests {
     #[tokio::test]
     async fn test_agent_security_pack_end_to_end() {
         let pack = pack_dir();
-        cmd_test(&pack, Some("2026-12-10T12:00:00Z"), false)
+        cmd_test(&pack, Some("2026-12-10T12:00:00Z"), "builtin", false)
             .await
             .expect("agent-security pack must pass all 12 rules");
     }
@@ -913,6 +1260,8 @@ mod tests {
                 pack.join("lookups/known_bad_cidrs.csv").display()
             )],
             Some("2026-12-10T12:00:00Z"),
+            None,
+            "builtin",
             Some(&alerts_jsonl),
         )
         .await
@@ -941,6 +1290,8 @@ mod tests {
             &pack.join("examples/sigma_agent_exfil.yaml"),
             "scheduled-pipe",
             "unified_traces",
+            None,
+            "identity",
             None,
             Some(&compiled_yaml),
         )

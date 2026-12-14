@@ -8,6 +8,7 @@
 //!     mode: CompileMode::ScheduledPipe,
 //!     table: "unified_traces".into(),
 //!     lookback_minutes: Some(5),
+//!     ..Default::default()
 //! }).unwrap();
 //! assert!(yaml.contains("TIMERANGE_NOW() - INTERVAL 5 MINUTE"));
 //! ```
@@ -16,7 +17,7 @@ use regex::Regex;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map as JsonMap, Value as YamlValue};
 use std::collections::{BTreeMap, BTreeSet};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use thiserror::Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -108,11 +109,94 @@ pub struct CompiledLakewatchRule {
     pub query: String,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum FieldMapPreset {
+    #[default]
+    Identity,
+    UnityGateway,
+    Ocsf,
+}
+
+impl FieldMapPreset {
+    pub fn from_cli_str(s: &str) -> Result<Self, SigmaError> {
+        match s.trim().to_ascii_lowercase().as_str() {
+            "identity" | "none" => Ok(Self::Identity),
+            "unity-gateway" | "unity_gateway" => Ok(Self::UnityGateway),
+            "ocsf" => Ok(Self::Ocsf),
+            other => Err(SigmaError::InvalidDetection(format!(
+                "unsupported field map preset '{other}' (expected identity, unity-gateway, or ocsf)"
+            ))),
+        }
+    }
+
+    pub fn default_mapping(&self) -> BTreeMap<String, String> {
+        let pairs: &[(&str, &str)] = match self {
+            Self::Identity => &[],
+            Self::UnityGateway => &[
+                ("User", "principal_email"),
+                ("SubjectUserName", "principal_email"),
+                ("TargetUserName", "principal_email"),
+                ("user.email", "principal_email"),
+                ("actor", "principal_email"),
+                ("SourceIp", "source_ip"),
+                ("SrcIp", "source_ip"),
+                ("src_ip", "source_ip"),
+                ("client_ip", "source_ip"),
+                ("IpAddress", "source_ip"),
+                ("DestinationIp", "dest_ip"),
+                ("DstIp", "dest_ip"),
+                ("dst_ip", "dest_ip"),
+                ("CommandLine", "tool_args"),
+                ("command_line", "tool_args"),
+                ("ProcessName", "tool_name"),
+                ("Image", "tool_name"),
+                ("EventTime", "time"),
+                ("timestamp", "time"),
+                ("Model", "model_name"),
+                ("model", "model_name"),
+                ("Prompt", "prompt_text"),
+                ("prompt", "prompt_text"),
+                ("Outcome", "policy_outcome"),
+                ("action", "policy_outcome"),
+                ("Result", "policy_outcome"),
+                ("TraceId", "trace_id"),
+            ],
+            Self::Ocsf => &[
+                ("User", "actor_user_name"),
+                ("SubjectUserName", "actor_user_name"),
+                ("SourceIp", "src_endpoint_ip"),
+                ("SrcIp", "src_endpoint_ip"),
+                ("DestinationIp", "dst_endpoint_ip"),
+                ("DstIp", "dst_endpoint_ip"),
+                ("CommandLine", "process_cmd_line"),
+                ("Image", "process_name"),
+                ("ProcessName", "process_name"),
+                ("ParentImage", "process_parent_name"),
+                ("EventTime", "time"),
+                ("timestamp", "time"),
+                ("Outcome", "disposition"),
+                ("action", "disposition"),
+            ],
+        };
+        pairs
+            .iter()
+            .map(|(k, v)| ((*k).to_string(), (*v).to_string()))
+            .collect()
+    }
+}
+
+/// Load a custom Sigma-to-Lakewatch field mapping YAML or JSON file (`{ source_field: target_field }`).
+pub fn load_field_map_file(path: &Path) -> Result<BTreeMap<String, String>, SigmaError> {
+    let raw = std::fs::read_to_string(path)?;
+    Ok(serde_saphyr::from_str(&raw)?)
+}
+
 #[derive(Debug, Clone)]
 pub struct CompileOptions {
     pub mode: CompileMode,
     pub table: String,
     pub lookback_minutes: Option<u64>,
+    pub field_map: BTreeMap<String, String>,
 }
 
 impl Default for CompileOptions {
@@ -121,8 +205,44 @@ impl Default for CompileOptions {
             mode: CompileMode::ScheduledPipe,
             table: "unified_traces".to_string(),
             lookback_minutes: None,
+            field_map: BTreeMap::new(),
         }
     }
+}
+
+/// Recursively compile all `.yml`/`.yaml` Sigma rule files in a directory into structured rules.
+pub fn compile_sigma_dir(
+    dir: &Path,
+    opts: &CompileOptions,
+) -> Result<Vec<(PathBuf, CompiledLakewatchRule)>, SigmaError> {
+    let mut files = Vec::new();
+    collect_yaml_files(dir, &mut files)?;
+    files.sort();
+    let mut compiled = Vec::with_capacity(files.len());
+    for file in files {
+        let raw = std::fs::read_to_string(&file)?;
+        let rule = compile_sigma_to_struct(&raw, opts)?;
+        compiled.push((file, rule));
+    }
+    Ok(compiled)
+}
+
+fn collect_yaml_files(dir: &Path, out: &mut Vec<PathBuf>) -> Result<(), SigmaError> {
+    for entry in std::fs::read_dir(dir)? {
+        let entry = entry?;
+        let path = entry.path();
+        if path.is_dir() {
+            collect_yaml_files(&path, out)?;
+        } else if path.is_file()
+            && path
+                .extension()
+                .and_then(|e| e.to_str())
+                .is_some_and(|e| e.eq_ignore_ascii_case("yaml") || e.eq_ignore_ascii_case("yml"))
+        {
+            out.push(path);
+        }
+    }
+    Ok(())
 }
 
 /// Compile a Sigma YAML file from disk into Lakewatch Rule YAML.
@@ -165,11 +285,18 @@ pub fn compile_sigma_to_struct(
         if key == "condition" || key == "timeframe" {
             continue;
         }
-        let sql_expr = compile_selection_value(key, val)?;
+        let sql_expr = compile_selection_value(key, val, &opts.field_map)?;
         selections.insert(key.clone(), sql_expr);
     }
 
-    let (cond_expr, agg_clause) = split_sigma_aggregation(&condition_str)?;
+    let (cond_expr, mut agg_clause) = split_sigma_aggregation(&condition_str)?;
+    if let Some(agg) = agg_clause.as_mut() {
+        for gb in &mut agg.group_by {
+            if let Some(mapped) = opts.field_map.get(gb.as_str()) {
+                *gb = mapped.clone();
+            }
+        }
+    }
     let where_sql = parse_and_compile_condition(&cond_expr, &selections)?;
 
     if agg_clause.is_some() && opts.mode == CompileMode::Streaming {
@@ -301,9 +428,13 @@ pub fn extract_mitre_tags(tags: &[String]) -> (Vec<String>, Vec<String>) {
     (attack.into_iter().collect(), atlas.into_iter().collect())
 }
 
-fn compile_selection_value(sel_name: &str, val: &YamlValue) -> Result<String, SigmaError> {
+fn compile_selection_value(
+    sel_name: &str,
+    val: &YamlValue,
+    field_map: &BTreeMap<String, String>,
+) -> Result<String, SigmaError> {
     match val {
-        YamlValue::Object(map) => compile_selection_map(sel_name, map),
+        YamlValue::Object(map) => compile_selection_map(sel_name, map, field_map),
         YamlValue::Array(items) => {
             if items.is_empty() {
                 return Err(SigmaError::InvalidDetection(format!(
@@ -313,7 +444,9 @@ fn compile_selection_value(sel_name: &str, val: &YamlValue) -> Result<String, Si
             let mut parts = Vec::new();
             for item in items {
                 match item {
-                    YamlValue::Object(m) => parts.push(compile_selection_map(sel_name, m)?),
+                    YamlValue::Object(m) => {
+                        parts.push(compile_selection_map(sel_name, m, field_map)?)
+                    }
                     YamlValue::String(kw) => {
                         parts.push(format!(
                             "LOWER(COALESCE(prompt_text, '') || ' ' || COALESCE(cli_command, '') || ' ' || COALESCE(tool_args, '')) LIKE '%{}%' ESCAPE '\\'",
@@ -342,6 +475,7 @@ fn compile_selection_value(sel_name: &str, val: &YamlValue) -> Result<String, Si
 fn compile_selection_map(
     sel_name: &str,
     map: &JsonMap<String, YamlValue>,
+    field_map: &BTreeMap<String, String>,
 ) -> Result<String, SigmaError> {
     if map.is_empty() {
         return Err(SigmaError::InvalidDetection(format!(
@@ -350,7 +484,7 @@ fn compile_selection_map(
     }
     let mut clauses = Vec::new();
     for (key_str, v) in map {
-        clauses.push(compile_field_predicate(key_str, v)?);
+        clauses.push(compile_field_predicate(key_str, v, field_map)?);
     }
     if clauses.len() == 1 {
         Ok(clauses.remove(0))
@@ -359,12 +493,20 @@ fn compile_selection_map(
     }
 }
 
-fn compile_field_predicate(field_spec: &str, val: &YamlValue) -> Result<String, SigmaError> {
+fn compile_field_predicate(
+    field_spec: &str,
+    val: &YamlValue,
+    field_map: &BTreeMap<String, String>,
+) -> Result<String, SigmaError> {
     let mut parts = field_spec.split('|');
-    let field = parts.next().unwrap_or("").trim();
-    if field.is_empty() {
+    let raw_field = parts.next().unwrap_or("").trim();
+    if raw_field.is_empty() {
         return Err(SigmaError::InvalidDetection("empty field name".into()));
     }
+    let field = field_map
+        .get(raw_field)
+        .map(String::as_str)
+        .unwrap_or(raw_field);
     let modifiers: Vec<String> = parts
         .map(|m| m.trim().to_ascii_lowercase())
         .filter(|m| !m.is_empty())
@@ -373,14 +515,7 @@ fn compile_field_predicate(field_spec: &str, val: &YamlValue) -> Result<String, 
     for m in &modifiers {
         if matches!(
             m.as_str(),
-            "base64"
-                | "base64offset"
-                | "utf16le"
-                | "utf16be"
-                | "utf16"
-                | "wide"
-                | "windash"
-                | "expand"
+            "base64offset" | "utf16le" | "utf16be" | "utf16" | "wide" | "expand"
         ) {
             return Err(SigmaError::UnsupportedFeature(format!(
                 "Sigma encoding/expansion modifier '|{m}' on field '{field}' is not supported offline"
@@ -400,6 +535,8 @@ fn compile_field_predicate(field_spec: &str, val: &YamlValue) -> Result<String, 
                 | "lte"
                 | "all"
                 | "cased"
+                | "windash"
+                | "base64"
         ) {
             return Err(SigmaError::InvalidDetection(format!(
                 "unsupported modifier '{m}' on field '{field}'"
@@ -409,6 +546,8 @@ fn compile_field_predicate(field_spec: &str, val: &YamlValue) -> Result<String, 
 
     let require_all = modifiers.iter().any(|m| m == "all");
     let cased = modifiers.iter().any(|m| m == "cased");
+    let use_windash = modifiers.iter().any(|m| m == "windash");
+    let use_base64 = modifiers.iter().any(|m| m == "base64");
     let mode_mod = modifiers
         .iter()
         .find(|m| {
@@ -440,7 +579,35 @@ fn compile_field_predicate(field_spec: &str, val: &YamlValue) -> Result<String, 
 
     let mut compiled_vals = Vec::with_capacity(values.len());
     for v in values {
-        compiled_vals.push(compile_single_value(field, mode_mod, cased, v)?);
+        if (use_windash || use_base64) && v.is_string() {
+            let s = v.as_str().unwrap_or_default();
+            let expanded = if use_windash {
+                expand_windash_variants(s)
+            } else {
+                vec![s.to_string()]
+            };
+            let transformed: Vec<String> = if use_base64 {
+                expanded
+                    .into_iter()
+                    .map(|item| encode_base64(item.as_bytes()))
+                    .collect()
+            } else {
+                expanded
+            };
+            let eff_cased = cased || use_base64;
+            let mut variant_exprs = Vec::with_capacity(transformed.len());
+            for item in transformed {
+                let y = YamlValue::String(item);
+                variant_exprs.push(compile_single_value(field, mode_mod, eff_cased, &y)?);
+            }
+            if variant_exprs.len() == 1 {
+                compiled_vals.push(variant_exprs.remove(0));
+            } else {
+                compiled_vals.push(format!("({})", variant_exprs.join(" OR ")));
+            }
+        } else {
+            compiled_vals.push(compile_single_value(field, mode_mod, cased, v)?);
+        }
     }
 
     if compiled_vals.len() == 1 {
@@ -449,6 +616,54 @@ fn compile_field_predicate(field_spec: &str, val: &YamlValue) -> Result<String, 
         let joiner = if require_all { " AND " } else { " OR " };
         Ok(format!("({})", compiled_vals.join(joiner)))
     }
+}
+
+fn expand_windash_variants(input: &str) -> Vec<String> {
+    let mut dash_form = String::with_capacity(input.len());
+    let mut slash_form = String::with_capacity(input.len());
+    let chars: Vec<char> = input.chars().collect();
+    for (idx, &ch) in chars.iter().enumerate() {
+        let at_flag_boundary = idx == 0 || chars[idx - 1].is_whitespace();
+        let next_is_flag = chars
+            .get(idx + 1)
+            .is_some_and(|n| n.is_ascii_alphanumeric() || *n == '?');
+        if at_flag_boundary && next_is_flag && (ch == '-' || ch == '/') {
+            dash_form.push('-');
+            slash_form.push('/');
+        } else {
+            dash_form.push(ch);
+            slash_form.push(ch);
+        }
+    }
+    if dash_form == slash_form {
+        vec![dash_form]
+    } else {
+        vec![dash_form, slash_form]
+    }
+}
+
+fn encode_base64(bytes: &[u8]) -> String {
+    const ALPHABET: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::with_capacity(bytes.len().div_ceil(3) * 4);
+    for chunk in bytes.chunks(3) {
+        let b0 = chunk[0] as u32;
+        let b1 = chunk.get(1).copied().unwrap_or(0) as u32;
+        let b2 = chunk.get(2).copied().unwrap_or(0) as u32;
+        let triple = (b0 << 16) | (b1 << 8) | b2;
+        out.push(ALPHABET[((triple >> 18) & 0x3f) as usize] as char);
+        out.push(ALPHABET[((triple >> 12) & 0x3f) as usize] as char);
+        out.push(if chunk.len() > 1 {
+            ALPHABET[((triple >> 6) & 0x3f) as usize] as char
+        } else {
+            '='
+        });
+        out.push(if chunk.len() > 2 {
+            ALPHABET[(triple & 0x3f) as usize] as char
+        } else {
+            '='
+        });
+    }
+    out
 }
 
 fn compile_single_value(
@@ -965,6 +1180,7 @@ detection:
                 mode: CompileMode::ScheduledPipe,
                 table: "unified_traces".into(),
                 lookback_minutes: Some(15),
+                ..Default::default()
             },
         )
         .unwrap();
@@ -1008,6 +1224,7 @@ detection:
                 mode: CompileMode::ScheduledSql,
                 table: "unified_traces".into(),
                 lookback_minutes: Some(5),
+                ..Default::default()
             },
         )
         .unwrap();
@@ -1041,6 +1258,7 @@ detection:
                 mode: CompileMode::Streaming,
                 table: "unified_traces".into(),
                 lookback_minutes: None,
+                ..Default::default()
             },
         )
         .unwrap();
@@ -1106,11 +1324,11 @@ detection:
         let bad_mod = "title: Unknown Mod\ndetection:\n  sel:\n    tool_name|bogus_mod: x\n  condition: sel\n";
         assert!(compile_sigma_yaml(bad_mod, &CompileOptions::default()).is_err());
 
-        let base64_mod = "title: Base64 Mod\ndetection:\n  sel:\n    tool_args|base64: secret\n  condition: sel\n";
-        assert!(matches!(
-            compile_sigma_yaml(base64_mod, &CompileOptions::default()),
-            Err(SigmaError::UnsupportedFeature(_))
-        ));
+        let base64_mod = "title: Base64 Mod\ndetection:\n  sel:\n    tool_args|base64|contains: secret\n  condition: sel\n";
+        let compiled_b64 = compile_sigma_to_struct(base64_mod, &CompileOptions::default()).unwrap();
+        assert!(compiled_b64
+            .query
+            .contains("tool_args LIKE '%c2VjcmV0%' ESCAPE '\\'"));
 
         let corr_rule = "title: Correlation Rule\ncorrelation:\n  type: event_count\n  rules: [a, b]\ndetection:\n  sel:\n    a: b\n  condition: sel\n";
         assert!(matches!(
@@ -1154,6 +1372,7 @@ detection:
                 mode: CompileMode::ScheduledSql,
                 table: "audit".into(),
                 lookback_minutes: None,
+                ..Default::default()
             },
         )
         .unwrap();
@@ -1186,6 +1405,7 @@ detection:
                 mode: CompileMode::Streaming,
                 table: "proc".into(),
                 lookback_minutes: None,
+                ..Default::default()
             },
         )
         .unwrap();
@@ -1216,6 +1436,7 @@ detection:
                 mode: CompileMode::Streaming,
                 table: "events".into(),
                 lookback_minutes: None,
+                ..Default::default()
             },
         )
         .unwrap();
@@ -1229,14 +1450,7 @@ detection:
 
     #[test]
     fn rejects_unsupported_modifiers_and_streaming_aggregations() {
-        for modifier in [
-            "windash",
-            "utf16",
-            "utf16le",
-            "wide",
-            "base64offset",
-            "expand",
-        ] {
+        for modifier in ["utf16", "utf16le", "wide", "base64offset", "expand"] {
             let sigma = format!(
                 "title: Bad Mod {modifier}\ndetection:\n  sel:\n    cmd|{modifier}: foo\n  condition: sel\n"
             );
@@ -1263,10 +1477,71 @@ detection:
                     mode: CompileMode::Streaming,
                     table: "events".into(),
                     lookback_minutes: None,
+                    ..Default::default()
                 },
             ),
             Err(SigmaError::InvalidCondition(_))
         ));
+    }
+
+    #[test]
+    fn compiles_windash_field_map_presets_and_batch_directory() {
+        let windash_sigma = r#"
+title: PowerShell Encoded Command
+detection:
+  sel:
+    CommandLine|windash|contains: -EncodedCommand
+  condition: sel | count() by User >= 2
+"#;
+        let compiled = compile_sigma_to_struct(
+            windash_sigma,
+            &CompileOptions {
+                mode: CompileMode::ScheduledPipe,
+                table: "unified_traces".into(),
+                lookback_minutes: Some(15),
+                field_map: FieldMapPreset::UnityGateway.default_mapping(),
+            },
+        )
+        .unwrap();
+        assert!(compiled
+            .query
+            .contains("(LOWER(tool_args) LIKE '%-encodedcommand%' ESCAPE '\\' OR LOWER(tool_args) LIKE '%/encodedcommand%' ESCAPE '\\')"));
+        assert!(compiled.query.contains("GROUP BY principal_email"));
+
+        let ocsf_compiled = compile_sigma_to_struct(
+            "title: OCSF Check\ndetection:\n  sel:\n    CommandLine|contains: whoami\n    SourceIp|cidr: 198.51.100.0/24\n  condition: sel\n",
+            &CompileOptions {
+                mode: CompileMode::Streaming,
+                table: "ocsf_events".into(),
+                lookback_minutes: None,
+                field_map: FieldMapPreset::Ocsf.default_mapping(),
+            },
+        )
+        .unwrap();
+        assert!(ocsf_compiled
+            .query
+            .contains("LOWER(process_cmd_line) LIKE '%whoami%' ESCAPE '\\'"));
+        assert!(ocsf_compiled
+            .query
+            .contains("lw_cidr_match(src_endpoint_ip, '198.51.100.0/24')"));
+
+        let tmp = tempfile::TempDir::new().unwrap();
+        let nested = tmp.path().join("nested");
+        std::fs::create_dir_all(&nested).unwrap();
+        std::fs::write(
+            tmp.path().join("r1.yml"),
+            "title: Rule One\ndetection:\n  sel:\n    action: deny\n  condition: sel\n",
+        )
+        .unwrap();
+        std::fs::write(
+            nested.join("r2.yaml"),
+            "title: Rule Two\ndetection:\n  sel:\n    action: block\n  condition: sel\n",
+        )
+        .unwrap();
+        let batch = compile_sigma_dir(tmp.path(), &CompileOptions::default()).unwrap();
+        assert_eq!(batch.len(), 2);
+        assert_eq!(batch[0].1.name, "rule_two");
+        assert_eq!(batch[1].1.name, "rule_one");
     }
 
     #[test]
@@ -1286,6 +1561,7 @@ detection:
                 mode: CompileMode::ScheduledSql,
                 table: "gateway".into(),
                 lookback_minutes: Some(45),
+                ..Default::default()
             },
         )
         .unwrap();

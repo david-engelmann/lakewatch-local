@@ -36,6 +36,35 @@ impl PipeSqlCompiler for BuiltinPipeSqlCompiler {
     }
 }
 
+/// Optional `pipesql-core` compiler adapter enabled with `--features pipesql`.
+#[cfg(feature = "pipesql")]
+#[derive(Debug, Default, Clone)]
+pub struct PipesqlCoreCompiler;
+
+#[cfg(feature = "pipesql")]
+impl PipeSqlCompiler for PipesqlCoreCompiler {
+    fn compile_to_datafusion(&self, query: &str) -> Result<String, EngineError> {
+        let normalized = normalize_lakewatch_dialect(query.trim());
+        if normalized.is_empty() {
+            return Err(EngineError::PipeSql("empty query".to_string()));
+        }
+        let stages = split_pipe_stages(&normalized);
+        if stages.len() == 1
+            && !starts_with_keyword(&stages[0], "FROM")
+            && !starts_with_keyword(&stages[0], "TABLE")
+        {
+            return Ok(stages[0].clone());
+        }
+        let opts = pipesql_core::CompileOptions {
+            dialect: pipesql_core::Dialect::DataFusion,
+            source_dialect: pipesql_core::PipeDialect::Databricks,
+            pretty: false,
+        };
+        pipesql_core::compile(&normalized, &opts)
+            .map_err(|e| EngineError::PipeSql(format!("pipesql-core compilation error: {e}")))
+    }
+}
+
 fn compile_initial_stage(stage: &str) -> Result<String, EngineError> {
     let trimmed = stage.trim();
     if let Some(rest) = strip_keyword_prefix(trimmed, "FROM") {
@@ -130,10 +159,58 @@ fn compile_pipe_stage(prev_sql: &str, stage: &str, alias: &str) -> Result<String
             replacements.join(", ")
         ));
     }
+    if let Some(rest) = strip_keyword_prefix(trimmed, "QUALIFY") {
+        let upper = rest.to_ascii_uppercase();
+        if upper.contains("OVER(") || upper.contains("OVER (") {
+            return Ok(format!(
+                "SELECT * FROM ({prev_sql}) AS {alias} QUALIFY {rest}"
+            ));
+        }
+        return Ok(format!(
+            "SELECT * FROM ({prev_sql}) AS {alias} WHERE {rest}"
+        ));
+    }
+    if let Some(rest) = strip_keyword_prefix(trimmed, "UNION ALL") {
+        return compile_set_op_stage(prev_sql, "UNION ALL", rest);
+    }
+    if let Some(rest) = strip_keyword_prefix(trimmed, "UNION") {
+        let rhs = strip_keyword_prefix(rest.trim(), "DISTINCT").unwrap_or(rest);
+        return compile_set_op_stage(prev_sql, "UNION", rhs);
+    }
+    if let Some(rest) = strip_keyword_prefix(trimmed, "INTERSECT ALL") {
+        return compile_set_op_stage(prev_sql, "INTERSECT ALL", rest);
+    }
+    if let Some(rest) = strip_keyword_prefix(trimmed, "INTERSECT") {
+        let rhs = strip_keyword_prefix(rest.trim(), "DISTINCT").unwrap_or(rest);
+        return compile_set_op_stage(prev_sql, "INTERSECT", rhs);
+    }
+    if let Some(rest) = strip_keyword_prefix(trimmed, "EXCEPT ALL") {
+        return compile_set_op_stage(prev_sql, "EXCEPT ALL", rest);
+    }
+    if let Some(rest) = strip_keyword_prefix(trimmed, "EXCEPT") {
+        let rhs = strip_keyword_prefix(rest.trim(), "DISTINCT").unwrap_or(rest);
+        return compile_set_op_stage(prev_sql, "EXCEPT", rhs);
+    }
 
     Err(EngineError::PipeSql(format!(
         "unsupported pipe operator stage: {trimmed}"
     )))
+}
+
+fn compile_set_op_stage(prev_sql: &str, op: &str, rhs_raw: &str) -> Result<String, EngineError> {
+    let trimmed = rhs_raw.trim();
+    if trimmed.is_empty() {
+        return Err(EngineError::PipeSql(format!(
+            "{op} stage requires a right-hand query"
+        )));
+    }
+    let inner = if trimmed.starts_with('(') && trimmed.ends_with(')') {
+        trimmed[1..trimmed.len() - 1].trim()
+    } else {
+        trimmed
+    };
+    let rhs_sql = BuiltinPipeSqlCompiler.compile_to_datafusion(inner)?;
+    Ok(format!("({prev_sql}) {op} ({rhs_sql})"))
 }
 
 fn compile_aggregate_stage(prev_sql: &str, body: &str, alias: &str) -> Result<String, EngineError> {

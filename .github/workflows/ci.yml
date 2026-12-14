@@ -38,6 +38,20 @@ jobs:
       - name: Agent Security Pack Self-Test
         run: cargo run --bin lakewatch-local -- test --pack packs/agent-security/ --now 2026-12-10T12:00:00Z
 
+  pipesql-feature:
+    name: Build & Test (--features pipesql)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Clippy with pipesql feature
+        run: cargo clippy --workspace --features lw-engine/pipesql,lw-cli/pipesql --all-targets -- -D warnings
+      - name: Test workspace with pipesql feature
+        run: cargo test --workspace --features lw-engine/pipesql,lw-cli/pipesql
+
   msrv:
     name: MSRV Check (1.94.0)
     runs-on: ubuntu-latest
@@ -59,13 +73,15 @@ jobs:
           tool: cargo-deny
       - name: Run cargo deny check
         run: cargo deny check
+      - name: Run cargo deny check (all features)
+        run: cargo deny --all-features check
 
   fixtures-and-leaks:
     name: Scrubber & Fixture Checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Scrubber self-tests

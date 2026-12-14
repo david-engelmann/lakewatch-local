@@ -18,8 +18,10 @@ pub mod udf;
 
 pub use engine::{validate_rule_query, DetectionEngine};
 pub use investigation::{
-    parse_duration_str, replay_investigation, Investigation, InvestigationBundle,
+    parse_duration_str, render_sarif, replay_investigation, Investigation, InvestigationBundle,
 };
+#[cfg(feature = "pipesql")]
+pub use pipe_sql::PipesqlCoreCompiler;
 pub use pipe_sql::{normalize_lakewatch_dialect, BuiltinPipeSqlCompiler, PipeSqlCompiler};
 pub use rule::{load_rule_file, load_rules_from_dir, Alert, DetectionRule, RuleMode, Severity};
 
@@ -183,6 +185,7 @@ fields:
             "#
             .into(),
             enabled: true,
+            ..Default::default()
         };
 
         let sched_alerts = engine.execute_rule(&sched_rule).await.unwrap();
@@ -204,6 +207,7 @@ fields:
             false_positives: vec![],
             query: "SELECT trace_id, principal_email, source_ip, system.lakewatch.lookup('bad_cidrs', source_ip, 'threat_tag') AS threat_tag FROM unified_traces WHERE system.lakewatch.lookup('bad_cidrs', source_ip) IS NOT NULL".into(),
             enabled: true,
+            ..Default::default()
         };
         let cidr_alerts = engine.execute_rule(&stream_rule).await.unwrap();
         assert_eq!(cidr_alerts.len(), 7);
@@ -228,6 +232,10 @@ fields:
             description: "desc".into(),
             mitre_attack: vec!["T1059".into()],
             mitre_atlas: vec!["AML.T0051".into()],
+            fidelity: None,
+            category: None,
+            objective: None,
+            runbook: None,
             triggered_at: t0,
             event_time: t0 + Duration::minutes(mins),
             principal: p.map(str::to_string),
@@ -375,6 +383,7 @@ fields:
             "#
             .into(),
             enabled: true,
+            ..Default::default()
         };
         let alerts = engine.execute_rule(&pipe_rule).await.unwrap();
         assert_eq!(alerts.len(), 1);
@@ -423,6 +432,7 @@ fields:
             "#
             .into(),
             enabled: true,
+            ..Default::default()
         };
         let join_alerts = engine.execute_rule(&join_rule).await.unwrap();
         assert_eq!(join_alerts.len(), 1);
@@ -444,6 +454,7 @@ fields:
             false_positives: vec![],
             query: "FROM unified_traces\n|>\n  AGGREGATE COUNT(*) AS c".into(),
             enabled: true,
+            ..Default::default()
         };
         assert!(engine.execute_rule(&bad_stream).await.is_err());
 
@@ -460,6 +471,7 @@ fields:
             query: "SELECT trace_id FROM unified_traces WHERE policy_outcome != 'GROUP BY x'"
                 .into(),
             enabled: true,
+            ..Default::default()
         };
         assert_eq!(engine.execute_rule(&quoted_stream).await.unwrap().len(), 2);
     }
@@ -558,6 +570,7 @@ fields:
             false_positives: vec![],
             query: "SELECT event_id FROM delta_t".into(),
             enabled: true,
+            ..Default::default()
         };
         let alerts = engine.execute_rule(&delta_rule).await.unwrap();
         assert_eq!(alerts.len(), 1);
@@ -575,6 +588,7 @@ fields:
             false_positives: vec![],
             query: "SELECT event_id, system.lakewatch.lookup('hosts', 'cidr', ip, 'tier') AS tier FROM jsonl_t".into(),
             enabled: true,
+            ..Default::default()
         };
         let j_alerts = engine.execute_rule(&jsonl_rule).await.unwrap();
         assert_eq!(j_alerts.len(), 1);
@@ -628,6 +642,7 @@ fields:
             false_positives: vec![],
             query: "SELECT id FROM events WHERE time >= TIMERANGE_NOW() - INTERVAL 5 MINUTE".into(),
             enabled: true,
+            ..Default::default()
         };
         let disabled_rule = DetectionRule {
             name: "disabled_rule".into(),
@@ -655,6 +670,10 @@ fields:
             description: "r1 alert".into(),
             mitre_attack: vec!["T1059".into()],
             mitre_atlas: vec![],
+            fidelity: None,
+            category: None,
+            objective: None,
+            runbook: None,
             triggered_at: t0,
             event_time: t0 - Duration::minutes(40),
             principal: Some("a@example.test".into()),
@@ -670,6 +689,10 @@ fields:
             description: "r2 alert".into(),
             mitre_attack: vec![],
             mitre_atlas: vec!["AML.T0051".into()],
+            fidelity: None,
+            category: None,
+            objective: None,
+            runbook: None,
             triggered_at: t0,
             event_time: t0 - Duration::minutes(5),
             principal: Some("a@example.test".into()),
@@ -706,10 +729,223 @@ fields:
             false_positives: vec![],
             query: "SELECT system.lakewatch.lookup('nonexistent', ip, 'tag') AS tag FROM ev".into(),
             enabled: true,
+            ..Default::default()
         };
         let alerts = engine.execute_rule(&rule).await.unwrap();
         assert_eq!(alerts.len(), 1);
         assert_eq!(alerts[0].fields["tag"], serde_json::Value::Null);
+    }
+
+    #[tokio::test]
+    async fn pipe_compiler_executes_set_ops_and_qualify() {
+        let tmp = TempDir::new().unwrap();
+        let jsonl = tmp.path().join("ev.jsonl");
+        std::fs::write(
+            &jsonl,
+            concat!(
+                r#"{"time":"2026-12-10T11:58:00Z","principal_email":"a@example.test","outcome":"DENY","score":10}"#,
+                "\n",
+                r#"{"time":"2026-12-10T11:59:00Z","principal_email":"a@example.test","outcome":"DENY","score":90}"#,
+                "\n",
+                r#"{"time":"2026-12-10T11:59:30Z","principal_email":"b@example.test","outcome":"ALLOW","score":50}"#,
+                "\n",
+            ),
+        )
+        .unwrap();
+
+        let engine = DetectionEngine::new(fixed_now());
+        engine.register_table_path("ev", &jsonl).await.unwrap();
+
+        let qualify_rule = DetectionRule {
+            name: "qualify_latest".into(),
+            mode: RuleMode::Scheduled,
+            severity: Severity::High,
+            query: r#"
+                FROM ev
+                |> EXTEND ROW_NUMBER() OVER (PARTITION BY principal_email ORDER BY score DESC) AS rn
+                |> QUALIFY rn = 1
+                |> ORDER BY principal_email ASC
+            "#
+            .into(),
+            ..Default::default()
+        };
+        let q_alerts = engine.execute_rule(&qualify_rule).await.unwrap();
+        assert_eq!(q_alerts.len(), 2);
+        assert_eq!(q_alerts[0].fields["score"], serde_json::json!(90));
+
+        let qualify_inline = DetectionRule {
+            name: "qualify_inline_window".into(),
+            mode: RuleMode::Scheduled,
+            severity: Severity::High,
+            query: r#"
+                FROM ev
+                |> QUALIFY ROW_NUMBER() OVER (PARTITION BY principal_email ORDER BY score DESC) = 1
+                |> ORDER BY principal_email ASC
+            "#
+            .into(),
+            ..Default::default()
+        };
+        let qi_alerts = engine.execute_rule(&qualify_inline).await.unwrap();
+        assert_eq!(qi_alerts.len(), 2);
+        assert_eq!(qi_alerts[0].fields["score"], serde_json::json!(90));
+
+        let union_rule = DetectionRule {
+            name: "union_branches".into(),
+            mode: RuleMode::Scheduled,
+            severity: Severity::Medium,
+            query: r#"
+                FROM ev
+                |> WHERE outcome = 'DENY'
+                |> SELECT principal_email
+                |> UNION ALL SELECT principal_email FROM ev WHERE outcome = 'ALLOW'
+            "#
+            .into(),
+            ..Default::default()
+        };
+        assert_eq!(engine.execute_rule(&union_rule).await.unwrap().len(), 3);
+
+        let except_rule = DetectionRule {
+            name: "except_allow".into(),
+            mode: RuleMode::Scheduled,
+            severity: Severity::Medium,
+            query: r#"
+                FROM ev
+                |> SELECT principal_email
+                |> EXCEPT (FROM ev |> WHERE outcome = 'ALLOW' |> SELECT principal_email)
+            "#
+            .into(),
+            ..Default::default()
+        };
+        let ex_alerts = engine.execute_rule(&except_rule).await.unwrap();
+        assert_eq!(ex_alerts.len(), 1);
+        assert_eq!(ex_alerts[0].principal.as_deref(), Some("a@example.test"));
+
+        let intersect_rule = DetectionRule {
+            name: "intersect_allow".into(),
+            mode: RuleMode::Scheduled,
+            severity: Severity::Low,
+            query: r#"
+                FROM ev
+                |> SELECT principal_email
+                |> INTERSECT SELECT principal_email FROM ev WHERE outcome = 'ALLOW'
+            "#
+            .into(),
+            ..Default::default()
+        };
+        let in_alerts = engine.execute_rule(&intersect_rule).await.unwrap();
+        assert_eq!(in_alerts.len(), 1);
+        assert_eq!(in_alerts[0].principal.as_deref(), Some("b@example.test"));
+    }
+
+    #[tokio::test]
+    async fn suppression_deduplication_and_sarif_export_work() {
+        let tmp = TempDir::new().unwrap();
+        let jsonl = tmp.path().join("ev.jsonl");
+        std::fs::write(
+            &jsonl,
+            concat!(
+                r#"{"time":"2026-12-10T11:50:00Z","principal_email":"a@example.test","source_ip":"198.51.100.1","trace_id":"t1"}"#,
+                "\n",
+                r#"{"time":"2026-12-10T11:52:00Z","principal_email":"a@example.test","source_ip":"198.51.100.1","trace_id":"t2"}"#,
+                "\n",
+                r#"{"time":"2026-12-10T11:58:00Z","principal_email":"a@example.test","source_ip":"198.51.100.1","trace_id":"t3"}"#,
+                "\n",
+            ),
+        )
+        .unwrap();
+
+        let engine = DetectionEngine::new(fixed_now());
+        engine.register_table_path("ev", &jsonl).await.unwrap();
+
+        let mut rule: DetectionRule = serde_saphyr::from_str(
+            r#"
+name: dedup_and_meta
+mode: scheduled
+severity: HIGH
+fidelity: HIGH
+category: AI_AGENT_ABUSE
+objective: Execution
+runbook: https://docs.example.test/runbooks/agent
+deduplication: true
+deduplication_time_window: 5m
+description: Dedup within 5m per principal/ip
+query: FROM ev |> SELECT time, principal_email, source_ip, trace_id
+"#,
+        )
+        .unwrap();
+        // Suppressed when suppress_until_time > engine.now()
+        rule.suppress_until_time = Some(fixed_now() + Duration::minutes(10));
+        assert!(engine.execute_rule(&rule).await.unwrap().is_empty());
+
+        // Active when suppress_until_time <= engine.now()
+        rule.suppress_until_time = Some(fixed_now() - Duration::minutes(1));
+        let alerts = engine.execute_rule(&rule).await.unwrap();
+        // t1 (11:50) kept, t2 (11:52, +2m < 5m) suppressed by dedup, t3 (11:58, +8m >= 5m) kept
+        assert_eq!(alerts.len(), 2);
+        assert_eq!(alerts[0].fidelity.as_deref(), Some("HIGH"));
+        assert_eq!(alerts[0].category.as_deref(), Some("AI_AGENT_ABUSE"));
+
+        let sarif_raw = render_sarif(&alerts).unwrap();
+        let sarif: serde_json::Value = serde_json::from_str(&sarif_raw).unwrap();
+        assert_eq!(sarif["version"], "2.1.0");
+        assert_eq!(
+            sarif["runs"][0]["tool"]["driver"]["name"],
+            "lakewatch-local"
+        );
+        assert_eq!(sarif["runs"][0]["results"].as_array().unwrap().len(), 2);
+        assert_eq!(sarif["runs"][0]["results"][0]["level"], "error");
+        assert_eq!(
+            sarif["runs"][0]["tool"]["driver"]["rules"][0]["helpUri"],
+            "https://docs.example.test/runbooks/agent"
+        );
+
+        let bad_window_rule = DetectionRule {
+            name: "bad_dedup_win".into(),
+            deduplication_time_window: Some("0s".into()),
+            query: "SELECT * FROM ev".into(),
+            ..Default::default()
+        };
+        assert!(validate_rule_query(&bad_window_rule, &BuiltinPipeSqlCompiler).is_err());
+    }
+
+    #[cfg(feature = "pipesql")]
+    #[tokio::test]
+    async fn pipesql_core_compiler_executes_databricks_pipe_query() {
+        let tmp = TempDir::new().unwrap();
+        let jsonl = tmp.path().join("ev.jsonl");
+        std::fs::write(
+            &jsonl,
+            concat!(
+                r#"{"time":"2026-12-10T11:59:00Z","principal_email":"a@example.test","policy_outcome":"DENY"}"#,
+                "\n",
+                r#"{"time":"2026-12-10T11:59:10Z","principal_email":"a@example.test","policy_outcome":"DENY"}"#,
+                "\n",
+                r#"{"time":"2026-12-10T11:59:20Z","principal_email":"b@example.test","policy_outcome":"ALLOW"}"#,
+                "\n",
+            ),
+        )
+        .unwrap();
+
+        let engine = DetectionEngine::with_compiler(fixed_now(), Arc::new(PipesqlCoreCompiler));
+        engine.register_table_path("ev", &jsonl).await.unwrap();
+
+        let rule = DetectionRule {
+            name: "pipesql_parity".into(),
+            mode: RuleMode::Scheduled,
+            severity: Severity::High,
+            query: r#"
+                FROM ev
+                |> WHERE policy_outcome = 'DENY' AND time >= TIMERANGE_NOW() - INTERVAL 5 MINUTE
+                |> AGGREGATE COUNT(*) AS deny_count GROUP BY principal_email
+                |> WHERE deny_count >= 2
+            "#
+            .into(),
+            ..Default::default()
+        };
+        let alerts = engine.execute_rule(&rule).await.unwrap();
+        assert_eq!(alerts.len(), 1);
+        assert_eq!(alerts[0].principal.as_deref(), Some("a@example.test"));
+        assert_eq!(alerts[0].fields["deny_count"], serde_json::json!(2));
     }
 
     proptest! {

@@ -122,3 +122,21 @@
 
 1. **Optionally Populate a Production Lakewatch Datasource Pipeline Later:** If you later stand up an active Lakewatch datasource pipeline with `system.lakewatch.lookup`, re-run `./scripts/capture_databricks.sh` with `LAKEWATCH_TABLE` set to capture live `lw_id` / lookup SQL outputs.
 2. **Review Diff, Commit, Tag, and Publish:** Nothing has been committed, pushed, tagged (`v0.1.0`), or published (`crates.io` / GitHub Releases) per ground rules.
+
+---
+
+## 8. `v0.2.0` Release Verification (2026-12-14)
+
+- **Format Check:** `cargo fmt --all -- --check` -> **PASS** (exit 0)
+- **Clippy (default features):** `cargo clippy --workspace --all-targets --offline -- -D warnings` -> **PASS** (0 Rust/Clippy warnings)
+- **Clippy (`--features pipesql`):** `cargo clippy --workspace --features lw-engine/pipesql,lw-cli/pipesql --all-targets --offline -- -D warnings` -> **PASS** (0 Rust/Clippy warnings)
+- **Documentation Build:** `cargo doc --workspace --no-deps --offline` -> **PASS** (0 doc warnings)
+- **Workspace Tests (default features):** `cargo test --workspace --offline` -> **57 unit/integration + 4 doc-tests passed, 0 failed, 0 ignored** (`lw-attack`: 4+1 doc, `lw-cli` bin: 2, `cli_interface`: 5, `conformance`: 10 including runtime built-in parser classification, `secret_safety`: 1, `lw-engine`: 13+1 doc, `lw-parser`: 10+1 doc, `lw-sigma`: 12+1 doc)
+- **Workspace Tests (`--features pipesql`):** `cargo test --workspace --features lw-engine/pipesql,lw-cli/pipesql --offline` -> **58 unit/integration + 4 doc-tests passed, 0 failed, 0 ignored** (includes `pipesql_core_compiler_executes_databricks_pipe_query`)
+- **MSRV Check:** `cargo +1.94.0 check --workspace --offline` -> **PASS**
+- **Supply Chain (`deny.toml`):** `cargo deny check` and `cargo deny --all-features check` -> **PASS** (`advisories ok, bans ok, licenses ok, sources ok`; added `"ISC"` for `is_ci` transitive dep under `pipesql-core`)
+- **Security Audit:** `cargo audit --ignore RUSTSEC-2026-0543 --ignore RUSTSEC-2026-0555 --ignore RUSTSEC-2026-0542` -> **PASS** (exit 0)
+- **Workflows:** `actionlint .github/workflows/ci.yml .github/workflows/release.yml` -> **PASS** (Node 24 `v6` actions + `pipesql-feature` CI job + `--features pipesql` release build)
+- **Packaging:** `cargo package --workspace --allow-dirty --offline --no-verify` -> **PASS** across all 5 crates at `0.2.0`
+- **Pack Self-Test:** `lakewatch-local test --pack packs/agent-security/ --now 2026-12-10T12:00:00Z` -> **All 12 rules passed in 889.6ms** (`12` ATT&CK `v16.1`, `8` ATLAS `v4.6.0`)
+- **Offline Benchmark (`cargo run --offline --example bench`, unoptimized dev profile, 10,000 events, 5 runs):** `ParserPipeline` 17652.0ms (`567 events/s`), `Streaming SQL` p50 `49.10ms` / p99 `292.35ms` (`alerts=500`), `Scheduled Pipe` p50 `115.88ms` / p99 `202.03ms` (`alerts=5`).

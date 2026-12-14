@@ -22,18 +22,20 @@ packs/agent-security/
 ## Workspace Crates
 
 - **[`crates/lw-parser`](crates/lw-parser/Cargo.toml)**: Lakewatch YAML parser validator (`time.coalesce[]` / `time.sources[]`, 256 KiB doc limit, 512 field cap, case-insensitive field uniqueness, reserved columns `time`, `_lw_source_file`, `lw_id`, `lw_meta`, `lw_observables`), first-match JSONL classifier with Cribl `_raw` unwrapping, normalized `lw_observables` (`18` types + recursive `VARIANT`/`ARRAY` extraction), and Arrow/Parquet writer.
-- **[`crates/lw-engine`](crates/lw-engine/Cargo.toml)**: Embedded Apache DataFusion 55 runtime executing streaming and scheduled SQL / Pipe Syntax (`|>`) rules behind the swappable `PipeSqlCompiler` trait, deterministic `TIMERANGE_NOW()`, pre-indexed exact + IPv4/IPv6 CIDR `system.lakewatch.lookup(...)` UDF, local Parquet/Delta/JSONL ingestion, and `replay-investigation` correlation.
-- **[`crates/lw-sigma`](crates/lw-sigma/Cargo.toml)**: Sigma YAML compiler targeting Lakewatch `streaming`, `scheduled-sql`, and `scheduled-pipe` modes with explicit errors on unsupported Sigma features (`correlation:`, `near`, `base64*`, `utf16*`, `wide`, `windash`, `expand`).
-- **[`crates/lw-attack`](crates/lw-attack/Cargo.toml)**: Pinned MITRE ATT&CK Enterprise (`v16.1`) and MITRE ATLAS (`v4.6.0`) technique validator, Markdown/JSON reporter, and Navigator v4.5 layer exporter.
-- **[`crates/lw-cli`](crates/lw-cli/Cargo.toml)**: `lakewatch-local` CLI (`parse`, `validate`, `run`, `test`, `compile-sigma`, `coverage`, `replay-investigation`).
+- **[`crates/lw-engine`](crates/lw-engine/Cargo.toml)**: Embedded Apache DataFusion 55 runtime executing streaming and scheduled SQL / Pipe Syntax (`|>`) rules behind the swappable `PipeSqlCompiler` trait (`BuiltinPipeSqlCompiler` with `UNION`/`INTERSECT`/`EXCEPT`/`QUALIFY`, plus opt-in `PipesqlCoreCompiler` via `--features pipesql`), Lakewatch CLI `v1.31.0` rule metadata (`fidelity`, `category`, `objective`, `runbook`, `deduplication`, `deduplication_time_window`, `suppress_until_time`), deterministic `TIMERANGE_NOW()`, pre-indexed exact and IPv4/IPv6 CIDR `system.lakewatch.lookup(...)` UDF, local Parquet/Delta/JSONL ingestion, `replay-investigation`, and **SARIF 2.1.0** alert export.
+- **[`crates/lw-sigma`](crates/lw-sigma/Cargo.toml)**: Sigma YAML compiler targeting Lakewatch `streaming`, `scheduled-sql`, and `scheduled-pipe` modes with `unity-gateway`, `ocsf`, and custom field-map presets, `|windash` + `|base64` modifiers, recursive batch compilation (`compile_sigma_dir`), and explicit errors on unsupported Sigma features (`correlation:`, `near`, `base64offset`, `utf16*`, `wide`, `expand`).
+- **[`crates/lw-attack`](crates/lw-attack/Cargo.toml)**: Pinned MITRE ATT&CK Enterprise (`v16.1`) and MITRE ATLAS (`v4.6.0`) technique validator, Markdown/JSON reporter with uncovered pinned matrix gaps, and ATT&CK + ATLAS Navigator v4.5 layer exporters.
+- **[`crates/lw-cli`](crates/lw-cli/Cargo.toml)**: `lakewatch-local` CLI (`parse`, `validate`, `run`, `test`, `compile-sigma`, `coverage`, `replay-investigation`, `init`, `export-cli`, `completions`).
 
-### Swapping in `pipesql-rs`
+### Swapping in `pipesql-rs` (`--features pipesql`)
 
-Pipe Syntax translation is isolated behind [`PipeSqlCompiler`](crates/lw-engine/src/pipe_sql.rs). Plug in an external compiler implementation cleanly:
+Pipe Syntax translation is isolated behind [`PipeSqlCompiler`](crates/lw-engine/src/pipe_sql.rs). Enable the opt-in `pipesql` feature (`pipesql-core` `0.1.0`, targeting `Dialect::DataFusion` / `PipeDialect::Databricks`; prebuilt GitHub release binaries enable it by default):
 
 ```rust
 let engine = DetectionEngine::with_compiler(now, Arc::new(PipesqlCoreCompiler));
 ```
+
+Or select it from the CLI: `--pipe-compiler pipesql` on `run`, `validate`, and `test`.
 
 ## Install & Quickstart
 
@@ -56,7 +58,7 @@ cargo run --quiet --bin lakewatch-local -- parse \
   --fail-on-unmatched
 # -> parsed 2 matched, 0 unmatched (parsers: {"unity_gateway_traces": 2})
 
-# 2. Execute all 12 rules against local Parquet/Delta/JSONL tables and CSV/Parquet lookups
+# 2. Execute all 12 rules against local Parquet/Delta/JSONL tables and CSV/Parquet lookups (supports --format sarif)
 cargo run --quiet --bin lakewatch-local -- run \
   --rules packs/agent-security/rules/ \
   --table unified_traces=/tmp/parsed.parquet \
@@ -78,14 +80,15 @@ cargo run --quiet --bin lakewatch-local -- test \
 # -> All 12 rules passed positive and negative fixture tests in ...ms.
 # -> MITRE Coverage: 12 ATT&CK (v16.1) [T1005, T1027, T1041, T1048, T1059, T1083, T1090, T1190, T1548, T1552, T1562, T1621], 8 ATLAS (v4.6.0) [AML.T0024, AML.T0040, AML.T0043, AML.T0051, AML.T0053, AML.T0054, AML.T0056, AML.T0057]
 
-# 5. Compile a Sigma YAML rule into Lakewatch Scheduled Pipe Syntax
+# 5. Compile a Sigma YAML rule (or directory) with optional field-map presets (--profile unity-gateway|ocsf)
 cargo run --quiet --bin lakewatch-local -- compile-sigma \
   --input packs/agent-security/examples/sigma_agent_exfil.yaml \
   --mode scheduled-pipe \
+  --profile unity-gateway \
   --out /tmp/rule.yaml
 # -> compiled Sigma rule -> /tmp/rule.yaml
 
-# 6. Export MITRE ATT&CK Enterprise + ATLAS coverage as Navigator JSON or Markdown
+# 6. Export MITRE ATT&CK Enterprise + ATLAS coverage (including --format atlas-navigator-json) and uncovered gaps
 cargo run --quiet --bin lakewatch-local -- coverage \
   --rules packs/agent-security/rules/ \
   --format navigator-json \
@@ -98,6 +101,11 @@ cargo run --quiet --bin lakewatch-local -- replay-investigation \
   --window 15m \
   --out /tmp/bundle.json
 # -> correlated 1 alert(s) into 1 investigation(s) -> /tmp/bundle.json
+
+# 8. Scaffold a new detection pack, export Databricks CLI JSON, or generate shell completions
+lakewatch-local init --dir ./my-pack --name my-pack
+lakewatch-local export-cli --rule packs/agent-security/rules/agent_repeated_guardrail_denials.yaml
+lakewatch-local completions zsh > _lakewatch-local
 ```
 
 ## Feature & Compatibility Matrix
@@ -106,18 +114,18 @@ Measured against **Databricks CLI `v1.31.0`** (`databricks lakewatch` Beta) and 
 
 | Area | Parity Status | Notes |
 | --- | --- | --- |
-| Official built-in Lakewatch parser corpus | **153/153 pass** | All 153 scrubbed official built-in parsers under `tests/conformance/lakewatch/captured/builtin_parsers/` validate locally |
-| Databricks SQL Pipe Syntax (`\|>`, `TIMERANGE_NOW()`, `AGGREGATE ... GROUP BY`) | **Verified parity** | Live Serverless SQL probe in `tests/conformance/lakewatch/captured/sql_pipe_probe.json` matches local DataFusion results |
+| Official built-in Lakewatch parser corpus | **153/153 pass + runtime verified** | All 153 scrubbed official built-in parsers validate locally, plus captured built-in specs classify events at runtime (`conformance_builtin_parser_runtime_execution`) |
+| Databricks SQL Pipe Syntax (`\|>`, `TIMERANGE_NOW()`, `AGGREGATE ... GROUP BY`) | **Verified parity** | Live Serverless SQL probe in `tests/conformance/lakewatch/captured/sql_pipe_probe.json` matches local DataFusion results; includes `UNION`/`INTERSECT`/`EXCEPT`/`QUALIFY` and opt-in `--features pipesql` |
 | `system.lakewatch.lookup(...)` (exact + IPv4/IPv6 CIDR) | **Offline verified** | `system.lakewatch` schema exists with 0 tables and no registered `lookup` UDF yet (`SHOW FUNCTIONS IN lakewatch`), so live UDF comparison awaits populated workspace tables |
 | Server-side `create-parser` / `create-parser-version` | **Verified parity** | Live probes accepted `unity_gateway_traces.yaml` (v1 & v2) and matched local rejections for `cribl_unwrap_raw`, missing `time`, reserved `lw_observables`, case-insensitive duplicates, and unknown field types |
-| Sigma compiler + MITRE ATT&CK `v16.1` / ATLAS `v4.6.0` | **Client-side verified** | Explicit errors on unsupported Sigma correlation/`near`/encoding modifiers; offline-pinned MITRE validation |
+| Sigma compiler + MITRE ATT&CK `v16.1` / ATLAS `v4.6.0` | **Client-side verified** | Supports `unity-gateway`/`ocsf`/custom field maps, `\|windash`, `\|base64`, batch dirs, pinned gap analysis, and ATLAS Navigator JSON; explicit errors on unsupported `correlation:`/`near`/`base64offset`/`utf16*`/`wide`/`expand` |
 
 ## Known Limitations
 
 - **Unverified live Lakewatch datasource ingestion & `system.lakewatch.lookup(...)` runtime:** Live `create-parser`, `get-parser-version`, `create-parser-version`, and invalid-parser rejections were verified against an isolated Lakewatch environment (`agent_lakewatch`, dropped after testing). However, `system.lakewatch` had 0 tables and no `lookup` UDF registered yet, so exact server-side `lw_id` hash bytes and unmatched ingestion sink behavior remain offline-verified only.
-- **Pipe Syntax subset:** `BuiltinPipeSqlCompiler` supports standard detection stages (`FROM`, `WHERE`, `SELECT`, `EXTEND`, `SET`, `DROP`, `RENAME`, `JOIN`, `AGGREGATE`, `ORDER BY`, `LIMIT`, `DISTINCT`); analytical pipe operators outside that subset fail explicitly so `pipesql-rs` can replace it cleanly.
-- **Sigma scope:** Sigma `correlation:` rules, `near`, and encoding modifiers (`base64*`, `utf16*`, `wide`, `windash`, `expand`) return `SigmaError::UnsupportedFeature` rather than silent miscompilation.
-- **No direct remote deployment:** `lakewatch-local` runs purely offline; use Databricks CLI `v1.31.0+` (`databricks lakewatch create-parser`, `create-rule`, etc.) to deploy validated definitions.
+- **Pipe Syntax scope:** `BuiltinPipeSqlCompiler` supports standard detection stages (`FROM`, `WHERE`, `SELECT`, `EXTEND`, `SET`, `DROP`, `RENAME`, `JOIN`, `QUALIFY`, `UNION`, `INTERSECT`, `EXCEPT`, `AGGREGATE`, `ORDER BY`, `LIMIT`, `DISTINCT`); enable `--features pipesql` (`--pipe-compiler pipesql`) for the `pipesql-core` backend.
+- **Sigma scope:** Sigma `correlation:` rules, `near`, and multi-offset/wide encoding modifiers (`base64offset`, `utf16*`, `wide`, `expand`) return `SigmaError::UnsupportedFeature` rather than silent miscompilation.
+- **No direct remote deployment:** `lakewatch-local` runs purely offline; use `lakewatch-local export-cli` with Databricks CLI `v1.31.0+` (`databricks lakewatch create-parser`, `create-rule`, etc.) to deploy validated definitions.
 
 ## Shipped Agent Security Rule Pack (`packs/agent-security/`)
 
@@ -160,4 +168,16 @@ cargo doc --workspace --no-deps
 cargo test --workspace
 ```
 
-See [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [LICENSE](LICENSE).
+## Benchmark
+
+Run the reproducible offline benchmark (`crates/lw-cli/examples/bench.rs`) over 10,000 synthetic Unity Gateway events (`cargo run --release --example bench` for optimized builds):
+
+```text
+# Unoptimized dev profile (`cargo run --offline --example bench`):
+lakewatch-local offline benchmark (10000 events, 5 query runs):
+  ParserPipeline : 10000 events in 17652.0ms (567 events/s)
+  Streaming SQL  : p50=49.10ms p99=292.35ms (alerts=500)
+  Scheduled Pipe : p50=115.88ms p99=202.03ms (alerts=5)
+```
+
+See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [LICENSE](LICENSE).

@@ -5,18 +5,20 @@ use serde_json::Value;
 use std::collections::BTreeMap;
 use std::path::Path;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "lowercase")]
 pub enum RuleMode {
+    #[default]
     Streaming,
     Scheduled,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Default)]
 #[serde(rename_all = "UPPERCASE")]
 pub enum Severity {
     Info,
     Low,
+    #[default]
     Medium,
     High,
     Critical,
@@ -51,9 +53,48 @@ pub struct DetectionRule {
     pub description: String,
     #[serde(default)]
     pub false_positives: Vec<String>,
+    #[serde(default)]
+    pub fidelity: Option<String>,
+    #[serde(default)]
+    pub category: Option<String>,
+    #[serde(default)]
+    pub objective: Option<String>,
+    #[serde(default)]
+    pub runbook: Option<String>,
+    #[serde(default)]
+    pub deduplication: Option<bool>,
+    #[serde(default)]
+    pub deduplication_time_window: Option<String>,
+    #[serde(default)]
+    pub suppress_until_time: Option<DateTime<Utc>>,
     pub query: String,
     #[serde(default = "default_enabled")]
     pub enabled: bool,
+}
+
+impl Default for DetectionRule {
+    fn default() -> Self {
+        Self {
+            kind: default_kind(),
+            name: String::new(),
+            mode: RuleMode::Streaming,
+            severity: Severity::Medium,
+            mitre_attack: Vec::new(),
+            mitre_atlas: Vec::new(),
+            mitre_version: None,
+            description: String::new(),
+            false_positives: Vec::new(),
+            fidelity: None,
+            category: None,
+            objective: None,
+            runbook: None,
+            deduplication: None,
+            deduplication_time_window: None,
+            suppress_until_time: None,
+            query: String::new(),
+            enabled: default_enabled(),
+        }
+    }
 }
 
 fn default_kind() -> String {
@@ -75,6 +116,14 @@ pub struct Alert {
     pub mitre_attack: Vec<String>,
     #[serde(default)]
     pub mitre_atlas: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fidelity: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub category: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub objective: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub runbook: Option<String>,
     pub triggered_at: DateTime<Utc>,
     pub event_time: DateTime<Utc>,
     #[serde(default)]

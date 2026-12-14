@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
+### Added
+- **Optional `pipesql-core` Engine Adapter & Extended Built-in Pipe Operators (`lw-engine`)**:
+  - Added opt-in `pipesql` Cargo feature enabling `PipesqlCoreCompiler` (`pipesql-core` `0.1.0`, targeting `Dialect::DataFusion` / `PipeDialect::Databricks`) cleanly behind the swappable `PipeSqlCompiler` trait while keeping MSRV `1.94.0` intact for default builds.
+  - Extended `BuiltinPipeSqlCompiler` with `UNION` / `UNION ALL`, `INTERSECT`, `EXCEPT`, and `QUALIFY` (both inline `OVER (...)` window predicates and preceding `EXTEND` alias predicates).
+- **Lakewatch CLI `v1.31.0` Rule Metadata Parity, Suppression/Dedup & SARIF 2.1.0 (`lw-engine`)**:
+  - Added `fidelity`, `category`, `objective`, `runbook`, `deduplication`, `deduplication_time_window`, and `suppress_until_time` fields to `DetectionRule` (and propagated metadata onto `Alert`).
+  - Enforced `suppress_until_time` active-window suppression, `deduplication_time_window` validation, and sliding-window entity deduplication at execution time.
+  - Added standard **SARIF 2.1.0** exporter (`render_sarif`) with severity-mapped levels, `helpUri`/`help` runbooks, `partialFingerprints`, and MITRE properties.
+- **Sigma Field-Map Presets, Modifiers & Batch Compilation (`lw-sigma`)**:
+  - Added `FieldMapPreset` (`identity`, `unity-gateway`, `ocsf`), custom JSON/YAML field map loading (`load_field_map_file`), recursive directory compilation (`compile_sigma_dir`), and `|windash` + `|base64` modifier support (preserving exact base64 casing).
+- **MITRE Gap Reporting & ATLAS Navigator Export (`lw-attack`)**:
+  - Added `CoverageGap`, `attack_gaps`, and `atlas_gaps` computed against pinned MITRE ATT&CK `v16.1` and MITRE ATLAS `v4.6.0` catalogs (including Markdown gap tables).
+  - Added native **MITRE ATLAS Navigator v4.5** layer export (`render_atlas_navigator_json`) via a shared Navigator layer serializer.
+- **CLI Developer Experience (`lw-cli`)**:
+  - Added `lakewatch-local init` starter pack scaffolder, `export-cli` Databricks CLI JSON generator, and `completions` shell script generator (`bash`, `zsh`, `fish`, `powershell`, `elvish`).
+  - Added `--pipe-compiler <builtin|pipesql>` on `run`/`validate`/`test`, `run --format <jsonl|json|sarif>`, `compile-sigma --profile <identity|unity-gateway|ocsf> --field-map <PATH>` + batch directory mode, and `coverage --format atlas-navigator-json`.
+- **Runtime Conformance, Reproducible Benchmark & Node 24 CI (`lw-cli`, `.github/workflows/`)**:
+  - Added runtime event classification conformance tests against captured official Databricks built-in parser definitions (`fluentd_syslog3164`, `microsoft365_audit_sharepoint`, `microsoftdefenderxdr_advanced_hunting`).
+  - Added reproducible 10,000-event offline benchmark (`cargo run --release --example bench`).
+  - Upgraded CI/release actions to Node 24-compatible `v6` (`setup-python@v6`, `upload-artifact@v6`, `download-artifact@v6`), added a dedicated `pipesql-feature` CI job + `cargo deny --all-features check`, and built release binaries with `--features pipesql`.
+  - Documented the release roadmap in [ROADMAP.md](ROADMAP.md).
+
 ## [0.1.0] - 2026-12-13
 
 ### Added

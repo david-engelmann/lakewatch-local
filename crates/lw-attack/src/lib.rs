@@ -89,11 +89,22 @@ pub struct TechniqueCoverage {
     pub rules: Vec<String>,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CoverageGap {
+    pub technique_id: String,
+    pub name: String,
+    pub tactic: String,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CoverageReport {
     pub summary: CoverageSummary,
     pub attack_coverage: Vec<TechniqueCoverage>,
     pub atlas_coverage: Vec<TechniqueCoverage>,
+    #[serde(default)]
+    pub attack_gaps: Vec<CoverageGap>,
+    #[serde(default)]
+    pub atlas_gaps: Vec<CoverageGap>,
     pub rules: Vec<RuleInput>,
 }
 
@@ -177,6 +188,29 @@ pub fn analyze_rules(rules: &[RuleInput]) -> CoverageReport {
     let attack_techniques: Vec<String> = attack_map.keys().cloned().collect();
     let atlas_techniques: Vec<String> = atlas_map.keys().cloned().collect();
 
+    let covered_attack_bases: BTreeSet<String> = attack_techniques
+        .iter()
+        .map(|id| id.split('.').next().unwrap_or(id).to_string())
+        .collect();
+    let attack_gaps: Vec<CoverageGap> = PINNED_ATTACK_TECHNIQUES
+        .iter()
+        .filter(|(id, _, _)| !covered_attack_bases.contains(*id))
+        .map(|(id, name, tactic)| CoverageGap {
+            technique_id: (*id).to_string(),
+            name: (*name).to_string(),
+            tactic: (*tactic).to_string(),
+        })
+        .collect();
+    let atlas_gaps: Vec<CoverageGap> = PINNED_ATLAS_TECHNIQUES
+        .iter()
+        .filter(|(id, _, _)| !atlas_map.contains_key(*id))
+        .map(|(id, name, tactic)| CoverageGap {
+            technique_id: (*id).to_string(),
+            name: (*name).to_string(),
+            tactic: (*tactic).to_string(),
+        })
+        .collect();
+
     let attack_coverage = attack_map
         .into_iter()
         .map(|(id, rule_set)| {
@@ -213,6 +247,8 @@ pub fn analyze_rules(rules: &[RuleInput]) -> CoverageReport {
         },
         attack_coverage,
         atlas_coverage,
+        attack_gaps,
+        atlas_gaps,
         rules: rules.to_vec(),
     }
 }
@@ -253,13 +289,38 @@ pub fn render_markdown(report: &CoverageReport) -> String {
             cov.rules.join(", ")
         ));
     }
+
+    md.push_str("\n## Uncovered Pinned Matrix Gaps\n\n");
+    if report.attack_gaps.is_empty() && report.atlas_gaps.is_empty() {
+        md.push_str("_None — 100% of pinned ATT&CK and ATLAS catalog covered._\n");
+    } else {
+        md.push_str("| Framework | Technique ID | Name | Tactic |\n| --- | --- | --- | --- |\n");
+        for gap in &report.attack_gaps {
+            md.push_str(&format!(
+                "| ATT&CK v{} | {} | {} | {} |\n",
+                report.summary.attack_version, gap.technique_id, gap.name, gap.tactic
+            ));
+        }
+        for gap in &report.atlas_gaps {
+            md.push_str(&format!(
+                "| ATLAS v{} | {} | {} | {} |\n",
+                report.summary.atlas_version, gap.technique_id, gap.name, gap.tactic
+            ));
+        }
+    }
     md
 }
 
-/// Export a valid MITRE ATT&CK Navigator v4.5 JSON layer (including ATLAS metadata).
-pub fn render_navigator_json(report: &CoverageReport) -> Result<String, AttackError> {
-    let techniques: Vec<serde_json::Value> = report
-        .attack_coverage
+fn render_navigator_layer(
+    layer_name: &str,
+    domain: &str,
+    attack_ver: &str,
+    description: String,
+    coverage: &[TechniqueCoverage],
+    meta_name: &str,
+    meta_value: String,
+) -> Result<String, AttackError> {
+    let techniques: Vec<serde_json::Value> = coverage
         .iter()
         .map(|cov| {
             serde_json::json!({
@@ -273,28 +334,15 @@ pub fn render_navigator_json(report: &CoverageReport) -> Result<String, AttackEr
         })
         .collect();
 
-    let atlas_list: Vec<String> = report
-        .atlas_coverage
-        .iter()
-        .map(|c| format!("{} ({})", c.technique_id, c.rules.join(", ")))
-        .collect();
-
     let layer = serde_json::json!({
-        "name": "lakewatch-local Agent Security Coverage",
+        "name": layer_name,
         "versions": {
-            "attack": "16",
+            "attack": attack_ver,
             "navigator": "5.1.0",
             "layer": "4.5"
         },
-        "domain": "enterprise-attack",
-        "description": format!(
-            "Offline Lakewatch rule coverage across {} rules ({} ATT&CK v{}, {} ATLAS v{})",
-            report.summary.total_rules,
-            report.attack_coverage.len(),
-            report.summary.attack_version,
-            report.atlas_coverage.len(),
-            report.summary.atlas_version
-        ),
+        "domain": domain,
+        "description": description,
         "filters": {
             "platforms": ["Linux", "macOS", "Windows", "Cloud", "SaaS"]
         },
@@ -318,8 +366,8 @@ pub fn render_navigator_json(report: &CoverageReport) -> Result<String, AttackEr
         ],
         "metadata": [
             {
-                "name": "mitre_atlas_coverage",
-                "value": atlas_list.join("; ")
+                "name": meta_name,
+                "value": meta_value
             }
         ],
         "showTacticRowBackground": true
@@ -328,46 +376,131 @@ pub fn render_navigator_json(report: &CoverageReport) -> Result<String, AttackEr
     Ok(serde_json::to_string_pretty(&layer)?)
 }
 
+/// Export a valid MITRE ATT&CK Navigator v4.5 JSON layer (including ATLAS metadata).
+pub fn render_navigator_json(report: &CoverageReport) -> Result<String, AttackError> {
+    let atlas_list: Vec<String> = report
+        .atlas_coverage
+        .iter()
+        .map(|c| format!("{} ({})", c.technique_id, c.rules.join(", ")))
+        .collect();
+
+    render_navigator_layer(
+        "lakewatch-local Agent Security Coverage",
+        "enterprise-attack",
+        "16",
+        format!(
+            "Offline Lakewatch rule coverage across {} rules ({} ATT&CK v{}, {} ATLAS v{})",
+            report.summary.total_rules,
+            report.attack_coverage.len(),
+            report.summary.attack_version,
+            report.atlas_coverage.len(),
+            report.summary.atlas_version
+        ),
+        &report.attack_coverage,
+        "mitre_atlas_coverage",
+        atlas_list.join("; "),
+    )
+}
+
+/// Export a valid MITRE ATLAS Navigator v4.5 JSON layer for AI/Agent techniques.
+pub fn render_atlas_navigator_json(report: &CoverageReport) -> Result<String, AttackError> {
+    let gap_list: Vec<String> = report
+        .atlas_gaps
+        .iter()
+        .map(|g| format!("{} ({})", g.technique_id, g.name))
+        .collect();
+
+    render_navigator_layer(
+        "lakewatch-local MITRE ATLAS Coverage",
+        "mitre-atlas",
+        &report.summary.atlas_version,
+        format!(
+            "Offline Lakewatch rule coverage across {} rules (MITRE ATLAS v{})",
+            report.summary.total_rules, report.summary.atlas_version
+        ),
+        &report.atlas_coverage,
+        "mitre_atlas_gaps",
+        gap_list.join("; "),
+    )
+}
+
 pub fn render_json(report: &CoverageReport) -> Result<String, AttackError> {
     Ok(serde_json::to_string_pretty(report)?)
 }
 
+const PINNED_ATTACK_TECHNIQUES: &[(&str, &str, &str)] = &[
+    ("T1005", "Data from Local System", "Collection"),
+    (
+        "T1027",
+        "Obfuscated Files or Information",
+        "Defense Evasion",
+    ),
+    ("T1041", "Exfiltration Over C2 Channel", "Exfiltration"),
+    (
+        "T1048",
+        "Exfiltration Over Alternative Protocol",
+        "Exfiltration",
+    ),
+    ("T1059", "Command and Scripting Interpreter", "Execution"),
+    ("T1078", "Valid Accounts", "Privilege Escalation"),
+    ("T1083", "File and Directory Discovery", "Discovery"),
+    ("T1090", "Proxy", "Command and Control"),
+    ("T1110", "Brute Force", "Credential Access"),
+    (
+        "T1190",
+        "Exploit Public-Facing Application",
+        "Initial Access",
+    ),
+    (
+        "T1548",
+        "Abuse Elevation Control Mechanism",
+        "Privilege Escalation",
+    ),
+    ("T1552", "Unsecured Credentials", "Credential Access"),
+    ("T1562", "Impair Defenses", "Defense Evasion"),
+    (
+        "T1621",
+        "Multi-Factor Authentication Request Generation",
+        "Credential Access",
+    ),
+];
+
+const PINNED_ATLAS_TECHNIQUES: &[(&str, &str, &str)] = &[
+    (
+        "AML.T0024",
+        "Exfiltration via ML Inference API",
+        "Exfiltration",
+    ),
+    (
+        "AML.T0040",
+        "ML Model Inference API Access",
+        "ML Attack Staging",
+    ),
+    ("AML.T0043", "Craft Adversarial Data", "Defense Evasion"),
+    ("AML.T0051", "LLM Prompt Injection", "Execution"),
+    ("AML.T0053", "AI Agent Tool Execution", "Execution"),
+    (
+        "AML.T0054",
+        "LLM Jailbreak / Guardrail Bypass",
+        "Defense Evasion",
+    ),
+    ("AML.T0056", "LLM Meta Prompt Extraction", "Collection"),
+    ("AML.T0057", "LLM Data Leakage", "Exfiltration"),
+];
+
 fn lookup_attack_metadata_opt(id: &str) -> Option<(&'static str, &'static str)> {
     let base = id.split('.').next().unwrap_or(id);
-    match base {
-        "T1005" => Some(("Data from Local System", "Collection")),
-        "T1027" => Some(("Obfuscated Files or Information", "Defense Evasion")),
-        "T1041" => Some(("Exfiltration Over C2 Channel", "Exfiltration")),
-        "T1048" => Some(("Exfiltration Over Alternative Protocol", "Exfiltration")),
-        "T1059" => Some(("Command and Scripting Interpreter", "Execution")),
-        "T1078" => Some(("Valid Accounts", "Privilege Escalation")),
-        "T1083" => Some(("File and Directory Discovery", "Discovery")),
-        "T1090" => Some(("Proxy", "Command and Control")),
-        "T1110" => Some(("Brute Force", "Credential Access")),
-        "T1190" => Some(("Exploit Public-Facing Application", "Initial Access")),
-        "T1548" => Some(("Abuse Elevation Control Mechanism", "Privilege Escalation")),
-        "T1552" => Some(("Unsecured Credentials", "Credential Access")),
-        "T1562" => Some(("Impair Defenses", "Defense Evasion")),
-        "T1621" => Some((
-            "Multi-Factor Authentication Request Generation",
-            "Credential Access",
-        )),
-        _ => None,
-    }
+    PINNED_ATTACK_TECHNIQUES
+        .iter()
+        .find(|(tid, _, _)| *tid == base)
+        .map(|(_, name, tactic)| (*name, *tactic))
 }
 
 fn lookup_atlas_metadata_opt(id: &str) -> Option<(&'static str, &'static str)> {
-    match id {
-        "AML.T0024" => Some(("Exfiltration via ML Inference API", "Exfiltration")),
-        "AML.T0040" => Some(("ML Model Inference API Access", "ML Attack Staging")),
-        "AML.T0043" => Some(("Craft Adversarial Data", "Defense Evasion")),
-        "AML.T0051" => Some(("LLM Prompt Injection", "Execution")),
-        "AML.T0053" => Some(("AI Agent Tool Execution", "Execution")),
-        "AML.T0054" => Some(("LLM Jailbreak / Guardrail Bypass", "Defense Evasion")),
-        "AML.T0056" => Some(("LLM Meta Prompt Extraction", "Collection")),
-        "AML.T0057" => Some(("LLM Data Leakage", "Exfiltration")),
-        _ => None,
-    }
+    PINNED_ATLAS_TECHNIQUES
+        .iter()
+        .find(|(tid, _, _)| *tid == id)
+        .map(|(_, name, tactic)| (*name, *tactic))
 }
 
 fn lookup_attack_metadata(id: &str) -> (&'static str, &'static str) {
@@ -499,8 +632,51 @@ mod tests {
     fn renders_empty_navigator_layer_cleanly() {
         let report = analyze_rules(&[]);
         assert_eq!(report.summary.total_rules, 0);
+        assert_eq!(report.attack_gaps.len(), PINNED_ATTACK_TECHNIQUES.len());
+        assert_eq!(report.atlas_gaps.len(), PINNED_ATLAS_TECHNIQUES.len());
         let nav = render_navigator_json(&report).unwrap();
         let parsed: serde_json::Value = serde_json::from_str(&nav).unwrap();
         assert_eq!(parsed["techniques"].as_array().unwrap().len(), 0);
+        let atlas_nav = render_atlas_navigator_json(&report).unwrap();
+        let atlas_parsed: serde_json::Value = serde_json::from_str(&atlas_nav).unwrap();
+        assert_eq!(atlas_parsed["domain"], "mitre-atlas");
+        assert_eq!(atlas_parsed["techniques"].as_array().unwrap().len(), 0);
+    }
+
+    #[test]
+    fn reports_gaps_in_markdown_and_exports_atlas_navigator_layer() {
+        let rules = vec![RuleInput {
+            name: "prompt_rule".into(),
+            severity: "HIGH".into(),
+            mode: "streaming".into(),
+            mitre_attack: vec!["T1059.004".into()],
+            mitre_atlas: vec!["AML.T0051".into()],
+            mitre_version: None,
+            false_positives: vec![],
+            enabled: true,
+        }];
+        let report = analyze_rules(&rules);
+        assert!(!report.attack_gaps.iter().any(|g| g.technique_id == "T1059"));
+        assert!(report.attack_gaps.iter().any(|g| g.technique_id == "T1005"));
+        assert!(!report
+            .atlas_gaps
+            .iter()
+            .any(|g| g.technique_id == "AML.T0051"));
+        assert!(report
+            .atlas_gaps
+            .iter()
+            .any(|g| g.technique_id == "AML.T0057"));
+
+        let md = render_markdown(&report);
+        assert!(md.contains("## Uncovered Pinned Matrix Gaps"));
+        assert!(md.contains("| ATT&CK v16.1 | T1005 | Data from Local System | Collection |"));
+        assert!(md.contains("| ATLAS v4.6.0 | AML.T0057 | LLM Data Leakage | Exfiltration |"));
+
+        let atlas_nav = render_atlas_navigator_json(&report).unwrap();
+        let parsed: serde_json::Value = serde_json::from_str(&atlas_nav).unwrap();
+        assert_eq!(parsed["domain"], "mitre-atlas");
+        assert_eq!(parsed["versions"]["attack"], PINNED_ATLAS_VERSION);
+        assert_eq!(parsed["techniques"][0]["techniqueID"], "AML.T0051");
+        assert_eq!(parsed["techniques"][0]["score"], 1);
     }
 }

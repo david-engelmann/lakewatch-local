@@ -32,7 +32,7 @@ jobs:
           targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
       - name: Build lakewatch-local binary
-        run: cargo build --release --locked --bin lakewatch-local --target ${{ matrix.target }}
+        run: cargo build --release --locked --bin lakewatch-local --features pipesql --target ${{ matrix.target }}
       - name: Package release archive and checksum
         shell: bash
         run: |
@@ -42,7 +42,7 @@ jobs:
           cp LICENSE README.md CHANGELOG.md COMPATIBILITY.md "dist/${stage}/"
           tar -C dist -czf "dist/${stage}.tar.gz" "${stage}"
           (cd dist && shasum -a 256 "${stage}.tar.gz" > "${stage}.tar.gz.sha256")
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: release-${{ matrix.target }}
           path: |
@@ -54,7 +54,7 @@ jobs:
     needs: build-binaries
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           path: artifacts
           merge-multiple: true

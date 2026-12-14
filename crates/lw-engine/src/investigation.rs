@@ -185,3 +185,114 @@ fn union(parent: &mut [usize], a: usize, b: usize) {
         parent[rb] = ra;
     }
 }
+
+fn sarif_level(severity: Severity) -> &'static str {
+    match severity {
+        Severity::Critical | Severity::High => "error",
+        Severity::Medium => "warning",
+        Severity::Low | Severity::Info => "note",
+    }
+}
+
+/// Export alerts as a standard SARIF 2.1.0 JSON report for GitHub Code Scanning and CI gates.
+pub fn render_sarif(alerts: &[Alert]) -> Result<String, EngineError> {
+    let mut rules_by_name: std::collections::BTreeMap<&str, serde_json::Value> =
+        std::collections::BTreeMap::new();
+    let mut results = Vec::with_capacity(alerts.len());
+
+    for alert in alerts {
+        rules_by_name
+            .entry(alert.rule_name.as_str())
+            .or_insert_with(|| {
+                let mut rule_obj = serde_json::json!({
+                    "id": alert.rule_name,
+                    "name": alert.rule_name,
+                    "shortDescription": { "text": alert.description },
+                    "defaultConfiguration": {
+                        "level": sarif_level(alert.severity),
+                    },
+                    "properties": {
+                        "severity": alert.severity.to_string(),
+                        "mitre_attack": alert.mitre_attack,
+                        "mitre_atlas": alert.mitre_atlas,
+                        "fidelity": alert.fidelity,
+                        "category": alert.category,
+                        "objective": alert.objective,
+                    }
+                });
+                if let Some(runbook) = &alert.runbook {
+                    if let Some(map) = rule_obj.as_object_mut() {
+                        if runbook.starts_with("http://") || runbook.starts_with("https://") {
+                            map.insert("helpUri".to_string(), serde_json::json!(runbook));
+                        } else {
+                            map.insert("help".to_string(), serde_json::json!({ "text": runbook }));
+                        }
+                    }
+                }
+                rule_obj
+            });
+
+        let summary_msg = if alert.description.is_empty() {
+            format!(
+                "Alert {} triggered by rule {}",
+                alert.alert_id, alert.rule_name
+            )
+        } else {
+            format!("[{}] {}", alert.severity, alert.description)
+        };
+        let uri = alert
+            .trace_id
+            .clone()
+            .or_else(|| alert.principal.clone())
+            .unwrap_or_else(|| "lakewatch://events".to_string());
+
+        results.push(serde_json::json!({
+            "ruleId": alert.rule_name,
+            "level": sarif_level(alert.severity),
+            "message": { "text": summary_msg },
+            "locations": [{
+                "physicalLocation": {
+                    "artifactLocation": { "uri": uri }
+                }
+            }],
+            "partialFingerprints": {
+                "alertId/v1": alert.alert_id
+            },
+            "properties": {
+                "severity": alert.severity.to_string(),
+                "mode": alert.mode,
+                "event_time": alert.event_time,
+                "triggered_at": alert.triggered_at,
+                "principal": alert.principal,
+                "source_ip": alert.source_ip,
+                "trace_id": alert.trace_id,
+                "mitre_attack": alert.mitre_attack,
+                "mitre_atlas": alert.mitre_atlas,
+                "fidelity": alert.fidelity,
+                "category": alert.category,
+                "objective": alert.objective,
+                "runbook": alert.runbook,
+                "fields": alert.fields,
+            }
+        }));
+    }
+
+    let sarif = serde_json::json!({
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [{
+            "tool": {
+                "driver": {
+                    "name": "lakewatch-local",
+                    "version": env!("CARGO_PKG_VERSION"),
+                    "informationUri": "https://github.com/david-engelmann/lakewatch-local",
+                    "rules": rules_by_name.into_values().collect::<Vec<_>>(),
+                }
+            },
+            "results": results,
+        }]
+    });
+
+    serde_json::to_string_pretty(&sarif)
+        .map_err(|e| EngineError::Runtime(format!("failed to serialize SARIF: {e}")))
+}

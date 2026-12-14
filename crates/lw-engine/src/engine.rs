@@ -300,6 +300,12 @@ impl DetectionEngine {
         if !rule.enabled {
             return Ok(Vec::new());
         }
+        if rule
+            .suppress_until_time
+            .is_some_and(|until| self.now < until)
+        {
+            return Ok(Vec::new());
+        }
 
         let compiled_sql = validate_rule_query(rule, self.compiler.as_ref())?;
         let df = self.ctx.sql(&compiled_sql).await.map_err(|e| {
@@ -341,6 +347,10 @@ impl DetectionEngine {
                     description: rule.description.clone(),
                     mitre_attack: rule.mitre_attack.clone(),
                     mitre_atlas: rule.mitre_atlas.clone(),
+                    fidelity: rule.fidelity.clone(),
+                    category: rule.category.clone(),
+                    objective: rule.objective.clone(),
+                    runbook: rule.runbook.clone(),
                     triggered_at: self.now,
                     event_time,
                     principal,
@@ -349,6 +359,12 @@ impl DetectionEngine {
                     fields,
                 });
             }
+        }
+
+        if rule.deduplication == Some(true) {
+            let window_raw = rule.deduplication_time_window.as_deref().unwrap_or("1h");
+            let window = crate::investigation::parse_duration_str(window_raw)?;
+            alerts = deduplicate_alerts(alerts, window);
         }
 
         Ok(alerts)
@@ -502,7 +518,56 @@ pub fn validate_rule_query(
             rule.name
         )));
     }
+    if let Some(window) = &rule.deduplication_time_window {
+        let dur = crate::investigation::parse_duration_str(window)?;
+        if dur.num_seconds() <= 0 {
+            return Err(EngineError::Runtime(format!(
+                "rule '{}' deduplication_time_window must be > 0 (got '{window}')",
+                rule.name
+            )));
+        }
+    }
     compiler.compile_to_datafusion(&rule.query)
+}
+
+type DedupKey = (Option<String>, Option<String>, Option<String>);
+
+fn deduplicate_alerts(mut alerts: Vec<Alert>, window: chrono::Duration) -> Vec<Alert> {
+    if alerts.len() <= 1 || window.num_seconds() <= 0 {
+        return alerts;
+    }
+    alerts.sort_by(|a, b| {
+        a.event_time
+            .cmp(&b.event_time)
+            .then_with(|| a.alert_id.cmp(&b.alert_id))
+    });
+    let mut last_kept: BTreeMap<DedupKey, DateTime<Utc>> = BTreeMap::new();
+    let mut kept = Vec::with_capacity(alerts.len());
+    for alert in alerts {
+        let fallback_trace = if alert.principal.is_none() && alert.source_ip.is_none() {
+            alert.trace_id.clone()
+        } else {
+            None
+        };
+        if alert.principal.is_none() && alert.source_ip.is_none() && fallback_trace.is_none() {
+            kept.push(alert);
+            continue;
+        }
+        let key = (
+            alert.principal.clone(),
+            alert.source_ip.clone(),
+            fallback_trace,
+        );
+        let emit = match last_kept.get(&key) {
+            Some(prev) => alert.event_time - *prev >= window,
+            None => true,
+        };
+        if emit {
+            last_kept.insert(key, alert.event_time);
+            kept.push(alert);
+        }
+    }
+    kept
 }
 
 fn contains_aggregation_outside_quotes(query: &str) -> bool {

@@ -203,6 +203,7 @@ async fn conformance_live_sql_pipe_probe_parity() {
         enabled: true,
         false_positives: vec![],
         mitre_version: None,
+        ..Default::default()
     };
 
     let alerts = engine.execute_rule(&rule).await.unwrap();
@@ -351,6 +352,7 @@ async fn conformance_lookup_cidr_parity() {
             enabled: true,
             false_positives: vec![],
             mitre_version: None,
+            ..Default::default()
         };
         let alerts = engine.execute_rule(&rule).await.unwrap();
         assert_eq!(alerts.len(), 1);
@@ -568,4 +570,96 @@ fn conformance_live_server_parser_verdicts_and_teardown() {
         !catalogs.contains(&"agent_lakewatch"),
         "temporary catalog agent_lakewatch must be dropped: {catalogs:?}"
     );
+}
+
+#[test]
+fn conformance_builtin_parser_runtime_execution() {
+    let builtin_dir = conformance_dir().join("captured").join("builtin_parsers");
+    let cases = [
+        (
+            "builtin-parsers_06aef9b0-d63a-4c82-adb2-8d5db4dbc906.latest.json",
+            "fluentd_syslog3164",
+            serde_json::json!({
+                "time": "2026-12-10 11:58:00 +0000",
+                "host": "edge-gw.example.test",
+                "ident": "sshd",
+                "message": "Accepted publickey for agent-bot",
+                "tag": "syslog.auth",
+                "pri": 38,
+                "pid": 4242
+            }),
+            Some("edge-gw.example.test"),
+            None,
+        ),
+        (
+            "builtin-parsers_07d93a26-0210-429f-9b3f-7c6d71435cbc.latest.json",
+            "microsoft365_audit_sharepoint",
+            serde_json::json!({
+                "CreationTime": "2026-12-10T11:59:00Z",
+                "Id": "sp-evt-1",
+                "Operation": "FileAccessed",
+                "UserId": "agent-bot@example.test",
+                "ClientIP": "198.51.100.42",
+                "SiteUrl": "https://sharepoint.example.test/sites/eng",
+                "TargetUserOrGroupName": "auditor@example.test"
+            }),
+            None,
+            Some("198.51.100.42"),
+        ),
+        (
+            "builtin-parsers_0517a896-c59e-49cd-bc35-c4d928f3ba0f.latest.json",
+            "microsoftdefenderxdr_advanced_hunting",
+            serde_json::json!({
+                "time": "2026-12-10T11:59:30Z",
+                "tenantId": "tenant-001",
+                "category": "AdvancedHunting-DeviceProcessEvents",
+                "properties": {
+                    "Timestamp": "2026-12-10T11:59:30Z",
+                    "AccountUpn": "agent-bot@example.test",
+                    "RemoteIP": "198.51.100.77",
+                    "RemoteUrl": "https://exfil.example.test/drop",
+                    "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+            }),
+            None,
+            Some("198.51.100.77"),
+        ),
+    ];
+
+    for (filename, expected_name, event_val, expected_host, expected_ip) in cases {
+        let raw = std::fs::read_to_string(builtin_dir.join(filename)).unwrap();
+        let cap: BuiltinParserVersionCapture = serde_json::from_str(&raw).unwrap();
+        let mut spec = validate_parser_yaml(&cap.spec)
+            .unwrap_or_else(|e| panic!("failed to validate {expected_name}: {e}"));
+        if spec.name.is_none() {
+            spec.name = Some(cap.parser_name.clone());
+        }
+        assert_eq!(spec.effective_name(), expected_name);
+
+        let pipeline = ParserPipeline::new(vec![spec]);
+        let report = pipeline.parse_jsonl_str(&event_val.to_string(), expected_name);
+        assert_eq!(
+            report.matched_count, 1,
+            "failed runtime classification for {expected_name}: {:?}",
+            report.unmatched_rows
+        );
+        let row = &report.matched_rows[0];
+        assert_eq!(row.lw_meta.parser_name, expected_name);
+        assert!(!row.lw_id.is_empty());
+        assert_eq!(row.time.format("%Y-%m-%d").to_string(), "2026-12-10");
+        if let Some(host) = expected_host {
+            assert!(
+                row.lw_observables.hostnames.contains(&host.to_string()),
+                "{expected_name} missing hostname observable '{host}': {:?}",
+                row.lw_observables
+            );
+        }
+        if let Some(ip) = expected_ip {
+            assert!(
+                row.lw_observables.ip_addresses.contains(&ip.to_string()),
+                "{expected_name} missing IP observable '{ip}': {:?}",
+                row.lw_observables
+            );
+        }
+    }
 }
