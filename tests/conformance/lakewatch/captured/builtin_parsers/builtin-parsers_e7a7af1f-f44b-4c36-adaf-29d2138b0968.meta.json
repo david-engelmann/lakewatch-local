@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/e7a7af1f-f44b-4c36-adaf-29d2138b0968",
+  "parser_id": "e7a7af1f-f44b-4c36-adaf-29d2138b0968",
+  "parser_name": "aws_guardduty",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AWS"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AWS GuardDuty"
+    }
+  ]
+}

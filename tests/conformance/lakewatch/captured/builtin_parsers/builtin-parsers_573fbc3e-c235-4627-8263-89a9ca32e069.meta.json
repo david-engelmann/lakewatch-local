@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/573fbc3e-c235-4627-8263-89a9ca32e069",
+  "parser_id": "573fbc3e-c235-4627-8263-89a9ca32e069",
+  "parser_name": "openai_audit",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "OpenAI"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "OpenAI Audit"
+    },
+    {
+      "key": "lw.connector",
+      "value": "openai"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_log_entries"
+    }
+  ]
+}

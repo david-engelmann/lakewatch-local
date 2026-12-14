@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/38949e98-51bc-4b23-8265-b6b133a87a23",
+  "parser_id": "38949e98-51bc-4b23-8265-b6b133a87a23",
+  "parser_name": "netskope_application",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Netskope"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Netskope Application"
+    },
+    {
+      "key": "lw.connector",
+      "value": "netskope_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "application"
+    }
+  ]
+}

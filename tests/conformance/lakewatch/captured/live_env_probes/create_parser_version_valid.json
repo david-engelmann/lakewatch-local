@@ -1,0 +1,12 @@
+{
+  "create_time": "2026-12-14T01:24:51.028138634Z",
+  "created_by": {
+    "id": "00000000000000",
+    "principal_type": "REGULAR_USER"
+  },
+  "description": "v2 confirm probe",
+  "name": "parsers/8af31230-976e-49b2-8ec6-0f679e290986/versions/2",
+  "parser_name": "agent_lw_unity_gateway",
+  "spec": "description: Custom parser for Databricks Unity Gateway Unified Trace Table OTel records\ntime:\n  coalesce:\n    - path: start_time\n      time_formats: [\"#rfc3339\"]\nfields:\n  - name: trace_id\n    type: STRING\n    required: true\n  - name: span_id\n    type: STRING\n    required: true\n  - name: principal_email\n    type: STRING\n    path: resource.principal_email\n    observables:\n      - email\n  - name: source_ip\n    type: STRING\n    path: attributes.client_ip\n    observables:\n      - ip\n  - name: tool_name\n    type: STRING\n    path: attributes.mcp_tool_name\n  - name: policy_outcome\n    type: STRING\n    path: attributes.databricks_policy_evaluation_outcome\n    validate:\n      in: [\"ALLOW\", \"DENY\", \"ASK\", \"TRANSFORM\", \"ERROR\"]\n  - name: payload_truncated\n    type: BOOLEAN\n    path: attributes.databricks_trace_payload_truncated\n  - name: tool_args\n    type: STRING\n    path: attributes.mcp_tool_args\n  - name: mcp_server\n    type: STRING\n    path: attributes.mcp_server_name\n  - name: prompt_text\n    type: STRING\n    path: attributes.gen_ai_prompt\n  - name: response_text\n    type: STRING\n    path: attributes.gen_ai_completion\n  - name: model_name\n    type: STRING\n    path: attributes.gen_ai_request_model\n  - name: payload_bytes\n    type: INT\n    path: attributes.databricks_trace_payload_bytes\n  - name: cli_command\n    type: STRING\n    path: attributes.agent_cli_command\n  - name: destination_url\n    type: STRING\n    path: attributes.egress_url\n    observables:\n      - url\n  - name: destination_host\n    type: STRING\n    path: attributes.egress_host\n    observables:\n      - hostname\n  - name: file_path\n    type: STRING\n    path: attributes.target_file_path\n  - name: file_hash\n    type: STRING\n    path: attributes.target_file_sha256\n    observables:\n      - hash\n  - name: token_count\n    type: INT\n    path: attributes.gen_ai_usage_total_tokens\n  - name: extra_attrs\n    type: VARIANT\n    path: attributes.extra\n    scan_for_observables:\n      ip:\n        equals: [remote_ip]\n      email:\n        ends_with: [_email]\n      url:\n        ends_with: [_url]",
+  "version": 2
+}

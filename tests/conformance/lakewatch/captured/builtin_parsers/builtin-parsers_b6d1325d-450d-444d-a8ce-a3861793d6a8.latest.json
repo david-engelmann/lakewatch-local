@@ -1,0 +1,17 @@
+{
+  "description": "Monitors for connections in your environment.",
+  "name": "builtin-parsers/b6d1325d-450d-444d-a8ce-a3861793d6a8/versions/1",
+  "parser_name": "lacework_connections",
+  "spec": "description: Monitors for connections in your environment.\nfields:\n- name: DST_ENTITY_ID\n  type: VARIANT\n  required: true\n- name: DST_ENTITY_TYPE\n  type: STRING\n  required: true\n- name: DST_IN_BYTES\n  type: BIGINT\n  required: true\n- name: DST_OUT_BYTES\n  type: BIGINT\n  required: true\n- name: ENDPOINT_DETAILS\n  type: ARRAY\n  required: true\n  path: ENDPOINT_DETAILS\n  element:\n    type: VARIANT\n    fields:\n    - name: dst_ip_addr\n      type: STRING\n      observables:\n      - ip\n    - name: dst_port\n      type: BIGINT\n    - name: protocol\n      type: STRING\n    - name: src_ip_addr\n      type: STRING\n      observables:\n      - ip\n- name: END_TIME\n  type: TIMESTAMP\n  time_formats:\n  - EEE, d MMM yyyy HH:mm:ss xx\n  - yyyy-M-d HH:mm:ss.SSSSSS\n  - yyyy-M-d HH:mm:ss.SSSSSS xx\n- name: NUM_CONNS\n  type: BIGINT\n- name: SRC_ENTITY_ID\n  type: VARIANT\n  required: true\n- name: SRC_ENTITY_TYPE\n  type: STRING\n  required: true\n- name: SRC_IN_BYTES\n  type: BIGINT\n  required: true\n- name: SRC_OUT_BYTES\n  type: BIGINT\n  required: true\ntime:\n  coalesce:\n  - path: START_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Connections"
+    }
+  ],
+  "version": 1
+}

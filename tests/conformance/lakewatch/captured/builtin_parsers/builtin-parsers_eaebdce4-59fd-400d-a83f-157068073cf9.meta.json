@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/eaebdce4-59fd-400d-a83f-157068073cf9",
+  "parser_id": "eaebdce4-59fd-400d-a83f-157068073cf9",
+  "parser_name": "sentinelone_deep_visibility",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "SentinelOne"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "SentinelOne Deep Visibility"
+    }
+  ]
+}

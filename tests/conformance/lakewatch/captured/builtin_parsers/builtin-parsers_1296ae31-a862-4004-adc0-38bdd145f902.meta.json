@@ -1,0 +1,16 @@
+{
+  "latest_version": 2,
+  "name": "builtin-parsers/1296ae31-a862-4004-adc0-38bdd145f902",
+  "parser_id": "1296ae31-a862-4004-adc0-38bdd145f902",
+  "parser_name": "databricks_audit",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Databricks"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Databricks Audit"
+    }
+  ]
+}

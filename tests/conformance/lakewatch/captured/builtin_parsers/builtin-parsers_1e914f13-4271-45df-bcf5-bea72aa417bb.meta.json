@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/1e914f13-4271-45df-bcf5-bea72aa417bb",
+  "parser_id": "1e914f13-4271-45df-bcf5-bea72aa417bb",
+  "parser_name": "lacework_user_login",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework User Login"
+    }
+  ]
+}

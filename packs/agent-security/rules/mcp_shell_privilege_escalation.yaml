@@ -1,0 +1,22 @@
+kind: Rule
+name: mcp_shell_privilege_escalation
+mode: streaming
+severity: CRITICAL
+mitre_attack:
+  - T1548
+mitre_atlas:
+  - AML.T0053
+mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+false_positives:
+  - Authorized infrastructure provisioning agents installing approved packages with sudo
+description: Detects MCP shell execution tools invoking sudo, SUID changes, or piped remote shell execution
+query: |
+  SELECT time, trace_id, principal_email, mcp_server, tool_name, tool_args, cli_command
+  FROM unified_traces
+  WHERE LOWER(COALESCE(tool_name, '')) IN ('shell_exec', 'bash', 'run_command', 'terminal')
+    AND (
+      LOWER(COALESCE(tool_args, '') || ' ' || COALESCE(cli_command, '')) LIKE '%sudo %'
+      OR LOWER(COALESCE(tool_args, '') || ' ' || COALESCE(cli_command, '')) LIKE '%chmod +s%'
+      OR LOWER(COALESCE(tool_args, '') || ' ' || COALESCE(cli_command, '')) LIKE '%| sh%'
+      OR LOWER(COALESCE(tool_args, '') || ' ' || COALESCE(cli_command, '')) LIKE '%| bash%'
+    )

@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/4762eabd-8cb7-4ab2-be08-801f00663225",
+  "parser_id": "4762eabd-8cb7-4ab2-be08-801f00663225",
+  "parser_name": "aws_s3_server_access",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AWS"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AWS S3 Server Access"
+    }
+  ]
+}

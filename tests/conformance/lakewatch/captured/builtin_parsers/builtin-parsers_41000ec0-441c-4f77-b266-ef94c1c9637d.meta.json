@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/41000ec0-441c-4f77-b266-ef94c1c9637d",
+  "parser_id": "41000ec0-441c-4f77-b266-ef94c1c9637d",
+  "parser_name": "duo_administrator",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Duo"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Duo Administrator"
+    },
+    {
+      "key": "lw.connector",
+      "value": "duo_security_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "administrator_logs"
+    }
+  ]
+}

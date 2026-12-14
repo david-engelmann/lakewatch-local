@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/c6611503-b8fa-4159-92c6-63d7c67f348a",
+  "parser_id": "c6611503-b8fa-4159-92c6-63d7c67f348a",
+  "parser_name": "azure_signin",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Azure"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Microsoft Entra ID Sign-in"
+    }
+  ]
+}

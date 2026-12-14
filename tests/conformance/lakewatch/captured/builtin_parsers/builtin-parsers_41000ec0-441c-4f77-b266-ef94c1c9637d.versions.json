@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Duo administrator activity events read from the Admin API v2 activity logs endpoint.",
+    "name": "builtin-parsers/41000ec0-441c-4f77-b266-ef94c1c9637d/versions/1",
+    "version": 1
+  }
+]

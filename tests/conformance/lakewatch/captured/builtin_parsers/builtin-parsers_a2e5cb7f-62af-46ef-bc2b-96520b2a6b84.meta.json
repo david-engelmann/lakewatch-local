@@ -1,0 +1,16 @@
+{
+  "latest_version": 2,
+  "name": "builtin-parsers/a2e5cb7f-62af-46ef-bc2b-96520b2a6b84",
+  "parser_id": "a2e5cb7f-62af-46ef-bc2b-96520b2a6b84",
+  "parser_name": "zscaler_zia_web_log",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Zscaler"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Zscaler ZIA Web Log"
+    }
+  ]
+}

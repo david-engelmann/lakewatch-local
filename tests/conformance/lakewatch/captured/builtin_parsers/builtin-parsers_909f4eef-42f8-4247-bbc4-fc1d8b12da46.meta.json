@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/909f4eef-42f8-4247-bbc4-fc1d8b12da46",
+  "parser_id": "909f4eef-42f8-4247-bbc4-fc1d8b12da46",
+  "parser_name": "netskope_alert_ctep",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Netskope"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Netskope Alert CTEP"
+    },
+    {
+      "key": "lw.connector",
+      "value": "netskope_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "alert_ctep"
+    }
+  ]
+}

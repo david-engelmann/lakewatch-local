@@ -1,0 +1,17 @@
+{
+  "description": "DNS queries, responses, and policy actions recorded by Zscaler Internet Access.",
+  "name": "builtin-parsers/8582364d-55ac-49f4-96c5-f9688b94ca80/versions/2",
+  "parser_name": "zscaler_zia_dns_log",
+  "spec": "description: \"DNS queries, responses, and policy actions recorded by Zscaler Internet Access.\"\nfields:\n- name: sourcetype\n  type: STRING\n  required: true\n  comment: The type of source generating the log event.\n- name: category\n  type: STRING\n  comment: The event category\n  path: event.category\n- name: clt_sip\n  type: STRING\n  observables:\n  - ip\n  comment: The IP address of the user\n  path: event.clt_sip\n- name: department\n  type: STRING\n  comment: The department of the user\n  path: event.department\n- name: devicehostname\n  type: STRING\n  comment: The hostname of the device\n  path: event.devicehostname\n- name: deviceowner\n  type: STRING\n  comment: The owner of the device\n  path: event.deviceowner\n- name: dns_req\n  type: STRING\n  observables:\n  - domain\n  comment: The DNS request\n  path: event.dns_req\n- name: dns_reqtype\n  type: STRING\n  required: true\n  comment: The DNS request type\n  path: event.dns_reqtype\n- name: dns_resp\n  type: STRING\n  comment: The DNS response\n  path: event.dns_resp\n- name: durationms\n  type: BIGINT\n  comment: The duration of the DNS request in milliseconds\n  path: event.durationms\n- name: location\n  type: STRING\n  comment: The event location\n  path: event.location\n- name: reqaction\n  type: STRING\n  comment: The name of the action that was applied to the DNS request\n  path: event.reqaction\n- name: reqrulelabel\n  type: STRING\n  comment: The name of the rule that was applied to the DNS request\n  path: event.reqrulelabel\n- name: resaction\n  type: STRING\n  comment: The name of the action that was applied to the DNS response\n  path: event.resaction\n- name: respipcategory\n  type: STRING\n  comment: The response IP category\n  path: event.respipcategory\n- name: resrulelabel\n  type: STRING\n  comment: The name of the rule that was applied to the DNS response\n  path: event.resrulelabel\n- name: srv_dip\n  type: STRING\n  observables:\n  - ip\n  comment: The server IP\n  path: event.srv_dip\n- name: srv_dport\n  type: BIGINT\n  comment: The server port\n  path: event.srv_dport\n- name: user\n  type: STRING\n  required: true\n  observables:\n  - email\n  - username\n  - actor_id\n  comment: The login name in email address format\n  path: event.user\n- name: event\n  type: VARIANT\n  required: true\n  comment: The dns log event.\ntime:\n  coalesce:\n  - path: event.datetime\n    regexp: ^[A-Za-z]{3} (.*)$\n    match_group_index: 1\n    time_formats:\n    - MMM d HH:mm:ss yyyy\n    - MMM  d HH:mm:ss yyyy\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Zscaler"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Zscaler ZIA DNS Log"
+    }
+  ],
+  "version": 2
+}

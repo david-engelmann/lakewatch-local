@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/d2fda2c3-e16e-41a4-bf8e-87a968ee6ee6",
+  "parser_id": "d2fda2c3-e16e-41a4-bf8e-87a968ee6ee6",
+  "parser_name": "gcp_http_load_balancer",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Google Cloud"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Google Cloud HTTP Load Balancer"
+    }
+  ]
+}

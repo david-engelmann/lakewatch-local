@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/21898997-fd59-43dc-a3ee-669415857d0d",
+  "parser_id": "21898997-fd59-43dc-a3ee-669415857d0d",
+  "parser_name": "pushsecurity_activity",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Push Security"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Push Security Activity"
+    }
+  ]
+}

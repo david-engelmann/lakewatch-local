@@ -1,0 +1,25 @@
+{
+  "description": "Anthropic Compliance API chat messages, read per chat.",
+  "name": "builtin-parsers/ef80da0a-a1c6-4d14-af56-26b4214ba570/versions/1",
+  "parser_name": "anthropic_messages",
+  "spec": "description: \"Anthropic Compliance API chat messages, read per chat.\"\nfields:\n  - name: chat_id\n    type: STRING\n    comment: \"Identifier of the chat the message belongs to.\"\n  - name: id\n    type: STRING\n    comment: \"Identifier of the message, scoped to its chat.\"\n  - name: role\n    type: STRING\n  - name: content\n    type: VARIANT\n    comment: \"Message content. It is not scanned for observables.\"\n  - name: files\n    type: VARIANT\n  - name: generated_files\n    type: VARIANT\n  - name: artifacts\n    type: VARIANT\n  - name: created_at\n    type: TIMESTAMP\n    time_formats: [\"#rfc3339\"]\n    comment: \"Time the message was created; this is the event time.\"\n\ntime:\n  coalesce:\n    - path: created_at\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Anthropic"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Anthropic Messages"
+    },
+    {
+      "key": "lw.connector",
+      "value": "anthropic"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "messages"
+    }
+  ],
+  "version": 1
+}

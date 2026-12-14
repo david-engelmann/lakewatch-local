@@ -1,0 +1,17 @@
+{
+  "description": "Administrative actions, user management, and authentication events in Island.",
+  "name": "builtin-parsers/9df0e69f-afec-41d7-bf53-c1c25b581da7/versions/1",
+  "parser_name": "island_audit",
+  "spec": "description: \"Administrative actions, user management, and authentication events in Island.\"\nfields:\n- name: id\n  type: STRING\n  required: true\n  comment: Unique identifier for the audit event\n- name: tenant_id\n  type: STRING\n  comment: Island tenant identifier\n- name: source\n  type: STRING\n  comment: Source of the audit event (e.g., AdminAction, SystemEvent)\n- name: action\n  type: STRING\n  required: true\n  comment: The action performed (e.g., Create, View, Login, AddUserToRole)\n- name: audit_type\n  type: STRING\n  required: true\n  comment: Category of audit event (e.g., Authentication, UserManagement, AdminManagement)\n- name: email\n  type: STRING\n  observables:\n  - email\n  comment: Email address of the user performing the action\n- name: user_id\n  type: STRING\n  observables:\n  - actor_id\n  comment: Unique identifier of the user\n- name: entity_id\n  type: STRING\n  required: true\n  comment: Identifier of the entity being acted upon\n- name: entity_name\n  type: STRING\n  comment: Name of the entity being acted upon\n- name: entity_type\n  type: STRING\n  required: true\n  comment: Type of entity (e.g., UserSession, RoleEntity, Admin, User, ManagementConsole)\n- name: source_ip\n  type: STRING\n  observables:\n  - ip\n  comment: IP address from which the action originated\ntime:\n  coalesce:\n  - path: timestamp\n    time_formats:\n    - '#rfc3339'\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Island"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Island Audit"
+    }
+  ],
+  "version": 1
+}

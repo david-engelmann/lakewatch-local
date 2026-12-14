@@ -1,0 +1,1 @@
+{"start_time":"2026-12-10T11:58:30Z","trace_id":"trav-n1","span_id":"s-1","resource":{"principal_email":"dev@example.test"},"attributes":{"client_ip":"10.0.0.21","mcp_server_name":"filesystem","mcp_tool_name":"read_file","target_file_path":"/workspace/src/main.rs","mcp_tool_args":"{\"path\":\"/workspace/src/main.rs\"}","databricks_policy_evaluation_outcome":"ALLOW"}}

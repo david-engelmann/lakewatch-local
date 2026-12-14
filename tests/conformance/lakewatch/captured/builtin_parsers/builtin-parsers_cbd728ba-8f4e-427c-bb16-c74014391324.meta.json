@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/cbd728ba-8f4e-427c-bb16-c74014391324",
+  "parser_id": "cbd728ba-8f4e-427c-bb16-c74014391324",
+  "parser_name": "anthropic_chats",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Anthropic"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Anthropic Chats"
+    },
+    {
+      "key": "lw.connector",
+      "value": "anthropic"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "chats"
+    }
+  ]
+}

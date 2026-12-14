@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Netskope compromised credential alerts from the Data Export alerts endpoint.",
+    "name": "builtin-parsers/24fe690e-1b4b-4368-a537-9b1cb22741e3/versions/1",
+    "version": 1
+  }
+]

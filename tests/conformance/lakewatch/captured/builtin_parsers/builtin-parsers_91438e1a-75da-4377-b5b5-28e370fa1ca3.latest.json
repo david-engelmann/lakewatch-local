@@ -1,0 +1,17 @@
+{
+  "description": "Summarizes and aggregates details about machines in your environment.",
+  "name": "builtin-parsers/91438e1a-75da-4377-b5b5-28e370fa1ca3/versions/1",
+  "parser_name": "lacework_machine_summary",
+  "spec": "description: Summarizes and aggregates details about machines in your environment.\nfields:\n- name: END_TIME\n  type: TIMESTAMP\n  time_formats:\n  - EEE, d MMM yyyy HH:mm:ss xx\n  - yyyy-M-d HH:mm:ss.SSSSSS\n  - yyyy-M-d HH:mm:ss.SSSSSS xx\n- name: ENTITY_TYPE\n  type: STRING\n  required: true\n- name: HOSTNAME\n  type: STRING\n  required: true\n- name: MACHINE_TAGS\n  type: VARIANT\n  required: true\n- name: MID\n  type: STRING\n  required: true\n- name: PRIMARY_IP_ADDR\n  type: STRING\n  required: true\n  observables:\n  - ip\ntime:\n  coalesce:\n  - path: START_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Machine Summary"
+    }
+  ],
+  "version": 1
+}

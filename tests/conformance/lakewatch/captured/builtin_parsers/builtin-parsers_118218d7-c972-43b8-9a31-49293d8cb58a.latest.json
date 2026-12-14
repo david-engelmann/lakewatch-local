@@ -1,0 +1,17 @@
+{
+  "description": "Audit events recording workspace, content, and access changes in Notion.",
+  "name": "builtin-parsers/118218d7-c972-43b8-9a31-49293d8cb58a/versions/2",
+  "parser_name": "notion_audit_logs",
+  "spec": "description: \"Audit events recording workspace, content, and access changes in Notion.\"\nfields:\n- name: id\n  type: STRING\n  required: true\n  comment: The event ID\n  path: event.id\n- name: workspace_id\n  type: STRING\n  comment: The ID of the workspace associated with the event\n  path: event.workspace_id\n- name: actor\n  type: VARIANT\n  required: true\n  comment: Identifying information about the actor involved in the event\n  fields:\n  - name: id\n    type: STRING\n    required: true\n    observables:\n    - actor_id\n    comment: The ID of actor\n  - name: object\n    type: STRING\n    required: true\n    comment: The type of actor object\n  - name: type\n    type: STRING\n    required: true\n    comment: The type of actor\n  - name: person\n    type: VARIANT\n    comment: Information on the person involved in the action\n    fields:\n    - name: email\n      type: STRING\n      observables:\n      - email\n      comment: The user's email\n  path: event.actor\n- name: ip_address\n  type: STRING\n  observables:\n  - ip\n  comment: The IP address the event originated from\n  path: event.ip_address\n- name: platform\n  type: STRING\n  comment: The platform the request originated from\n  path: event.platform\n- name: type\n  type: STRING\n  required: true\n  comment: The event type\n  path: event.type\n- name: details\n  type: VARIANT\n  comment: The event details\n  path: event.details\n- name: event\n  type: VARIANT\n  required: true\n  comment: The event information\ntime:\n  coalesce:\n  - path: event.timestamp\n    time_formats:\n    - '#rfc3339'\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Notion"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Notion Audit Logs"
+    }
+  ],
+  "version": 2
+}

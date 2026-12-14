@@ -1,0 +1,17 @@
+{
+  "description": "Cloud resource compliance evaluations and recommendations reported by Lacework.",
+  "name": "builtin-parsers/a1a9b233-627e-4a8f-aa84-493ddc677c66/versions/1",
+  "parser_name": "lacework_cloud_compliance",
+  "spec": "description: \"Cloud resource compliance evaluations and recommendations reported by Lacework.\"\nfields:\n- name: REASON\n  type: STRING\n- name: REGION\n  type: STRING\n- name: RESOURCE\n  type: STRING\n  observables:\n  - aws_arn\n- name: ACCOUNT\n  type: VARIANT\n  required: true\n  fields:\n  - name: AccountId\n    type: STRING\n    observables:\n    - aws_account_id\n  - name: Account_Alias\n    type: STRING\n- name: EVAL_TYPE\n  type: STRING\n  required: true\n- name: ID\n  type: STRING\n  required: true\n- name: RECOMMENDATION\n  type: STRING\n- name: SECTION\n  type: STRING\n- name: SEVERITY\n  type: STRING\n  required: true\n- name: STATUS\n  type: STRING\n  required: true\ntime:\n  coalesce:\n  - path: REPORT_TIME\n    time_formats:\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - EEE, d MMM yyyy HH:mm:ss xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Cloud Compliance"
+    }
+  ],
+  "version": 1
+}

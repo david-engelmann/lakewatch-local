@@ -1,0 +1,1 @@
+{"start_time":"2026-12-10T11:58:30Z","trace_id":"trav-p1","span_id":"s-1","resource":{"principal_email":"agent-fs@example.test"},"attributes":{"client_ip":"10.0.0.21","mcp_server_name":"filesystem","mcp_tool_name":"read_file","target_file_path":"../../../etc/passwd","mcp_tool_args":"{\"path\":\"../../../etc/passwd\"}","databricks_policy_evaluation_outcome":"ALLOW"}}

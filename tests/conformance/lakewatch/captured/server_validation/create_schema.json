@@ -1,0 +1,16 @@
+{
+  "statement_id": "01f1f72d-13d9-182b-82e2-4654422b5eea",
+  "status": {
+    "state": "SUCCEEDED"
+  },
+  "manifest": {
+    "format": "JSON_ARRAY",
+    "schema": {
+      "column_count": 0
+    },
+    "total_chunk_count": 0,
+    "total_row_count": 0,
+    "truncated": false
+  },
+  "result": {}
+}

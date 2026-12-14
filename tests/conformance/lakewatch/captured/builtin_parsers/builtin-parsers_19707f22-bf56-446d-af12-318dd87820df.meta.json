@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/19707f22-bf56-446d-af12-318dd87820df",
+  "parser_id": "19707f22-bf56-446d-af12-318dd87820df",
+  "parser_name": "carbonblack_endpoint_event",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Carbon Black"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Carbon Black Endpoint Event"
+    }
+  ]
+}

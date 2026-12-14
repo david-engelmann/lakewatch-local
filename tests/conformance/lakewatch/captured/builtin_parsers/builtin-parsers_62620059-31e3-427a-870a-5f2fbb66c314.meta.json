@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/62620059-31e3-427a-870a-5f2fbb66c314",
+  "parser_id": "62620059-31e3-427a-870a-5f2fbb66c314",
+  "parser_name": "gcp_firewall",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Google Cloud"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Google Cloud Firewall"
+    }
+  ]
+}

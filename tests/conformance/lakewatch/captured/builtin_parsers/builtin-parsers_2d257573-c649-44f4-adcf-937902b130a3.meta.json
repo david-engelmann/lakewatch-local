@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/2d257573-c649-44f4-adcf-937902b130a3",
+  "parser_id": "2d257573-c649-44f4-adcf-937902b130a3",
+  "parser_name": "aws_vpc_flow",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AWS"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AWS VPC Flow"
+    }
+  ]
+}

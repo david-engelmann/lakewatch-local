@@ -1,0 +1,18 @@
+{
+  "source": "offline-baseline",
+  "now_rfc3339": "2026-12-10T12:00:00Z",
+  "expected_rule_alert_counts": {
+    "agent_ask_approval_fatigue": 0,
+    "agent_bad_cidr_source": 6,
+    "agent_payload_truncation_abuse": 1,
+    "agent_policy_error_fail_open": 0,
+    "agent_repeated_guardrail_denials": 1,
+    "agent_unapproved_egress_burst": 0,
+    "coding_agent_git_credential_harvest": 0,
+    "coding_agent_secret_exfiltration": 0,
+    "mcp_path_traversal_attempt": 1,
+    "mcp_shell_privilege_escalation": 0,
+    "prompt_injection_ignore_instructions": 1,
+    "prompt_injection_system_prompt_leak": 0
+  }
+}

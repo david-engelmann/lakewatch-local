@@ -1,0 +1,47 @@
+# Supply-chain policy enforced by `cargo deny check`
+
+[graph]
+all-features = false
+no-default-features = false
+
+[advisories]
+version = 2
+yanked = "warn"
+ignore = [
+    # Transitive dependencies pinned via Apache DataFusion 55.2 / Apache Arrow 59.3 / object_store 0.13.
+    { id = "RUSTSEC-2026-0543", reason = "chrono 0.4.x unmaintained notice; required by datafusion 55.2 and arrow 59.3" },
+    { id = "RUSTSEC-2026-0555", reason = "chrono-tz unmaintained notice; transitive dependency of datafusion 55.2" },
+    { id = "RUSTSEC-2026-0542", reason = "humantime unmaintained notice; transitive dependency in DataFusion logging/object_store stack" },
+]
+
+[licenses]
+version = 2
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Unicode-3.0",
+    "Zlib",
+    "CC0-1.0",
+    # Permissive zlib-like license used by libbz2-rs-sys (transitive via datafusion-datasource -> bzip2).
+    "bzip2-1.0.6",
+]
+confidence-threshold = 0.8
+
+[[licenses.clarify]]
+name = "ring"
+expression = "MIT AND ISC AND OpenSSL"
+license-files = [{ path = "LICENSE", hash = 0xbd0eed23 }]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+highlight = "all"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

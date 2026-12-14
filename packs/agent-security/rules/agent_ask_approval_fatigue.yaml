@@ -1,0 +1,17 @@
+kind: Rule
+name: agent_ask_approval_fatigue
+mode: scheduled
+severity: MEDIUM
+mitre_attack:
+  - T1621
+mitre_atlas:
+  - AML.T0054
+mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+false_positives:
+  - Interactive batch deployment workflows requiring multiple human-in-the-loop approvals
+description: Detects an agent principal triggering repeated Unity Gateway ASK approval prompts within 10 minutes
+query: |
+  FROM unified_traces
+  |> WHERE policy_outcome = 'ASK' AND time >= TIMERANGE_NOW() - INTERVAL 10 MINUTE
+  |> AGGREGATE COUNT(*) AS ask_count, MAX(time) AS event_time GROUP BY principal_email, tool_name
+  |> WHERE ask_count >= 4

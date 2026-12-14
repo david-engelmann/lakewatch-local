@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Workato recipe execution logs describing job status, timing, errors, and individual steps.",
+    "name": "builtin-parsers/b5e63531-65f7-4ee0-abd0-425da822e522/versions/1",
+    "version": 1
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Browser audit events from Island tracking browser activity, security events, DLP violations, and web filtering.",
+    "name": "builtin-parsers/c5718a74-9533-49f7-b54b-e0eb600abd57/versions/1",
+    "version": 1
+  }
+]

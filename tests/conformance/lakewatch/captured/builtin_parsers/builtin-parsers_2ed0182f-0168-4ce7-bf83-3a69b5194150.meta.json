@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/2ed0182f-0168-4ce7-bf83-3a69b5194150",
+  "parser_id": "2ed0182f-0168-4ce7-bf83-3a69b5194150",
+  "parser_name": "cloudflare_audit",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Cloudflare"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Cloudflare Audit"
+    }
+  ]
+}

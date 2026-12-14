@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/eb5bb543-f4f3-47bd-b8b8-1f0d359d7a24",
+  "parser_id": "eb5bb543-f4f3-47bd-b8b8-1f0d359d7a24",
+  "parser_name": "appomni_events",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AppOmni"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AppOmni Events"
+    }
+  ]
+}

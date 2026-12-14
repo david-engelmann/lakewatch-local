@@ -1,0 +1,7 @@
+[
+  {
+    "description": "General audit events not included in the other log types.",
+    "name": "builtin-parsers/fd1eae2f-eaab-4274-8707-6c185f27e65d/versions/1",
+    "version": 1
+  }
+]

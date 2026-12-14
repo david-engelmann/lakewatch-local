@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/ab6a434b-0b83-4950-812a-071276c14911",
+  "parser_id": "ab6a434b-0b83-4950-812a-071276c14911",
+  "parser_name": "lacework_process_summary",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Process Summary"
+    }
+  ]
+}

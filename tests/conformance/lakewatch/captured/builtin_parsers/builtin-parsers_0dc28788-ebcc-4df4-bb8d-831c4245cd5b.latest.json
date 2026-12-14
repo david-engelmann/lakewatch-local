@@ -1,0 +1,17 @@
+{
+  "description": "Microsoft Graph API requests, with the HTTP method, request URI, response status, and calling identity, from the Microsoft Graph activity log.",
+  "name": "builtin-parsers/0dc28788-ebcc-4df4-bb8d-831c4245cd5b/versions/1",
+  "parser_name": "azure_graph_activity",
+  "spec": "description: Microsoft Graph API requests, with the HTTP method, request URI, response status, and calling identity, from the Microsoft Graph activity log.\nfields:\n  - name: resourceId\n    type: STRING\n  - name: operationName\n    type: STRING\n    comment: Always \"Microsoft Graph Activity\".\n  - name: operationVersion\n    type: STRING\n  - name: category\n    type: STRING\n    required: true\n    validate:\n      in: [MicrosoftGraphActivityLogs]\n    comment: Always MicrosoftGraphActivityLogs; also the routing discriminator.\n  - name: tenantId\n    type: STRING\n  - name: resultSignature\n    type: STRING\n    comment: HTTP status as a string (e.g. \"200\").\n  - name: durationMs\n    type: STRING\n    comment: Envelope duration; a quoted numeric string for this category.\n  - name: callerIpAddress\n    type: STRING\n    observables: [ip]\n  - name: correlationId\n    type: STRING\n    observables: [trace_id]\n  - name: level\n    type: STRING\n    comment: Severity level (lowercase `level`).\n  - name: location\n    type: STRING\n    comment: Region label at the envelope level.\n  - name: requestMethod\n    type: STRING\n    path: properties.requestMethod\n  - name: requestUri\n    type: STRING\n    path: properties.requestUri\n    observables: [url]\n  - name: responseStatusCode\n    type: BIGINT\n    path: properties.responseStatusCode\n  - name: responseSizeBytes\n    type: BIGINT\n    path: properties.responseSizeBytes\n  - name: apiVersion\n    type: STRING\n    path: properties.apiVersion\n  - name: roles\n    type: STRING\n    path: properties.roles\n    comment: Application roles on the token.\n  - name: scopes\n    type: STRING\n    path: properties.scopes\n    comment: Delegated OAuth scopes.\n  - name: signInActivityId\n    type: STRING\n    path: properties.signInActivityId\n    observables: [trace_id]\n  - name: requestId\n    type: STRING\n    path: properties.requestId\n    observables: [trace_id]\n  - name: appId\n    type: STRING\n    path: properties.appId\n    observables: [actor_id]\n  - name: servicePrincipalId\n    type: STRING\n    path: properties.servicePrincipalId\n    observables: [actor_id]\n  - name: userId\n    type: STRING\n    path: properties.userId\n    observables: [actor_id]\n  - name: userPrincipalObjectId\n    type: STRING\n    path: properties.UserPrincipalObjectID\n    observables: [actor_id]\n  - name: identityProvider\n    type: STRING\n    path: properties.identityProvider\n  - name: ipAddress\n    type: STRING\n    path: properties.ipAddress\n    observables: [ip]\n  - name: userAgent\n    type: STRING\n    path: properties.userAgent\n  - name: properties\n    type: VARIANT\n    comment: >\n      Full Graph request payload, retained as-is (UDI required fields, token\n      claims C_*, atContent*, timing details, ...).\n    scan_for_observables:\n      trace_id:\n        equals: [operationid, clientrequestid]\ntime:\n  coalesce:\n    - path: time\n      time_formats: [\"#rfc3339\", M/d/yyyy h:mm:ss a]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Azure"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Microsoft Graph Activity"
+    }
+  ],
+  "version": 1
+}

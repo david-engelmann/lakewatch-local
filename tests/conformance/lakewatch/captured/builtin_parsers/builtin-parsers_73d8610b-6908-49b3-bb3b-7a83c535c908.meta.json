@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/73d8610b-6908-49b3-bb3b-7a83c535c908",
+  "parser_id": "73d8610b-6908-49b3-bb3b-7a83c535c908",
+  "parser_name": "netskope_alert_malsite",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Netskope"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Netskope Alert Malsite"
+    },
+    {
+      "key": "lw.connector",
+      "value": "netskope_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "alert_malsite"
+    }
+  ]
+}

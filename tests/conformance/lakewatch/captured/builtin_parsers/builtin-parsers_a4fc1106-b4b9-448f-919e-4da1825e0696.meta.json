@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/a4fc1106-b4b9-448f-919e-4da1825e0696",
+  "parser_id": "a4fc1106-b4b9-448f-919e-4da1825e0696",
+  "parser_name": "aws_bedrock_model_invocation",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AWS"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AWS Bedrock Model Invocation"
+    }
+  ]
+}

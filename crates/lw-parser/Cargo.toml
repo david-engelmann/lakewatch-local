@@ -1,0 +1,29 @@
+[package]
+name = "lw-parser"
+description = "Offline Databricks Lakewatch YAML parser validator, JSONL classifier, observable normalizer, and Parquet writer"
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation.workspace = true
+keywords.workspace = true
+categories = ["development-tools", "parsing"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+serde-saphyr.workspace = true
+thiserror.workspace = true
+chrono.workspace = true
+regex.workspace = true
+sha2.workspace = true
+hex.workspace = true
+url.workspace = true
+arrow.workspace = true
+parquet.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+proptest.workspace = true

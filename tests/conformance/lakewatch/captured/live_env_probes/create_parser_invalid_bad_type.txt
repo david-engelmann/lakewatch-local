@@ -1,0 +1,1 @@
+Error: spec: fields.weird: unknown type `BOGUS_TYPE`

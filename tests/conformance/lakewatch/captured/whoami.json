@@ -1,0 +1,36 @@
+{
+  "active": true,
+  "emails": [
+    {
+      "primary": true,
+      "type": "work",
+      "value": "scrubbed-user-1@example.test"
+    }
+  ],
+  "groups": [
+    {
+      "$ref": "Groups/00000000000000",
+      "display": "admins",
+      "type": "direct",
+      "value": "00000000000000"
+    },
+    {
+      "$ref": "Groups/00000000000000",
+      "display": "users",
+      "type": "direct",
+      "value": "00000000000000"
+    },
+    {
+      "$ref": "Groups/00000000000000",
+      "display": "account users",
+      "type": "direct",
+      "value": "00000000000000"
+    }
+  ],
+  "id": "00000000000000",
+  "schemas": [
+    "urn:ietf:params:scim:schemas:core:2.0:User",
+    "urn:ietf:params:scim:schemas:extension:workspace:2.0:User"
+  ],
+  "userName": "scrubbed-user-1@example.test"
+}

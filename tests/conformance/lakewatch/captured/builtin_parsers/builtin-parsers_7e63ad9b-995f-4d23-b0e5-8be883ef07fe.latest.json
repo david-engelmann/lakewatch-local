@@ -1,0 +1,17 @@
+{
+  "description": "User Account & Logon information provided by Falcon Discover.",
+  "name": "builtin-parsers/7e63ad9b-995f-4d23-b0e5-8be883ef07fe/versions/1",
+  "parser_name": "crowdstrike_user_info",
+  "spec": "# Adapted from Panther's Crowdstrike.UserInfo schema:\n# https://docs.panther.com/data-onboarding/supported-logs/crowdstrike/falcon-data-replicator#crowdstrike.userinfo\ndescription: User Account & Logon information provided by Falcon Discover.\nfields:\n  - name: cid\n    type: STRING\n    required: true\n    observables: [trace_id]\n  - name: AccountType\n    type: STRING\n    required: true\n  - name: DomainUser\n    type: STRING\n    required: true\n  - name: UserName\n    type: STRING\n    required: true\n    observables: [username]\n  - name: UserSid_readable\n    type: STRING\n    required: true\n  - name: LastLoggedOnHost\n    type: STRING\n  - name: LocalAdminAccess\n    type: STRING\n  - name: LoggedOnHostCount\n    type: INT\n  - name: LogonInfo\n    type: STRING\n  - name: LogonTime\n    type: TIMESTAMP\n    time_formats: ['#unix']\n  - name: LogonType\n    type: STRING\n  - name: monthsincereset\n    type: INT\n  - name: PasswordLastSet\n    type: TIMESTAMP\n    time_formats: ['#unix']\n  - name: User\n    type: STRING\n  - name: UserIsAdmin\n    type: SMALLINT\n  - name: UserLogonFlags_decimal\n    type: INT\ntime:\n  coalesce:\n    - path: _time\n      time_formats: ['#unix']\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "CrowdStrike"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "CrowdStrike UserInfo"
+    }
+  ],
+  "version": 1
+}

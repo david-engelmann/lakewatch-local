@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/28666e8a-c8bf-4c41-a7a7-f39fa2ee1791",
+  "parser_id": "28666e8a-c8bf-4c41-a7a7-f39fa2ee1791",
+  "parser_name": "amazon_eks_audit",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AWS"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Amazon EKS Audit"
+    }
+  ]
+}

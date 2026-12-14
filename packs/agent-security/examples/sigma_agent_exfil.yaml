@@ -1,0 +1,18 @@
+title: Coding Agent Guardrail Denial from Bad CIDR
+id: 7a8b9c0d-1111-4222-8333-444455556666
+description: Detects denied agent shell execution originating from known bad simulation CIDRs
+level: high
+tags:
+  - attack.execution
+  - attack.t1059
+  - atlas.aml.t0051
+detection:
+  timeframe: 15m
+  selection_tool:
+    tool_name|contains: shell_exec
+    policy_outcome: DENY
+  selection_ip:
+    source_ip|cidr:
+      - 198.51.100.0/24
+      - 2001:db8:bad::/48
+  condition: selection_tool and selection_ip

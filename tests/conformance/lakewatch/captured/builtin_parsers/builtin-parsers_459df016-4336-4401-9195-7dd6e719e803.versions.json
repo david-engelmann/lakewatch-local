@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Unified Microsoft 365 Defender alerts returned by the Microsoft Graph /security/alerts_v2 endpoint (microsoft.graph.security.alert).",
+    "name": "builtin-parsers/459df016-4336-4401-9195-7dd6e719e803/versions/1",
+    "version": 1
+  }
+]

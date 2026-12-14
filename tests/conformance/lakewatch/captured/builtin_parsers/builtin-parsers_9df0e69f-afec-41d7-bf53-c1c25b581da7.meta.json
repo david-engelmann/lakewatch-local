@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/9df0e69f-afec-41d7-bf53-c1c25b581da7",
+  "parser_id": "9df0e69f-afec-41d7-bf53-c1c25b581da7",
+  "parser_name": "island_audit",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Island"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Island Audit"
+    }
+  ]
+}

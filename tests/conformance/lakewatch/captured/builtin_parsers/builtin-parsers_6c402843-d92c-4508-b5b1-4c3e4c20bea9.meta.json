@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/6c402843-d92c-4508-b5b1-4c3e4c20bea9",
+  "parser_id": "6c402843-d92c-4508-b5b1-4c3e4c20bea9",
+  "parser_name": "github_webhook",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "GitHub"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "GitHub Webhook"
+    }
+  ]
+}

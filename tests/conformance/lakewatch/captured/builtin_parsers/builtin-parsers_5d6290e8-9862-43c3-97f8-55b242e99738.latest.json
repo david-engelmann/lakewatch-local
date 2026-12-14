@@ -1,0 +1,17 @@
+{
+  "description": "Email processing and security analysis events recorded by Sublime Security.",
+  "name": "builtin-parsers/5d6290e8-9862-43c3-97f8-55b242e99738/versions/2",
+  "parser_name": "sublime_message_event",
+  "spec": "description: \"Email processing and security analysis events recorded by Sublime Security.\"\nfields:\n  - name: type\n    type: STRING\n    required: true\n    comment: The type of messages being flagged.\n  - name: flagged_rules\n    type: ARRAY\n    required: true\n    comment: The list of rules that have been flagged.\n    element:\n      type: VARIANT\n      fields:\n      - name: attack_types\n        type: ARRAY\n        comment: The type of attack detected by the rule.\n        element:\n          type: STRING\n      - name: detection_methods\n        type: ARRAY\n        comment: How the rule detected an issue.\n        element:\n          type: STRING\n      - name: id\n        type: STRING\n        comment: The ID of the flagged rule.\n      - name: label\n        type: STRING\n        comment: The label of the flagged rule.\n      - name: name\n        type: STRING\n        comment: The name of the flagged rule.\n      - name: severity\n        type: STRING\n        comment: The severity of the rule finding.\n      - name: tags\n        type: ARRAY\n        comment: The tags of the flagged rule.\n        element:\n          type: STRING\n      - name: tactics_and_techniques\n        type: ARRAY\n        comment: The tactics and techniques mapped to this rule finding.\n        element:\n          type: STRING\n    path: data.flagged_rules\n  - name: message\n    type: VARIANT\n    comment: The unique identifiers of the entities involved with the flagged rules.\n    fields:\n    - name: canonical_id\n      type: STRING\n      observables:\n      - hash\n      comment: The canonical ID, which is a SHA256 hash.\n    - name: external_id\n      type: STRING\n      comment: The external ID of the message.\n    - name: id\n      type: STRING\n      comment: The ID of the message.\n    - name: landed_in_spam\n      type: BOOLEAN\n      comment: Whether the message went to the spam inbox.\n    - name: mailbox\n      type: VARIANT\n      comment: The ID of the mailbox the message is from.\n      fields:\n      - name: external_id\n        type: STRING\n        comment: An external ID.\n      - name: id\n        type: STRING\n        comment: A unique message ID.\n    - name: message_source_id\n      type: STRING\n      comment: The ID of the message source.\n    path: data.message\n  - name: triggered_actions\n    type: VARIANT\n    comment: The actions triggered by the flagged rules\n    path: data.triggered_actions\n  - name: data\n    type: VARIANT\n    required: true\n    comment: Additional information about the flagged message event.\ntime:\n  coalesce:\n    - path: created_at\n      time_formats: [\"#rfc3339\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Sublime Security"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Sublime Message Event"
+    }
+  ],
+  "version": 2
+}

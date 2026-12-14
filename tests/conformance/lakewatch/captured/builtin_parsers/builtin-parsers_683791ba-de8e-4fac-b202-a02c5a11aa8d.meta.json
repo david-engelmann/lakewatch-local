@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/683791ba-de8e-4fac-b202-a02c5a11aa8d",
+  "parser_id": "683791ba-de8e-4fac-b202-a02c5a11aa8d",
+  "parser_name": "crowdstrike_fdr_event",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "CrowdStrike"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "CrowdStrike Falcon Data Replicator"
+    }
+  ]
+}

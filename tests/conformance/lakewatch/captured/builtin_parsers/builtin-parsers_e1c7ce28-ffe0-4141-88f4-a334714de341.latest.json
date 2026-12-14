@@ -1,0 +1,17 @@
+{
+  "description": "Monitors for container vulnerabilities in your environment.",
+  "name": "builtin-parsers/e1c7ce28-ffe0-4141-88f4-a334714de341/versions/1",
+  "parser_name": "lacework_container_vuln_details",
+  "spec": "description: Monitors for container vulnerabilities in your environment.\nfields:\n- name: SEVERITY\n  type: STRING\n- name: VULN_ID\n  type: STRING\n  observables:\n  - cve\n- name: EVAL_CTX\n  type: VARIANT\n  required: true\n- name: FEATURE_KEY\n  type: VARIANT\n  required: true\n- name: FEATURE_PROPS\n  type: VARIANT\n  required: true\n- name: FIX_INFO\n  type: VARIANT\n- name: IMAGE_ID\n  type: STRING\n  required: true\n- name: STATUS\n  type: STRING\ntime:\n  coalesce:\n  - path: START_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Container Vulnerability Details"
+    }
+  ],
+  "version": 1
+}

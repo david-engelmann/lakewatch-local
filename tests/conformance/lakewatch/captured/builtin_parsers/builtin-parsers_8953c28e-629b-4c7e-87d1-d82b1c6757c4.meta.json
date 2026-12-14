@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/8953c28e-629b-4c7e-87d1-d82b1c6757c4",
+  "parser_id": "8953c28e-629b-4c7e-87d1-d82b1c6757c4",
+  "parser_name": "crowdstrike_aid_master",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "CrowdStrike"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "CrowdStrike AIDMaster"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/2d2dfd03-bf1e-45cb-82aa-8ccc7c2d37e6",
+  "parser_id": "2d2dfd03-bf1e-45cb-82aa-8ccc7c2d37e6",
+  "parser_name": "lacework_cloud_configuration",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Cloud Configuration"
+    }
+  ]
+}

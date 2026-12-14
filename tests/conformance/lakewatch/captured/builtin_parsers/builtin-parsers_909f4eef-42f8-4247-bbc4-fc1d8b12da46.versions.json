@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Netskope CTEP alerts from the Data Export alerts endpoint.",
+    "name": "builtin-parsers/909f4eef-42f8-4247-bbc4-fc1d8b12da46/versions/1",
+    "version": 1
+  }
+]

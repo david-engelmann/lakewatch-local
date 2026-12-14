@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Network traffic flows through AWS Transit Gateways and their attachments.",
+    "name": "builtin-parsers/840237a6-6792-4e3e-924e-eac0e85aa2c0/versions/1",
+    "version": 1
+  }
+]

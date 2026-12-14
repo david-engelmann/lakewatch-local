@@ -1,0 +1,31 @@
+[package]
+name = "lw-engine"
+description = "Embedded Apache DataFusion detection rule engine, Lakewatch Pipe Syntax compiler, CIDR lookup UDF, and alert correlator"
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/lw-engine"
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+lw-parser = { version = "0.1.0", path = "../lw-parser" }
+serde.workspace = true
+serde_json.workspace = true
+serde-saphyr.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+chrono.workspace = true
+ipnet.workspace = true
+regex.workspace = true
+datafusion.workspace = true
+csv.workspace = true
+sha2.workspace = true
+hex.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+proptest.workspace = true

@@ -1,0 +1,10 @@
+{
+  "effective_detection_categories": [
+    "Static Signature",
+    "Fuzzy Signature",
+    "Behavioral",
+    "Statistical",
+    "Learning (AI/ML)"
+  ],
+  "name": "catalogs/workspace/ruleConfig"
+}

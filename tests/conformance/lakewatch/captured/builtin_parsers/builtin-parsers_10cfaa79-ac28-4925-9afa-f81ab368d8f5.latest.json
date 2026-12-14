@@ -1,0 +1,25 @@
+{
+  "description": "The Issues Log records key events in Wiz related to issues, such as vulnerability findings and security incidents. It is used to track, manage, and remediate security vulnerabilities and incidents.",
+  "name": "builtin-parsers/10cfaa79-ac28-4925-9afa-f81ab368d8f5/versions/1",
+  "parser_name": "wiz_issues",
+  "spec": "description: The Issues Log records key events in Wiz related to issues, such as vulnerability findings and security incidents. It is used to track, manage, and remediate security vulnerabilities and incidents.\nfields:\n\n  - name: id\n    type: STRING  \n    comment: The unique identifier of the issue.\n  - name: sourceRule\n    type: STRING\n    comment: The source rule of the issue.\n  - name: createdAt\n    type: TIMESTAMP\n    time_formats: [\"#rfc3339\"]\n    comment: The creation timestamp of the issue.\n  - name: updatedAt\n    type: TIMESTAMP\n    time_formats: [\"#rfc3339\"]\n    comment: The update timestamp of the issue.\n  - name: dueAt\n    type: TIMESTAMP\n    time_formats: [\"#rfc3339\"]\n    comment: The due timestamp of the issue.\n  - name: type\n    type: STRING\n    comment: The type of the issue.\n  - name: resolvedAt\n    type: TIMESTAMP\n    time_formats: [\"#rfc3339\"]\n    comment: The resolution timestamp of the issue.\n  - name: statusChangedAt\n    type: TIMESTAMP\n    time_formats: [\"#rfc3339\"]\n    comment: The timestamp when the status of the issue changed.\n  - name: projects\n    type: ARRAY\n    comment: The projects associated with the issue.\n    element:\n      type: STRUCT\n      fields:\n        - name: id\n          type: STRING\n          comment: The unique identifier of the project.\n        - name: name\n          type: STRING\n          comment: The name of the project.\n        - name: slug\n          type: STRING\n          comment: The slug of the project.\n        - name: businessUnit\n          type: STRING\n          comment: The business unit of the project.\n        - name: riskProfile\n          type: STRING\n          comment: The risk profile of the project.\n  - name: status\n    type: STRING\n    comment: The status of the issue.\n  - name: severity\n    type: STRING\n    comment: The severity of the issue.\n  - name: entitySnapshot\n    type: STRING\n    comment: The snapshot of the entity related to the issue.\n  - name: serviceTickets\n    type: STRING\n    comment: The service tickets associated with the issue.\n  - name: notes\n    type: STRING\n    comment: Any additional notes related to the issue.\n\ntime:\n  coalesce:\n    - path: createdAt\n      time_formats: [\"#rfc3339\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Wiz"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Wiz Issues"
+    },
+    {
+      "key": "lw.connector",
+      "value": "wiz_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "issues"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Netskope page events from the Data Export page endpoint.",
+    "name": "builtin-parsers/acc2f689-f7cc-4184-9e16-2b907c837082/versions/1",
+    "version": 1
+  }
+]

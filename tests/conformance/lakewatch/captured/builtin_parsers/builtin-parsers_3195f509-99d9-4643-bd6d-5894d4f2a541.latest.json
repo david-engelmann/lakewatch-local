@@ -1,0 +1,25 @@
+{
+  "description": "Login activity for a team, grouping each user's sessions by IP address and user agent with the associated ISP and geo location.",
+  "name": "builtin-parsers/3195f509-99d9-4643-bd6d-5894d4f2a541/versions/1",
+  "parser_name": "slack_access_logs",
+  "spec": "description: Login activity for a team, grouping each user's sessions by IP address and user agent with the associated ISP and geo location.\nfields:\n  - name: user_id\n    type: STRING\n    observables: [actor_id]\n    comment: The id of the user who logged in.\n  - name: username\n    type: STRING\n    observables: [username]\n    comment: The username of the user who logged in.\n  - name: date_first\n    type: BIGINT\n    comment: Unix timestamp of the first login for this user, IP and user agent combination.\n  - name: date_last\n    type: BIGINT\n    comment: Unix timestamp of the most recent login for this user, IP and user agent combination.\n  - name: count\n    type: BIGINT\n    comment: The number of logins for this user, IP and user agent combination.\n  - name: ip\n    type: STRING\n    observables: [ip]\n    comment: The IP address the login originated from.\n  - name: user_agent\n    type: STRING\n    comment: The user agent string of the device used to log in.\n  - name: isp\n    type: STRING\n    comment: The internet service provider the login was attributed to.\n  - name: country\n    type: STRING\n    comment: The country the login originated from.\n  - name: region\n    type: STRING\n    comment: The region the login originated from.\n\ntime:\n  coalesce:\n    - path: date_last\n      time_formats: [\"#unix\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Slack"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Slack Access Logs"
+    },
+    {
+      "key": "lw.connector",
+      "value": "slack_access_and_integration_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "access_logs"
+    }
+  ],
+  "version": 1
+}

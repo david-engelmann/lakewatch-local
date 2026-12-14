@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Endpoint, identity, email, and cloud activity events from Microsoft Defender XDR advanced hunting.",
+    "name": "builtin-parsers/0517a896-c59e-49cd-bc35-c4d928f3ba0f/versions/1",
+    "version": 1
+  }
+]

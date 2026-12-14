@@ -1,0 +1,7 @@
+[
+  {
+    "description": "User connections to private applications and policy decisions recorded by Zscaler Private Access.",
+    "name": "builtin-parsers/32a249f3-33b9-497c-899f-20c6975dcdb3/versions/1",
+    "version": 1
+  }
+]

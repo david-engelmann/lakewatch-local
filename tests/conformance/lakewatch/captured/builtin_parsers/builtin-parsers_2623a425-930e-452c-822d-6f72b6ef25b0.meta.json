@@ -1,0 +1,16 @@
+{
+  "latest_version": 2,
+  "name": "builtin-parsers/2623a425-930e-452c-822d-6f72b6ef25b0",
+  "parser_id": "2623a425-930e-452c-822d-6f72b6ef25b0",
+  "parser_name": "windows_event_logs",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Windows"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Windows Event Logs (Fluent Bit)"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "User activity across SaaS applications recorded by Push Security.",
+  "name": "builtin-parsers/21898997-fd59-43dc-a3ee-669415857d0d/versions/1",
+  "parser_name": "pushsecurity_activity",
+  "spec": "description: \"User activity across SaaS applications recorded by Push Security.\"\nfields:\n- name: id\n  type: STRING\n  required: true\n- name: new\n  type: VARIANT\n  required: true\n  fields:\n  - name: accountId\n    type: STRING\n  - name: appId\n    type: STRING\n  - name: email\n    type: STRING\n    observables:\n    - email\n  - name: employeeId\n    type: STRING\n  - name: identityProvider\n    type: STRING\n  - name: leakedPassword\n    type: BOOLEAN\n  - name: loginTimestamp\n    type: TIMESTAMP\n    time_formats:\n    - '#unix'\n  - name: loginType\n    type: STRING\n  - name: loginUrl\n    type: STRING\n    observables:\n    - url\n  - name: passwordId\n    type: STRING\n  - name: passwordManuallyTyped\n    type: BOOLEAN\n  - name: weakPassword\n    type: BOOLEAN\n  - name: weakPasswordReasons\n    type: ARRAY\n    element:\n      type: STRING\n  - name: workApp\n    type: BOOLEAN\n  - name: appBanner\n    type: VARIANT\n    fields:\n    - name: action\n      type: STRING\n    - name: buttonText\n      type: STRING\n    - name: mode\n      type: STRING\n    - name: subtext\n      type: STRING\n    - name: title\n      type: STRING\n  - name: employee\n    type: VARIANT\n    fields:\n    - name: chatopsEnabled\n      type: BOOLEAN\n    - name: creationTimestamp\n      type: TIMESTAMP\n      time_formats:\n      - '#unix'\n    - name: department\n      type: STRING\n    - name: email\n      type: STRING\n      observables:\n      - email\n    - name: firstName\n      type: STRING\n    - name: id\n      type: STRING\n    - name: lastName\n      type: STRING\n    - name: licensed\n      type: BOOLEAN\n    - name: location\n      type: STRING\n  - name: appType\n    type: STRING\n  - name: browser\n    type: STRING\n  - name: os\n    type: STRING\n  - name: sourceIpAddress\n    type: STRING\n    observables:\n    - ip\n  - name: userAgent\n    type: STRING\n- name: object\n  type: STRING\n  required: true\n- name: category\n  type: STRING\n  required: true\n  validate:\n    in:\n    - ACTIVITY\n- name: version\n  type: BIGINT\n  required: true\ntime:\n  coalesce:\n  - path: timestamp\n    time_formats:\n    - '#unix'\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Push Security"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Push Security Activity"
+    }
+  ],
+  "version": 1
+}

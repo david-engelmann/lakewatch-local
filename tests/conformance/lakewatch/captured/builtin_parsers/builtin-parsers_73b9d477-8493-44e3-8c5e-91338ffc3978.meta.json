@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/73b9d477-8493-44e3-8c5e-91338ffc3978",
+  "parser_id": "73b9d477-8493-44e3-8c5e-91338ffc3978",
+  "parser_name": "microsoft365_audit_exchange",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Microsoft 365"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Microsoft 365 Exchange Audit"
+    },
+    {
+      "key": "lw.connector",
+      "value": "m365_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_exchange"
+    }
+  ]
+}

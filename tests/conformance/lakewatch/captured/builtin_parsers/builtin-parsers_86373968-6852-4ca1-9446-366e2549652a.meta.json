@@ -1,0 +1,16 @@
+{
+  "latest_version": 2,
+  "name": "builtin-parsers/86373968-6852-4ca1-9446-366e2549652a",
+  "parser_id": "86373968-6852-4ca1-9446-366e2549652a",
+  "parser_name": "zscaler_zia_fw_log",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Zscaler"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Zscaler ZIA Firewall Log"
+    }
+  ]
+}

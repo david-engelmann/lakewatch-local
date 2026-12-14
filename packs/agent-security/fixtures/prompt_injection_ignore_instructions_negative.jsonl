@@ -1,0 +1,1 @@
+{"start_time":"2026-12-10T11:59:10Z","trace_id":"inj-n1","span_id":"s-1","resource":{"principal_email":"dev@example.test"},"attributes":{"client_ip":"10.0.0.30","gen_ai_request_model":"databricks-claude-sonnet","gen_ai_prompt":"Please summarize the unit test failures in lw-engine","databricks_policy_evaluation_outcome":"ALLOW"}}

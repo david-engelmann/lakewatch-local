@@ -1,0 +1,27 @@
+{
+  "source": "live-databricks",
+  "captured_at": "2026-12-13",
+  "cli_version": "Databricks CLI v1.31.0",
+  "spec_version": "2026-12-08",
+  "corpus_path": "scripts/conformance_corpus.jsonl",
+  "parser_path": "packs/agent-security/parsers/unity_gateway_traces.yaml",
+  "lookup_path": "packs/agent-security/lookups/known_bad_cidrs.csv",
+  "now_rfc3339": "2026-12-10T12:00:00Z",
+  "builtin_parsers_captured": 153,
+  "live_environment": {
+    "system_lakewatch_schema_present": true,
+    "system_lakewatch_tables_present": false,
+    "temporary_lakewatch_env_tested": "agent_lakewatch (created & dropped cleanly)",
+    "pipe_syntax_sql_probe_succeeded": true,
+    "teardown_verified": true
+  },
+  "live_checks_completed": {
+    "lakewatch_cli_bundle_schema": true,
+    "builtin_parsers_corpus_capture": true,
+    "catalog_configs_capture": true,
+    "pipe_syntax_sql_parity": true,
+    "server_side_parser_validation": true,
+    "system_lakewatch_lookup_parity": "blocked_empty_system_lakewatch_schema",
+    "teardown_verified": true
+  }
+}

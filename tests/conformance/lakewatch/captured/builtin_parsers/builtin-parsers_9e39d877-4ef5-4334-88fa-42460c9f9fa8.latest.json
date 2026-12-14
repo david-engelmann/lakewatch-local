@@ -1,0 +1,25 @@
+{
+  "description": "Slack audit logs provide a view of the actions users perform in an Enterprise Grid organization.",
+  "name": "builtin-parsers/9e39d877-4ef5-4334-88fa-42460c9f9fa8/versions/1",
+  "parser_name": "slack_audit_logs",
+  "spec": "description: Slack audit logs provide a view of the actions users perform in an Enterprise Grid organization.\nfields:\n  - name: id\n    type: STRING\n    comment: The event id\n  - name: date_create\n    type: BIGINT\n    comment: Creation timestamp for the event\n  - name: action\n    type: STRING\n    comment: The action performed. See https://api.slack.com/enterprise/audit-logs#audit_logs_actions\n  - name: actor\n    type: STRUCT\n    comment: An actor will always be a user on a workspace and will be identified by their user ID, such as W123AB456.\n    fields:\n      - name: type\n        type: STRING\n        comment: The type of actor (always user)\n      - name: user\n        type: STRUCT\n        comment: Information about the user\n        fields:\n          - name: id\n            type: STRING\n            observables: [actor_id]\n            comment: The id of the user ('USLACKUSER' if no user performed the action)\n          - name: name\n            type: STRING\n            observables: [username]\n            comment: The user's display name\n          - name: email\n            type: STRING\n            observables: [email]\n            comment: The user's email\n          - name: team\n            type: STRING\n            comment: The user's team\n  - name: entity\n    type: VARIANT\n    comment: An entity is the thing that the actor has taken the action upon and it will be the Slack ID of the thing.\n  - name: context\n    type: STRUCT\n    comment: Context is the location that the actor took the action on the entity. It will always be either a Workspace or an Enterprise, with the appropriate ID.\n    fields:\n      - name: ua\n        type: STRING\n        comment: The user agent used for the action\n      - name: ip_address\n        type: STRING\n        observables: [ip]\n        comment: The ip address the action was performed from\n      - name: location\n        type: STRUCT\n        comment: The location that the actor took the action on the entity.\n        fields:\n          - name: type\n            type: STRING\n            comment: The location type. It will always be either a Workspace or an Enterprise\n          - name: id\n            type: STRING\n            comment: The location id\n          - name: domain\n            type: STRING\n            comment: The location domain\n          - name: name\n            type: STRING\n            comment: The location name\n      - name: session_id\n        type: STRING\n        comment: The session ID in which the action was performed\n      - name: app\n        type: STRUCT\n        comment: Information about the app in which the action was performed\n        fields:\n          - name: id\n            type: STRING\n            comment: The id of the app\n          - name: name\n            type: STRING\n            comment: The name of the app\n          - name: scopes\n            type: ARRAY\n            comment: The OAuth2 scopes the app requires\n            element:\n              type: STRING\n          - name: scopes_bot\n            type: ARRAY\n            comment: The OAuth2 bot scopes the app requires\n            element:\n              type: STRING\n          - name: creator\n            type: STRING\n            comment: The user ID of the app creator\n          - name: team\n            type: STRING\n            comment: The team associated with the app\n  - name: details\n    type: VARIANT\n    comment: Additional details about the audit log event\n\ntime:\n  coalesce:\n    - path: date_create\n      time_formats: [\"#unix\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Slack"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Slack Audit Logs"
+    },
+    {
+      "key": "lw.connector",
+      "value": "slack_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_logs"
+    }
+  ],
+  "version": 1
+}

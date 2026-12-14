@@ -1,0 +1,12 @@
+[
+  {
+    "description": "Application, security, and system events recorded by Windows Event Log, as JSON from Fluent Bit's winevtlog input.",
+    "name": "builtin-parsers/2623a425-930e-452c-822d-6f72b6ef25b0/versions/1",
+    "version": 1
+  },
+  {
+    "description": "Application, security, and system events recorded by Windows Event Log, as JSON from Fluent Bit's winevtlog input.",
+    "name": "builtin-parsers/2623a425-930e-452c-822d-6f72b6ef25b0/versions/2",
+    "version": 2
+  }
+]

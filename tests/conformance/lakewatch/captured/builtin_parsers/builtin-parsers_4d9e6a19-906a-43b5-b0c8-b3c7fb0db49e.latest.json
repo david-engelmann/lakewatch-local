@@ -1,0 +1,17 @@
+{
+  "description": "Monitors for any DNS queries in your environment.",
+  "name": "builtin-parsers/4d9e6a19-906a-43b5-b0c8-b3c7fb0db49e/versions/1",
+  "parser_name": "lacework_dns_query",
+  "spec": "description: Monitors for any DNS queries in your environment.\nfields:\n- name: DNS_SERVER_IP\n  type: STRING\n  required: true\n  observables:\n  - ip\n- name: FQDN\n  type: STRING\n  required: true\n  observables:\n  - domain\n- name: HOST_IP_ADDR\n  type: STRING\n  required: true\n  observables:\n  - ip\n- name: MID\n  type: STRING\n  required: true\n- name: TTL\n  type: BIGINT\n  required: true\ntime:\n  coalesce:\n  - path: CREATED_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework DNS Query"
+    }
+  ],
+  "version": 1
+}

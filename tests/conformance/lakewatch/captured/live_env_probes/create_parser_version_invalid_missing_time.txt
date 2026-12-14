@@ -1,0 +1,1 @@
+Error: spec: a top-level 'time' configuration is required

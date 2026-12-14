@@ -1,0 +1,59 @@
+{
+  "statement_id": "01f1f72d-da99-1231-8d60-539e7b2b4c18",
+  "status": {
+    "state": "SUCCEEDED"
+  },
+  "manifest": {
+    "format": "JSON_ARRAY",
+    "schema": {
+      "column_count": 3,
+      "columns": [
+        {
+          "name": "database",
+          "type_text": "STRING",
+          "type_name": "STRING",
+          "position": 0
+        },
+        {
+          "name": "tableName",
+          "type_text": "STRING",
+          "type_name": "STRING",
+          "position": 1
+        },
+        {
+          "name": "isTemporary",
+          "type_text": "BOOLEAN",
+          "type_name": "BOOLEAN",
+          "position": 2
+        }
+      ]
+    },
+    "total_chunk_count": 1,
+    "chunks": [
+      {
+        "chunk_index": 0,
+        "row_offset": 0,
+        "row_count": 2
+      }
+    ],
+    "total_row_count": 2,
+    "truncated": false
+  },
+  "result": {
+    "chunk_index": 0,
+    "row_offset": 0,
+    "row_count": 2,
+    "data_array": [
+      [
+        "ai_gateway",
+        "external_model_spend",
+        "false"
+      ],
+      [
+        "ai_gateway",
+        "usage",
+        "false"
+      ]
+    ]
+  }
+}

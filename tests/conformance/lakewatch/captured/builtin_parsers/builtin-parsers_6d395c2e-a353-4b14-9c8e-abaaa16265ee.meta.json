@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/6d395c2e-a353-4b14-9c8e-abaaa16265ee",
+  "parser_id": "6d395c2e-a353-4b14-9c8e-abaaa16265ee",
+  "parser_name": "crowdstrike_detection_summary",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "CrowdStrike"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "CrowdStrike Detection Summary"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/d7785d84-cfae-4e54-9958-2e73e5caf94c",
+  "parser_id": "d7785d84-cfae-4e54-9958-2e73e5caf94c",
+  "parser_name": "netskope_alert_securityassessment",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Netskope"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Netskope Alert Security Assessment"
+    },
+    {
+      "key": "lw.connector",
+      "value": "netskope_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "alert_securityassessment"
+    }
+  ]
+}

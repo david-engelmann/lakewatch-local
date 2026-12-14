@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/1711bddd-5584-47a3-820e-8d32096f2e21",
+  "parser_id": "1711bddd-5584-47a3-820e-8d32096f2e21",
+  "parser_name": "aws_waf_web_acl",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AWS"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AWS WAF Web ACL"
+    }
+  ]
+}

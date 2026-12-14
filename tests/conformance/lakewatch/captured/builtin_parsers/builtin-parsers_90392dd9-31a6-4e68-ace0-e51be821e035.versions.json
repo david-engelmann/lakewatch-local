@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Tracks every time Lacework detects a file.",
+    "name": "builtin-parsers/90392dd9-31a6-4e68-ace0-e51be821e035/versions/1",
+    "version": 1
+  }
+]

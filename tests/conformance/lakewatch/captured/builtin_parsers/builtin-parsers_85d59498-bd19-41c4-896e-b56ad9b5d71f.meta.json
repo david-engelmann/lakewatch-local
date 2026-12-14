@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/85d59498-bd19-41c4-896e-b56ad9b5d71f",
+  "parser_id": "85d59498-bd19-41c4-896e-b56ad9b5d71f",
+  "parser_name": "lacework_image",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Image"
+    }
+  ]
+}

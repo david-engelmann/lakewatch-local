@@ -1,0 +1,7 @@
+[
+  {
+    "description": "PagerDuty log entries from the REST API.",
+    "name": "builtin-parsers/662384bc-0df3-48a3-ba4b-05525243eb03/versions/1",
+    "version": 1
+  }
+]

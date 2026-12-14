@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/29ed0f6c-3a62-436d-b0bb-2c408cd0bf0e",
+  "parser_id": "29ed0f6c-3a62-436d-b0bb-2c408cd0bf0e",
+  "parser_name": "gcp_access_transparency",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Google Cloud"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Google Cloud Access Transparency"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "description": "A log of a user action or configuration change within an OpenAI organization.",
+  "name": "builtin-parsers/573fbc3e-c235-4627-8263-89a9ca32e069/versions/1",
+  "parser_name": "openai_audit",
+  "spec": "description: A log of a user action or configuration change within an OpenAI organization.\nfields:\n  - name: id\n    type: STRING\n    comment: The ID of this log.\n  - name: type\n    type: STRING\n    comment: The event type.\n  - name: effective_at\n    type: TIMESTAMP\n    time_formats: [\"#unix\"]\n    comment: The time of the event, parsed from the API's Unix timestamp (in seconds).\n  - name: actor\n    type: VARIANT\n    comment: The actor who performed the audit logged action.\n    fields:\n      - name: type\n        type: STRING\n        comment: The type of actor. Is either session or api_key.\n      - name: session\n        type: VARIANT\n        comment: The session in which the audit logged action was performed.\n        fields:\n          - name: user\n            type: VARIANT\n            comment: The user who performed the audit logged action.\n            fields:\n              - name: id\n                type: STRING\n                observables: [actor_id]\n                comment: The user id.\n              - name: email\n                type: STRING\n                observables: [email]\n                comment: The user email.\n          - name: ip_address\n            type: STRING\n            observables: [ip]\n            comment: The IP address from which the action was performed.\n          - name: user_agent\n            type: STRING\n            comment: The user agent string from the browser or client.\n          - name: ja3\n            type: STRING\n            comment: JA3 TLS fingerprint of the client.\n          - name: ja4\n            type: STRING\n            comment: JA4 TLS fingerprint of the client.\n          - name: ip_address_details\n            type: VARIANT\n            comment: Geographic and network details for the IP address.\n            fields:\n              - name: country\n                type: STRING\n                comment: Country code (e.g., US).\n              - name: city\n                type: STRING\n                comment: City name (e.g., San Francisco).\n              - name: region\n                type: STRING\n                comment: Region or state name (e.g., California).\n              - name: region_code\n                type: STRING\n                comment: Region code (e.g., CA).\n              - name: asn\n                type: STRING\n                comment: Autonomous System Number.\n              - name: latitude\n                type: STRING\n                comment: Geographic latitude coordinate.\n              - name: longitude\n                type: STRING\n                comment: Geographic longitude coordinate.\n      - name: api_key\n        type: VARIANT\n        comment: The API Key used to perform the audit logged action.\n        fields:\n          - name: id\n            type: STRING\n            comment: The tracking id of the API key.\n          - name: type\n            type: STRING\n            comment: The type of API key. Can be either user or service_account.\n          - name: user\n            type: VARIANT\n            comment: The user who performed the audit logged action.\n            fields:\n              - name: id\n                type: STRING\n                observables: [actor_id]\n                comment: The user id.\n              - name: email\n                type: STRING\n                observables: [email]\n                comment: The user email.\n          - name: service_account\n            type: VARIANT\n            comment: The service account that performed the audit logged action.\n            fields:\n              - name: id\n                type: STRING\n                observables: [actor_id]\n                comment: The service account id.\n  - name: project\n    type: STRUCT\n    comment: The project that the action was scoped to; absent for actions not scoped to a project.\n    fields:\n      - name: id\n        type: STRING\n        comment: The project ID.\n      - name: name\n        type: STRING\n        comment: The project title.\n  - name: data\n    type: VARIANT\n    scan_for_observables:\n      email:\n        equals: [email]\n      ip:\n        equals: [allowed_ips]\n      actor_id:\n        equals: [principal_id, service_account_id]\n      aws_arn:\n        equals: [role_arn]\n      aws_account_id:\n        equals: [account_id]\n    comment: The full original audit log record, including the details object named after `type` (e.g. `project.updated`).\n\ntime:\n  coalesce:\n    - path: effective_at\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "OpenAI"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "OpenAI Audit"
+    },
+    {
+      "key": "lw.connector",
+      "value": "openai"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_log_entries"
+    }
+  ],
+  "version": 1
+}

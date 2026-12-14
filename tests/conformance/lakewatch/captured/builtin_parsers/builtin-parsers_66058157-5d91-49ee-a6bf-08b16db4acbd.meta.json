@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/66058157-5d91-49ee-a6bf-08b16db4acbd",
+  "parser_id": "66058157-5d91-49ee-a6bf-08b16db4acbd",
+  "parser_name": "aws_config",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AWS"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AWS Config"
+    }
+  ]
+}

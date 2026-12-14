@@ -1,0 +1,17 @@
+{
+  "description": "AWS resource configuration snapshots and compliance evaluations from AWS Config.",
+  "name": "builtin-parsers/66058157-5d91-49ee-a6bf-08b16db4acbd/versions/1",
+  "parser_name": "aws_config",
+  "spec": "description: \"AWS resource configuration snapshots and compliance evaluations from AWS Config.\"\nfields:\n  - name: relatedEvents\n    type: ARRAY\n    path: relatedEvents\n    comment: A list of CloudTrail event IDs.\n    element:\n      type: VARIANT\n  - name: relationships\n    type: ARRAY\n    path: relationships\n    comment: A list of related AWS resources.\n    element:\n      type: VARIANT\n      fields:\n        - name: resourceId\n          type: STRING\n          comment: ResourceId field\n        - name: resourceType\n          type: STRING\n          comment: ResourceType field\n        - name: name\n          type: STRING\n          comment: Name field\n  - name: configuration\n    type: VARIANT\n    comment: The description of the resource configuration.\n  - name: supplementaryConfiguration\n    type: VARIANT\n    comment: Configuration attributes that AWS Config returns for certain resource types to supplement the information returned for the configuration parameter.\n  - name: tags\n    type: VARIANT\n    comment: A mapping of key value tags associated with the resource.\n  - name: configurationItemVersion\n    type: STRING\n    comment: The version number of the resource configuration.\n  - name: configurationStateId\n    type: BIGINT\n    comment: An identifier that indicates the ordering of the configuration items of a resource.\n  - name: awsAccountId\n    type: STRING\n    required: true\n    observables: [aws_account_id]\n    comment: The 12-digit AWS account ID associated with the resource.\n  - name: configurationItemStatus\n    type: STRING\n    comment: \"The configuration item status. The valid values are: OK, ResourceDiscovered, ResourceNotRecorded, ResourceDeleted, ResourceDeletedNotRecorded.\"\n  - name: resourceType\n    type: STRING\n    required: true\n    comment: The type of AWS resource.\n  - name: resourceId\n    type: STRING\n    comment: \"The ID of the resource (for example, sg-xxxxxx).\"\n  - name: resourceName\n    type: STRING\n    comment: \"The custom name of the resource, if available.\"\n  - name: ARN\n    type: STRING\n    observables: [aws_arn]\n    comment: Amazon Resource Name (ARN) associated with the resource.\n  - name: awsRegion\n    type: STRING\n    comment: The region where the resource resides.\n  - name: availabilityZone\n    type: STRING\n    comment: The Availability Zone associated with the resource.\n  - name: configurationStateMd5Hash\n    type: STRING\n    observables: [hash]\n    comment: Unique MD5 hash that represents the configuration item's state.\n  - name: resourceCreationTime\n    type: TIMESTAMP\n    time_formats: [\"#rfc3339\"]\n    comment: The time stamp when the resource was created.\ntime:\n  coalesce:\n    - path: configurationItemCaptureTime\n      time_formats: [\"#rfc3339\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AWS"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AWS Config"
+    }
+  ],
+  "version": 1
+}

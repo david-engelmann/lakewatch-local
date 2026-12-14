@@ -1,0 +1,21 @@
+[package]
+name = "lw-attack"
+description = "Offline MITRE ATT&CK Enterprise and MITRE ATLAS coverage analyzer and Navigator layer exporter"
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/lw-attack"
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+serde-saphyr.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

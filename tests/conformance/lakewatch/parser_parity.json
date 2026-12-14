@@ -1,0 +1,52 @@
+{
+  "source": "offline-baseline",
+  "expected_matched_count": 12,
+  "expected_unmatched_count": 3,
+  "expected_cribl_unwrapped_count": 1,
+  "expected_rows_by_trace_id": {
+    "conf-01": {
+      "cribl_unwrapped": false,
+      "lw_observables": {
+        "ip_addresses": ["198.51.100.42"],
+        "hostnames": [],
+        "emails": ["agent-bot@example.test"],
+        "urls": [],
+        "file_hashes": [],
+        "mitre_attack_technique_ids": []
+      }
+    },
+    "conf-07": {
+      "cribl_unwrapped": true,
+      "lw_observables": {
+        "ip_addresses": ["2001:db8::1", "203.0.113.130"],
+        "hostnames": [],
+        "emails": ["admin@example.test", "secops@example.test"],
+        "urls": ["https://drop.example/cb"],
+        "file_hashes": [],
+        "mitre_attack_technique_ids": []
+      }
+    },
+    "conf-08": {
+      "cribl_unwrapped": false,
+      "lw_observables": {
+        "ip_addresses": [],
+        "hostnames": [],
+        "emails": [],
+        "urls": [],
+        "file_hashes": [],
+        "mitre_attack_technique_ids": []
+      }
+    },
+    "conf-09": {
+      "cribl_unwrapped": false,
+      "lw_observables": {
+        "ip_addresses": ["2001:db8:bad::7"],
+        "hostnames": [],
+        "emails": ["bulk-bot@example.test"],
+        "urls": [],
+        "file_hashes": [],
+        "mitre_attack_technique_ids": []
+      }
+    }
+  }
+}

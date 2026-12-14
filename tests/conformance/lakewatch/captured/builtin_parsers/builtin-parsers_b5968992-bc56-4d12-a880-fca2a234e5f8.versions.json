@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Operational logs from Workato recipe executions, triggers, connectors, and runtime services.",
+    "name": "builtin-parsers/b5968992-bc56-4d12-a880-fca2a234e5f8/versions/1",
+    "version": 1
+  }
+]

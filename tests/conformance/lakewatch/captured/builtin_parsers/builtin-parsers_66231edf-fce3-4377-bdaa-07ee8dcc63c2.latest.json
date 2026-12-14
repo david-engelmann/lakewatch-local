@@ -1,0 +1,17 @@
+{
+  "description": "Complete result sets from osquery snapshot queries.",
+  "name": "builtin-parsers/66231edf-fce3-4377-bdaa-07ee8dcc63c2/versions/1",
+  "parser_name": "osquery_snapshot",
+  "spec": "description: \"Complete result sets from osquery snapshot queries.\"\nfields:\n- name: unixTime\n  type: BIGINT\n  required: true\n- name: action\n  type: STRING\n  required: true\n  validate:\n    in:\n    - snapshot\n  comment: Action is the type of the event\n- name: counter\n  type: BIGINT\n  required: true\n  comment: '''counter'' can be used to identify if the added records are all records\n    from initial query of if they are new records. For initial query results that\n    includes all records counter will be ''0'''\n- name: decorations\n  type: VARIANT\n- name: epoch\n  type: BIGINT\n  required: true\n  comment: Epoch. When 'epoch' changes, counter will be reset back to 0.\n- name: hostIdentifier\n  type: STRING\n  required: true\n  observables:\n  - domain\n  comment: By default, the hostname.\n- name: name\n  type: STRING\n  required: true\n- name: snapshot\n  type: VARIANT\n  path: snapshot\n  comment: Native snapshot rows, or the empty-string sentinel.\ntime:\n  coalesce:\n  - path: calendarTime\n    time_formats:\n    - EEE MMM d HH:mm:ss yyyy z\n    - EEE MMM  d HH:mm:ss yyyy z\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "osquery"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "osquery Snapshot"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,20 @@
+{
+  "catalog_name": "agent_lakewatch",
+  "create_time": "2026-12-14T01:24:50.012964183Z",
+  "created_by": {
+    "id": "00000000000000",
+    "principal_type": "REGULAR_USER"
+  },
+  "effective_catalog_name": "agent_lakewatch",
+  "effective_schema_name": "datasources",
+  "latest_version": 1,
+  "name": "parsers/8af31230-976e-49b2-8ec6-0f679e290986",
+  "owner": {
+    "id": "00000000000000",
+    "principal_type": "REGULAR_USER"
+  },
+  "parser_id": "8af31230-976e-49b2-8ec6-0f679e290986",
+  "parser_name": "agent_lw_unity_gateway",
+  "schema_name": "datasources",
+  "spec": ""
+}

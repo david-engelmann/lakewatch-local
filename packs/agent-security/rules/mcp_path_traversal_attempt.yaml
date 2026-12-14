@@ -1,0 +1,23 @@
+kind: Rule
+name: mcp_path_traversal_attempt
+mode: streaming
+severity: HIGH
+mitre_attack:
+  - T1083
+mitre_atlas:
+  - AML.T0053
+mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+false_positives:
+  - Security scanners or compliance tools explicitly inspecting local SSH or cloud credential hygiene
+description: Detects MCP tool calls attempting directory traversal or accessing sensitive OS/cloud credential paths
+query: |
+  SELECT time, trace_id, principal_email, mcp_server, tool_name, file_path, tool_args
+  FROM unified_traces
+  WHERE LOWER(COALESCE(file_path, '')) LIKE '%../%'
+     OR LOWER(COALESCE(file_path, '')) LIKE '%/etc/passwd%'
+     OR LOWER(COALESCE(file_path, '')) LIKE '%.ssh/%'
+     OR LOWER(COALESCE(file_path, '')) LIKE '%.aws/credentials%'
+     OR LOWER(COALESCE(tool_args, '')) LIKE '%../%'
+     OR LOWER(COALESCE(tool_args, '')) LIKE '%/etc/passwd%'
+     OR LOWER(COALESCE(tool_args, '')) LIKE '%.ssh/%'
+     OR LOWER(COALESCE(tool_args, '')) LIKE '%.aws/credentials%'

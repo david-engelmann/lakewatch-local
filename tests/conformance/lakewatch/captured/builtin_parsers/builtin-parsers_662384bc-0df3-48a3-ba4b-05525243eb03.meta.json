@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/662384bc-0df3-48a3-ba4b-05525243eb03",
+  "parser_id": "662384bc-0df3-48a3-ba4b-05525243eb03",
+  "parser_name": "pagerduty_log_entries",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "PagerDuty"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "PagerDuty Log Entries"
+    },
+    {
+      "key": "lw.connector",
+      "value": "pagerduty"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "log_entries"
+    }
+  ]
+}

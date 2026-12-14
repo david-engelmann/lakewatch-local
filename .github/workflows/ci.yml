@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify:
+    name: Build, Lint & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format check
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Doc check
+        run: cargo doc --workspace --no-deps
+      - name: Test workspace
+        run: cargo test --workspace
+      - name: Validate Agent Security Pack schemas and MITRE IDs
+        run: cargo run --bin lakewatch-local -- validate --parser packs/agent-security/parsers/unity_gateway_traces.yaml --rules packs/agent-security/rules/
+      - name: Agent Security Pack Self-Test
+        run: cargo run --bin lakewatch-local -- test --pack packs/agent-security/ --now 2026-12-10T12:00:00Z
+
+  msrv:
+    name: MSRV Check (1.94.0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.94.0
+      - uses: Swatinem/rust-cache@v2
+      - name: Check workspace with MSRV
+        run: cargo +1.94.0 check --workspace
+
+  supply-chain:
+    name: Supply Chain (cargo-deny)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+      - name: Run cargo deny check
+        run: cargo deny check
+
+  fixtures-and-leaks:
+    name: Scrubber & Fixture Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Scrubber self-tests
+        run: python3 scripts/scrub_conformance.py --self-test
+      - name: Leak check across committed fixtures and rule packs
+        run: python3 scripts/scrub_conformance.py --check-leaks tests/conformance/lakewatch packs/agent-security
+      - name: Validate capture script dry-run
+        run: |
+          bash -n scripts/capture_databricks.sh
+          bash scripts/capture_databricks.sh --dry-run

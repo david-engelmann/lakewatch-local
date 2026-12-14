@@ -1,0 +1,7 @@
+[
+  {
+    "description": "User and group provisioning events (create, update, delete, and skip decisions) for applications connected to Microsoft Entra ID, from the Microsoft Entra ID provisioning logs.",
+    "name": "builtin-parsers/87cb5018-6895-4cc8-ab21-45abdeef074a/versions/1",
+    "version": 1
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/32a249f3-33b9-497c-899f-20c6975dcdb3",
+  "parser_id": "32a249f3-33b9-497c-899f-20c6975dcdb3",
+  "parser_name": "zscaler_zpa_user_activity",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Zscaler"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Zscaler ZPA User Activity"
+    }
+  ]
+}

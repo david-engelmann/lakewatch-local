@@ -1,0 +1,7 @@
+[
+  {
+    "description": "SentinelOne management console activities (audit log) read from the Activities API.",
+    "name": "builtin-parsers/cb2ffa16-0941-44a2-ab4c-d09aaa6f156f/versions/1",
+    "version": 1
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/ebdff829-77f4-4bb2-8481-3e971956a209",
+  "parser_id": "ebdff829-77f4-4bb2-8481-3e971956a209",
+  "parser_name": "microsoft365_dlp_all",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Microsoft 365"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Microsoft 365 DLP"
+    },
+    {
+      "key": "lw.connector",
+      "value": "m365_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "dlp_all"
+    }
+  ]
+}

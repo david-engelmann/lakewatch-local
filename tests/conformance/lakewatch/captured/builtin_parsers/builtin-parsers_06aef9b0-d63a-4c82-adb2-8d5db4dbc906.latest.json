@@ -1,0 +1,17 @@
+{
+  "description": "RFC 3164 syslog events collected and structured by Fluentd.",
+  "name": "builtin-parsers/06aef9b0-d63a-4c82-adb2-8d5db4dbc906/versions/1",
+  "parser_name": "fluentd_syslog3164",
+  "spec": "description: \"RFC 3164 syslog events collected and structured by Fluentd.\"\nfields:\n- name: pri\n  type: SMALLINT\n  comment: Priority is calculated by (Facility * 8 + Severity). The lower this value,\n    the higher importance of the log message.\n- name: host\n  type: STRING\n  required: true\n  observables:\n  - hostname\n  comment: Hostname identifies the machine that originally sent the syslog message.\n- name: ident\n  type: STRING\n  required: true\n  comment: Appname identifies the device or application that originated the syslog\n    message.\n- name: pid\n  type: BIGINT\n  comment: ProcID is often the process ID, but can be any value used to enable log\n    analyzers to detect discontinuities in syslog reporting.\n- name: message\n  type: STRING\n  required: true\n  comment: Message contains free-form text that provides information about the event.\n- name: tag\n  type: STRING\n  required: true\n  comment: Tag of the syslog message\ntime:\n  coalesce:\n  - path: time\n    time_formats:\n    - yyyy-M-d HH:mm:ss xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Fluentd"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Fluentd Syslog (RFC 3164)"
+    }
+  ],
+  "version": 1
+}

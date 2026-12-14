@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/fb93cc98-aa38-4479-864d-1941ddcb8e0c",
+  "parser_id": "fb93cc98-aa38-4479-864d-1941ddcb8e0c",
+  "parser_name": "osquery_status",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "osquery"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "osquery Status"
+    }
+  ]
+}

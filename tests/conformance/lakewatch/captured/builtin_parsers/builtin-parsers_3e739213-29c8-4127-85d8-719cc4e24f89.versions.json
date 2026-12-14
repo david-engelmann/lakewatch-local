@@ -1,0 +1,12 @@
+[
+  {
+    "description": "Directory and administrative change events (user, group, application, role, and policy management) from the Microsoft Entra ID audit log.",
+    "name": "builtin-parsers/3e739213-29c8-4127-85d8-719cc4e24f89/versions/1",
+    "version": 1
+  },
+  {
+    "description": "Directory and administrative change events (user, group, application, role, and policy management) from the Microsoft Entra ID audit log.",
+    "name": "builtin-parsers/3e739213-29c8-4127-85d8-719cc4e24f89/versions/2",
+    "version": 2
+  }
+]

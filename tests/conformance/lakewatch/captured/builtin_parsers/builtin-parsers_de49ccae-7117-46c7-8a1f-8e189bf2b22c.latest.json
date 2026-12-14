@@ -1,0 +1,17 @@
+{
+  "description": "Changes in scheduled query results reported by osquery.",
+  "name": "builtin-parsers/de49ccae-7117-46c7-8a1f-8e189bf2b22c/versions/1",
+  "parser_name": "osquery_differential",
+  "spec": "description: \"Changes in scheduled query results reported by osquery.\"\nfields:\n- name: action\n  type: STRING\n  required: true\n  comment: Action is the type of the event\n- name: columns\n  type: VARIANT\n  required: true\n  scan_for_observables:\n    ip:\n      equals:\n      - local_address\n      - remote_address\n      - address\n      - ipv4_address\n      - host_ip\n    hostname:\n      equals:\n      - host\n- name: counter\n  type: BIGINT\n  comment: '''counter'' can be used to identify if the added records are all records\n    from initial query of if they are new records. For initial query results that\n    includes all records counter will be ''0'''\n- name: decorations\n  type: VARIANT\n- name: epoch\n  type: BIGINT\n  required: true\n  comment: Epoch. When 'epoch' changes, counter will be reset back to 0.\n- name: hostIdentifier\n  type: STRING\n  required: true\n  observables:\n  - hostname\n- name: logType\n  type: STRING\n  comment: Log type read directly from native log_type.\n  path: log_type\n- name: name\n  type: STRING\n  required: true\n- name: unixTime\n  type: BIGINT\n  required: true\n- name: logNumericsAsNumbers\n  type: BOOLEAN\ntime:\n  coalesce:\n  - path: calendarTime\n    time_formats:\n    - EEE MMM d HH:mm:ss yyyy z\n    - EEE MMM  d HH:mm:ss yyyy z\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "osquery"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "osquery Differential"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,28 @@
+{
+  "source": "offline-baseline",
+  "expected_total_rules": 12,
+  "expected_attack_techniques": [
+    "T1005",
+    "T1027",
+    "T1041",
+    "T1048",
+    "T1059",
+    "T1083",
+    "T1090",
+    "T1190",
+    "T1548",
+    "T1552",
+    "T1562",
+    "T1621"
+  ],
+  "expected_atlas_techniques": [
+    "AML.T0024",
+    "AML.T0040",
+    "AML.T0043",
+    "AML.T0051",
+    "AML.T0053",
+    "AML.T0054",
+    "AML.T0056",
+    "AML.T0057"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "System events from Island tracking device management, retention, and system-level operations.",
+  "name": "builtin-parsers/fee25ce5-c214-4799-97f6-7b49cadab79b/versions/1",
+  "parser_name": "island_system_event",
+  "spec": "description: \"System events from Island tracking device management, retention, and system-level operations.\"\nfields:\n- name: id\n  type: STRING\n  required: true\n  comment: Unique identifier for the system event\n- name: tenant_id\n  type: STRING\n  comment: Island tenant identifier\n- name: source\n  type: STRING\n  comment: Source of the event (always SystemEvent for this log type)\n- name: type\n  type: STRING\n  required: true\n  comment: Type of system event (e.g., Deleted Inactive Device)\n- name: category\n  type: STRING\n  required: true\n  comment: Category of the system event (e.g., DeviceManagement)\n- name: sub_category\n  type: STRING\n  required: true\n  comment: Sub-category of the system event (e.g., RETENTION)\n- name: severity\n  type: STRING\n  required: true\n  comment: Severity level of the event (e.g., Info, Warning, Critical)\n- name: primary_entity_id\n  type: STRING\n  required: true\n  comment: Unique identifier of the primary entity affected (e.g., device ID)\n- name: primary_entity_name\n  type: STRING\n  required: true\n  comment: Name of the primary entity affected (e.g., device name like w10x64-6e6136,\n    iPhone)\ntime:\n  coalesce:\n  - path: timestamp\n    time_formats:\n    - '#rfc3339'\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Island"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Island System Event"
+    }
+  ],
+  "version": 1
+}

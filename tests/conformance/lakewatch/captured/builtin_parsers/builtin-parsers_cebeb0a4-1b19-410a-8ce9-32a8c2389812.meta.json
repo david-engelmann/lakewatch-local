@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/cebeb0a4-1b19-410a-8ce9-32a8c2389812",
+  "parser_id": "cebeb0a4-1b19-410a-8ce9-32a8c2389812",
+  "parser_name": "gcp_dns",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Google Cloud"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Google Cloud DNS"
+    }
+  ]
+}

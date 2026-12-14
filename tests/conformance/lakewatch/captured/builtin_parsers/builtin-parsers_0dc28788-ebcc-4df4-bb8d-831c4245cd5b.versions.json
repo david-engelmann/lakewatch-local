@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Microsoft Graph API requests, with the HTTP method, request URI, response status, and calling identity, from the Microsoft Graph activity log.",
+    "name": "builtin-parsers/0dc28788-ebcc-4df4-bb8d-831c4245cd5b/versions/1",
+    "version": 1
+  }
+]

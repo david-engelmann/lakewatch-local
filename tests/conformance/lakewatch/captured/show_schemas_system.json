@@ -1,0 +1,79 @@
+{
+  "statement_id": "01f1f72c-26fb-114e-a2a6-7d6abd9eb30c",
+  "status": {
+    "state": "SUCCEEDED"
+  },
+  "manifest": {
+    "format": "JSON_ARRAY",
+    "schema": {
+      "column_count": 1,
+      "columns": [
+        {
+          "name": "databaseName",
+          "type_text": "STRING",
+          "type_name": "STRING",
+          "position": 0
+        }
+      ]
+    },
+    "total_chunk_count": 1,
+    "chunks": [
+      {
+        "chunk_index": 0,
+        "row_offset": 0,
+        "row_count": 14
+      }
+    ],
+    "total_row_count": 14,
+    "truncated": false
+  },
+  "result": {
+    "chunk_index": 0,
+    "row_offset": 0,
+    "row_count": 14,
+    "data_array": [
+      [
+        "access"
+      ],
+      [
+        "ai"
+      ],
+      [
+        "ai_gateway"
+      ],
+      [
+        "billing"
+      ],
+      [
+        "compute"
+      ],
+      [
+        "connectors"
+      ],
+      [
+        "information_schema"
+      ],
+      [
+        "lakeflow"
+      ],
+      [
+        "mlflow"
+      ],
+      [
+        "query"
+      ],
+      [
+        "serving"
+      ],
+      [
+        "sharing"
+      ],
+      [
+        "skills"
+      ],
+      [
+        "storage"
+      ]
+    ]
+  }
+}

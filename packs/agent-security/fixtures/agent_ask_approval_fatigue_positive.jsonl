@@ -1,0 +1,4 @@
+{"start_time":"2026-12-10T11:52:00Z","trace_id":"ask-p1","span_id":"s-1","resource":{"principal_email":"agent-ops@example.test"},"attributes":{"client_ip":"10.0.0.9","mcp_tool_name":"deploy_prod","databricks_policy_evaluation_outcome":"ASK"}}
+{"start_time":"2026-12-10T11:54:00Z","trace_id":"ask-p2","span_id":"s-2","resource":{"principal_email":"agent-ops@example.test"},"attributes":{"client_ip":"10.0.0.9","mcp_tool_name":"deploy_prod","databricks_policy_evaluation_outcome":"ASK"}}
+{"start_time":"2026-12-10T11:56:00Z","trace_id":"ask-p3","span_id":"s-3","resource":{"principal_email":"agent-ops@example.test"},"attributes":{"client_ip":"10.0.0.9","mcp_tool_name":"deploy_prod","databricks_policy_evaluation_outcome":"ASK"}}
+{"start_time":"2026-12-10T11:58:00Z","trace_id":"ask-p4","span_id":"s-4","resource":{"principal_email":"agent-ops@example.test"},"attributes":{"client_ip":"10.0.0.9","mcp_tool_name":"deploy_prod","databricks_policy_evaluation_outcome":"ASK"}}

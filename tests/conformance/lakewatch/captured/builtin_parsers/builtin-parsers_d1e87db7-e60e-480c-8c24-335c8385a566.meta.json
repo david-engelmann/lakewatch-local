@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/d1e87db7-e60e-480c-8c24-335c8385a566",
+  "parser_id": "d1e87db7-e60e-480c-8c24-335c8385a566",
+  "parser_name": "lacework_agent_management",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Agent Management"
+    }
+  ]
+}

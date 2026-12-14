@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Netskope security assessment alerts from the Data Export alerts endpoint.",
+    "name": "builtin-parsers/d7785d84-cfae-4e54-9958-2e73e5caf94c/versions/1",
+    "version": 1
+  }
+]

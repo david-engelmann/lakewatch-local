@@ -1,0 +1,25 @@
+{
+  "description": "Enterprise Box audit events from the Box Events API (admin_logs_streaming).",
+  "name": "builtin-parsers/51036440-9e84-473c-96b9-ed7ff4987f2a/versions/1",
+  "parser_name": "box_event_logs",
+  "spec": "description: Enterprise Box audit events from the Box Events API (admin_logs_streaming).\nfields:\n  - name: event_id\n    type: STRING\n    comment: The unique identifier of the event object.\n  - name: event_type\n    type: STRING\n    comment: The event type that triggered this event.\n  - name: type\n    type: STRING\n    comment: The object type (always event).\n  - name: created_at\n    type: TIMESTAMP\n    time_formats: [\"#rfc3339\"]\n    comment: When the action represented by this event occurred.\n  - name: recorded_at\n    type: TIMESTAMP\n    time_formats: [\"#rfc3339\"]\n    comment: When Box recorded the event.\n  - name: session_id\n    type: STRING\n    comment: The session in which the event occurred.\n  - name: ip_address\n    type: STRING\n    observables: [ip]\n    comment: The IP address the request was made from.\n  # User Mini when present; VARIANT because the Events API can omit the object or add keys.\n  - name: created_by\n    type: VARIANT\n    comment: The user that performed the action represented by the event.\n    fields:\n      - name: id\n        type: STRING\n        observables: [actor_id]\n        comment: The unique identifier for this user.\n      - name: type\n        type: STRING\n        comment: The object type.\n      - name: login\n        type: STRING\n        observables: [email]\n        comment: The primary email address of this user.\n      - name: name\n        type: STRING\n        comment: The display name of this user.\n  # Present on some enterprise payloads; not in the public Event schema.\n  - name: action_by\n    type: VARIANT\n    comment: The user that performed the action when it differs from created_by.\n    fields:\n      - name: id\n        type: STRING\n        observables: [actor_id]\n        comment: The unique identifier for this user.\n      - name: type\n        type: STRING\n        comment: The object type.\n      - name: login\n        type: STRING\n        observables: [email]\n        comment: The primary email address of this user.\n      - name: name\n        type: STRING\n        comment: The display name of this user.\n  # Union: User Mini, Event source (file/folder), generic source, or AppItem.\n  - name: source\n    type: VARIANT\n    comment: The object the event acted on (user, file/folder, app item, or generic source).\n    fields:\n      - name: id\n        type: STRING\n        comment: The unique identifier for this object.\n      - name: type\n        type: STRING\n        comment: The object type.\n      - name: login\n        type: STRING\n        observables: [email]\n        comment: The primary email address when source is a user.\n      - name: name\n        type: STRING\n        comment: The display name of this user or item.\n      - name: item_id\n        type: STRING\n        comment: The unique identifier of the file or folder.\n      - name: item_name\n        type: STRING\n        comment: The name of the file or folder.\n      - name: item_type\n        type: STRING\n        comment: The type of item (file or folder).\n      - name: owned_by\n        type: VARIANT\n        comment: The user who owns this item.\n        fields:\n          - name: id\n            type: STRING\n            comment: The unique identifier for this user.\n          - name: type\n            type: STRING\n            comment: The object type.\n          - name: login\n            type: STRING\n            observables: [email]\n            comment: The primary email address of this user.\n          - name: name\n            type: STRING\n            comment: The display name of this user.\n      - name: parent\n        type: VARIANT\n        comment: The folder that this item is located in, when present.\n        fields:\n          - name: id\n            type: STRING\n            comment: The unique identifier of the parent folder.\n          - name: type\n            type: STRING\n            comment: The object type (always folder).\n          - name: name\n            type: STRING\n            comment: The name of the parent folder.\n  - name: additional_details\n    type: VARIANT\n    comment: Additional information about the event when Box includes it.\n\ntime:\n  coalesce:\n    - path: created_at\n      time_formats: [\"#rfc3339\"]\n    - path: recorded_at\n      time_formats: [\"#rfc3339\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Box"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Box Audit Logs"
+    },
+    {
+      "key": "lw.connector",
+      "value": "box_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "event_logs"
+    }
+  ],
+  "version": 1
+}

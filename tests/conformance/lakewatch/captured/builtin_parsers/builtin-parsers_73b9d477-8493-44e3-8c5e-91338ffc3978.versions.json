@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Microsoft Exchange audit events.",
+    "name": "builtin-parsers/73b9d477-8493-44e3-8c5e-91338ffc3978/versions/1",
+    "version": 1
+  }
+]

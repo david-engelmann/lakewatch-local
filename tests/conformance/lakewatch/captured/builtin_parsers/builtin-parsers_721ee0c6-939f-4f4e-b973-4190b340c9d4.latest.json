@@ -1,0 +1,17 @@
+{
+  "description": "Monitors for containers in your environment.",
+  "name": "builtin-parsers/721ee0c6-939f-4f4e-b973-4190b340c9d4/versions/1",
+  "parser_name": "lacework_container_summary",
+  "spec": "description: Monitors for containers in your environment.\nfields:\n- name: POD_NAME\n  type: STRING\n- name: CONTAINER_NAME\n  type: STRING\n  required: true\n- name: END_TIME\n  type: TIMESTAMP\n  time_formats:\n  - EEE, d MMM yyyy HH:mm:ss xx\n  - yyyy-M-d HH:mm:ss.SSSSSS\n  - yyyy-M-d HH:mm:ss.SSSSSS xx\n- name: IMAGE_ID\n  type: STRING\n  required: true\n- name: MID\n  type: STRING\n  required: true\n- name: PROPS_CONTAINER\n  type: VARIANT\n  required: true\n- name: TAGS\n  type: VARIANT\ntime:\n  coalesce:\n  - path: START_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Container Summary"
+    }
+  ],
+  "version": 1
+}

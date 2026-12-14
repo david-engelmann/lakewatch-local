@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/1074a897-486e-477b-8403-b5a35eaca800",
+  "parser_id": "1074a897-486e-477b-8403-b5a35eaca800",
+  "parser_name": "carbonblack_alert_v2",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Carbon Black"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Carbon Black Alerts"
+    }
+  ]
+}

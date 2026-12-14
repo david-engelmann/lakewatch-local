@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/459df016-4336-4401-9195-7dd6e719e803",
+  "parser_id": "459df016-4336-4401-9195-7dd6e719e803",
+  "parser_name": "microsoft_graph_security_alert",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Microsoft 365"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Microsoft Graph Security Alerts"
+    },
+    {
+      "key": "lw.connector",
+      "value": "ms_graph_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "security_alerts"
+    }
+  ]
+}

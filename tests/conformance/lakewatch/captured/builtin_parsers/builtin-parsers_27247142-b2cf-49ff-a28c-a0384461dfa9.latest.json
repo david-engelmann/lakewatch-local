@@ -1,0 +1,17 @@
+{
+  "description": "Tracks any packages in your environment.",
+  "name": "builtin-parsers/27247142-b2cf-49ff-a28c-a0384461dfa9/versions/1",
+  "parser_name": "lacework_package",
+  "spec": "description: Tracks any packages in your environment.\nfields:\n- name: ARCH\n  type: STRING\n  required: true\n- name: MID\n  type: STRING\n  required: true\n- name: PACKAGE_NAME\n  type: STRING\n  required: true\n- name: VERSION\n  type: STRING\n  required: true\ntime:\n  coalesce:\n  - path: CREATED_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Package"
+    }
+  ],
+  "version": 1
+}

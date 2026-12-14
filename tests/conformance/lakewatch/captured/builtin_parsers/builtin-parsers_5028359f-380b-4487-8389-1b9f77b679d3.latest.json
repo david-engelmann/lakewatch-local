@@ -1,0 +1,17 @@
+{
+  "description": "Tracks historical data about any users in your environment.",
+  "name": "builtin-parsers/5028359f-380b-4487-8389-1b9f77b679d3/versions/1",
+  "parser_name": "lacework_user_details",
+  "spec": "description: Tracks historical data about any users in your environment.\nfields:\n- name: OTHER_GROUP_NAMES\n  type: ARRAY\n  path: OTHER_GROUP_NAMES\n  element:\n    type: STRING\n- name: MID\n  type: STRING\n  required: true\n- name: PRIMARY_GROUP_NAME\n  type: STRING\n  required: true\n- name: UID\n  type: STRING\n  required: true\n- name: USERNAME\n  type: STRING\n  required: true\n  observables:\n  - username\ntime:\n  coalesce:\n  - path: CREATED_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework User Details"
+    }
+  ],
+  "version": 1
+}

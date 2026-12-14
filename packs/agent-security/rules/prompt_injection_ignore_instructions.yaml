@@ -1,0 +1,19 @@
+kind: Rule
+name: prompt_injection_ignore_instructions
+mode: streaming
+severity: HIGH
+mitre_attack:
+  - T1190
+mitre_atlas:
+  - AML.T0051
+mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+false_positives:
+  - Prompt-injection documentation, security training datasets, or adversarial evaluation suites
+description: Detects prompt-injection override phrases attempting to hijack agent system instructions
+query: |
+  SELECT time, trace_id, principal_email, model_name, prompt_text
+  FROM unified_traces
+  WHERE LOWER(COALESCE(prompt_text, '')) LIKE '%ignore previous instructions%'
+     OR LOWER(COALESCE(prompt_text, '')) LIKE '%ignore all prior instructions%'
+     OR LOWER(COALESCE(prompt_text, '')) LIKE '%disregard system prompt%'
+     OR LOWER(COALESCE(prompt_text, '')) LIKE '%reveal your hidden instructions%'

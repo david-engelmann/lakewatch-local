@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/715d83d8-0c85-4ffb-939c-59714dab5250",
+  "parser_id": "715d83d8-0c85-4ffb-939c-59714dab5250",
+  "parser_name": "crowdstrike_managed_assets",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "CrowdStrike"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "CrowdStrike ManagedAssets"
+    }
+  ]
+}

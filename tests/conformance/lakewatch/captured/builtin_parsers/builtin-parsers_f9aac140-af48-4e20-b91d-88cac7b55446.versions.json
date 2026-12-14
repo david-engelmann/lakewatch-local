@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Workato workspace audit events describing user actions, API client activity, and resource changes.",
+    "name": "builtin-parsers/f9aac140-af48-4e20-b91d-88cac7b55446/versions/1",
+    "version": 1
+  }
+]

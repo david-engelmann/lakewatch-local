@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/cc560546-57e6-4d90-816b-3d58242087b5",
+  "parser_id": "cc560546-57e6-4d90-816b-3d58242087b5",
+  "parser_name": "pagerduty_audit_records",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "PagerDuty"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "PagerDuty Audit Records"
+    },
+    {
+      "key": "lw.connector",
+      "value": "pagerduty"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_records"
+    }
+  ]
+}

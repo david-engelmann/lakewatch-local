@@ -1,0 +1,17 @@
+{
+  "description": "Databricks audit logs capture account and workspace activity including user actions, API calls, and administrative changes. This parser is for the JSON files written by Databricks audit log delivery (https://docs.databricks.com/aws/en/admin/account-settings/audit-log-delivery). Do not use it for the system.access.audit system table, which uses different column names (for example, event_time, action_name, and service_name) and can be queried directly.",
+  "name": "builtin-parsers/1296ae31-a862-4004-adc0-38bdd145f902/versions/2",
+  "parser_name": "databricks_audit",
+  "spec": "description: \"Databricks audit logs capture account and workspace activity including user actions, API calls, and administrative changes. This parser is for the JSON files written by Databricks audit log delivery (https://docs.databricks.com/aws/en/admin/account-settings/audit-log-delivery). Do not use it for the system.access.audit system table, which uses different column names (for example, event_time, action_name, and service_name) and can be queried directly.\"\nfields:\n  - name: version\n    type: STRING\n    comment: \"Schema version (e.g., 2.0)\"\n  - name: auditLevel\n    type: STRING\n    comment: Scope of the event (ACCOUNT_LEVEL or WORKSPACE_LEVEL)\n  - name: orgId\n    type: STRING\n    comment: Organization identifier\n  - name: shardName\n    type: STRING\n    comment: Shard designation\n  - name: accountId\n    type: STRING\n    comment: Databricks account UUID\n  - name: workspaceId\n    type: STRING\n    comment: Workspace identifier\n  - name: sourceIPAddress\n    type: STRING\n    observables: [ip]\n    comment: IP address origin of the request\n  - name: userAgent\n    type: STRING\n    comment: Client user agent string\n  - name: sessionId\n    type: STRING\n    comment: Session identifier\n  - name: requestId\n    type: STRING\n    comment: Unique request identifier\n  - name: serviceName\n    type: STRING\n    required: true\n    comment: Service that performed the action\n  - name: actionName\n    type: STRING\n    required: true\n    comment: Specific action executed\n  - name: userIdentity\n    type: VARIANT\n    comment: Information about the actor\n    fields:\n      - name: email\n        type: STRING\n        observables: [email, username]\n        comment: User identifier (may be email or username)\n      - name: subjectName\n        type: STRING\n        observables: [username]\n        comment: Alternative user identifier\n  - name: requestParams\n    type: VARIANT\n    comment: Action-specific request parameters\n  - name: response\n    type: VARIANT\n    comment: Response information\n    fields:\n      - name: statusCode\n        type: BIGINT\n        comment: HTTP response status code\n      - name: errorMessage\n        type: STRING\n        comment: Error message if applicable\n      - name: result\n        type: VARIANT\n        comment: Operation result data\ntime:\n  coalesce:\n    - path: timestamp\n      time_formats: [\"#unix\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Databricks"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Databricks Audit"
+    }
+  ],
+  "version": 2
+}

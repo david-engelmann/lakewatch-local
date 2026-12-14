@@ -1,0 +1,36 @@
+{
+  "statement_id": "01f1f75c-9434-12b1-b646-3e1a76b04920",
+  "status": {
+    "state": "SUCCEEDED"
+  },
+  "manifest": {
+    "format": "JSON_ARRAY",
+    "schema": {
+      "column_count": 3,
+      "columns": [
+        {
+          "name": "database",
+          "type_text": "STRING",
+          "type_name": "STRING",
+          "position": 0
+        },
+        {
+          "name": "tableName",
+          "type_text": "STRING",
+          "type_name": "STRING",
+          "position": 1
+        },
+        {
+          "name": "isTemporary",
+          "type_text": "BOOLEAN",
+          "type_name": "BOOLEAN",
+          "position": 2
+        }
+      ]
+    },
+    "total_chunk_count": 0,
+    "total_row_count": 0,
+    "truncated": false
+  },
+  "result": {}
+}

@@ -1,0 +1,1 @@
+Error: spec.fields: field name 'lw_observables' is reserved and cannot be used

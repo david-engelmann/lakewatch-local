@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/ef0bd62c-6710-4445-9090-b277dded6e16",
+  "parser_id": "ef0bd62c-6710-4445-9090-b277dded6e16",
+  "parser_name": "zscaler_zpa_app_connector_status",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Zscaler"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Zscaler ZPA App Connector Status"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Monitors any command line invocations in your environment.",
+  "name": "builtin-parsers/3c92c566-adc3-46cb-9d53-8b4682ccfdc1/versions/1",
+  "parser_name": "lacework_cmdline",
+  "spec": "description: Monitors any command line invocations in your environment.\nfields:\n- name: CMDLINE\n  type: STRING\n  required: true\n- name: CMDLINE_HASH\n  type: STRING\n  required: true\n  observables:\n  - hash\ntime:\n  coalesce:\n  - path: CREATED_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Command Line"
+    }
+  ],
+  "version": 1
+}

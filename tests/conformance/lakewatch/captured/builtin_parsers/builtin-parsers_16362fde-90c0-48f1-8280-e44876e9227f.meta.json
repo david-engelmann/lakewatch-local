@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/16362fde-90c0-48f1-8280-e44876e9227f",
+  "parser_id": "16362fde-90c0-48f1-8280-e44876e9227f",
+  "parser_name": "zscaler_zpa_audit_log",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Zscaler"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Zscaler ZPA Audit Log"
+    }
+  ]
+}

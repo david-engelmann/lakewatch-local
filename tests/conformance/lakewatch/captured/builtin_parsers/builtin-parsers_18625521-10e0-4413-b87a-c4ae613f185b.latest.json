@@ -1,0 +1,25 @@
+{
+  "description": "Netskope incident events from the Data Export incident endpoint.",
+  "name": "builtin-parsers/18625521-10e0-4413-b87a-c4ae613f185b/versions/1",
+  "parser_name": "netskope_incident",
+  "spec": "description: \"Netskope incident events from the Data Export incident endpoint.\"\nfields:\n  - name: _id\n    type: STRING\n    comment: \"Netskope identifier of the event.\"\n  - name: access_method\n    type: STRING\n  - name: action\n    type: STRING\n    comment: \"Action taken on the event.\"\n  - name: activity\n    type: STRING\n    comment: \"Activity performed in the application.\"\n  - name: app\n    type: STRING\n    comment: \"Cloud application name.\"\n  - name: appcategory\n    type: STRING\n    comment: \"Category of the cloud application.\"\n  - name: browser\n    type: STRING\n    comment: \"Browser used for the request.\"\n  - name: category\n    type: STRING\n    comment: \"Category of the destination.\"\n  - name: cci\n    type: BIGINT\n  - name: ccl\n    type: STRING\n  - name: device\n    type: STRING\n    comment: \"Device of the client.\"\n  - name: domain\n    type: STRING\n    observables: [domain]\n    comment: \"Domain of the destination.\"\n  - name: dstip\n    type: STRING\n    observables: [ip]\n    comment: \"Destination IP address.\"\n  - name: dstport\n    type: BIGINT\n    comment: \"Destination port.\"\n  - name: event_type\n    type: STRING\n  - name: object\n    type: STRING\n    comment: \"Object the activity acted on.\"\n  - name: object_type\n    type: STRING\n    comment: \"Type of the object the activity acted on.\"\n  - name: organization_unit\n    type: STRING\n    comment: \"Organization unit of the user.\"\n  - name: os\n    type: STRING\n    comment: \"Operating system of the client.\"\n  - name: page\n    type: STRING\n  - name: policy\n    type: STRING\n    comment: \"Policy that matched the event.\"\n  - name: protocol\n    type: STRING\n    comment: \"Network protocol of the connection.\"\n  - name: severity\n    type: STRING\n    comment: \"Severity of the event.\"\n  - name: site\n    type: STRING\n    comment: \"Site of the user or the event.\"\n  - name: srcip\n    type: STRING\n    observables: [ip]\n    comment: \"Source IP address.\"\n  - name: timestamp\n    type: BIGINT\n    comment: \"Time of the event as Unix epoch seconds.\"\n  - name: traffic_type\n    type: STRING\n    comment: \"Traffic type of the event.\"\n  - name: type\n    type: STRING\n    comment: \"Netskope event type.\"\n  - name: url\n    type: STRING\n    observables: [url]\n    comment: \"URL of the request.\"\n  - name: user\n    type: STRING\n    observables: [email]\n    comment: \"User associated with the event.\"\n  - name: useragent\n    type: STRING\n    comment: \"User agent of the client.\"\n  - name: userip\n    type: STRING\n    observables: [ip]\n    comment: \"IP address of the user.\"\n  - name: userkey\n    type: STRING\n\ntime:\n  coalesce:\n    - path: timestamp\n      time_formats: [\"#unix\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Netskope"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Netskope Incident"
+    },
+    {
+      "key": "lw.connector",
+      "value": "netskope_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "incident"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,51 @@
+This command is in Beta and may change without notice.
+
+Manage Lakewatch: security-analytics data sources, detection rules, and
+  per-catalog configuration.
+
+Usage:
+  databricks lakewatch [flags]
+  databricks lakewatch [command]
+
+Available Commands:
+  create-datasource            *Beta* Create a datasource.
+  create-parser                *Beta* Create a parser.
+  create-parser-version        *Beta* Create a parser version.
+  create-rule                  *Beta* Create a rule.
+  delete-datasource            *Beta* Delete a datasource.
+  delete-parser                *Beta* Delete a parser.
+  delete-parser-version        *Beta* Delete a parser version.
+  delete-rule                  *Beta* Delete a rule.
+  get-alert-config             *Beta* Get the alert config for a catalog.
+  get-builtin-parser           *Beta* Get a built-in parser.
+  get-builtin-parser-version   *Beta* Get a built-in parser version.
+  get-common-config            *Beta* Get the common config for a catalog.
+  get-datasource               *Beta* Get a datasource.
+  get-datasource-config        *Beta* Get the datasource config for a catalog.
+  get-parser                   *Beta* Get a parser.
+  get-parser-version           *Beta* Get a parser version.
+  get-rule                     *Beta* Get a rule.
+  get-rule-config              *Beta* Get the rule config for a catalog.
+  list-builtin-parser-versions *Beta* List built-in parser versions.
+  list-builtin-parsers         *Beta* List built-in parsers.
+  list-datasources             *Beta* List datasources.
+  list-parser-versions         *Beta* List parser versions.
+  list-parsers                 *Beta* List parsers.
+  list-rules                   *Beta* List rules.
+  update-alert-config          *Beta* Update the alert config for a catalog.
+  update-common-config         *Beta* Update the common config for a catalog.
+  update-datasource            *Beta* Update a datasource.
+  update-datasource-config     *Beta* Update the datasource config for a catalog.
+  update-rule                  *Beta* Update a rule.
+  update-rule-config           *Beta* Update the rule config for a catalog.
+
+Flags:
+  -h, --help[=true|false]   help for lakewatch
+
+Global Flags:
+      --debug[=true|false]   enable debug logging
+  -o, --output type          output type: text or json (default text)
+  -p, --profile string       ~/.databrickscfg profile
+  -t, --target string        bundle target to use (if applicable)
+
+Use "databricks lakewatch [command] --help" for more information about a command.

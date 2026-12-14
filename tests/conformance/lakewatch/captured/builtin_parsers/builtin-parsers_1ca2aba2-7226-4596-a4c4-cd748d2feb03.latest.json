@@ -1,0 +1,25 @@
+{
+  "description": "Detection and audit events streamed from the CrowdStrike Falcon Streaming API.",
+  "name": "builtin-parsers/1ca2aba2-7226-4596-a4c4-cd748d2feb03/versions/2",
+  "parser_name": "crowdstrike_event_streams",
+  "spec": "description: Detection and audit events streamed from the CrowdStrike Falcon Streaming API.\nfields:\n  - name: event_data\n    type: STRING\n    comment: The original event JSON.\n  - name: customerIDString\n    type: STRING\n    path: data.metadata.customerIDString\n  - name: offset\n    type: BIGINT\n    path: data.metadata.offset\n  - name: eventType\n    type: STRING\n    path: data.metadata.eventType\n  - name: eventCreationTime\n    type: BIGINT\n    path: data.metadata.eventCreationTime\n  - name: version\n    type: STRING\n    path: data.metadata.version\n  - name: UserId\n    type: STRING\n    path: data.event.UserId\n    observables: [email]\n  - name: UserIp\n    type: STRING\n    path: data.event.UserIp\n    observables: [ip]\n  - name: OperationName\n    type: STRING\n    path: data.event.OperationName\n  - name: ServiceName\n    type: STRING\n    path: data.event.ServiceName\n  - name: Success\n    type: BOOLEAN\n    path: data.event.Success\n  - name: UTCTimestamp\n    type: BIGINT\n    path: data.event.UTCTimestamp\n  - name: Source\n    type: STRING\n    path: data.event.Source\n  - name: SourceIp\n    type: STRING\n    path: data.event.SourceIp\n    observables: [ip]\n  - name: Hostname\n    type: STRING\n    path: data.event.Hostname\n    observables: [hostname]\n  - name: UserName\n    type: STRING\n    path: data.event.UserName\n    observables: [username]\n  - name: LocalIP\n    type: STRING\n    path: data.event.LocalIP\n    observables: [ip]\n  - name: MACAddress\n    type: STRING\n    path: data.event.MACAddress\n    observables: [mac]\n  - name: SHA256String\n    type: STRING\n    path: data.event.SHA256String\n    observables: [hash]\n  - name: SHA1String\n    type: STRING\n    path: data.event.SHA1String\n    observables: [hash]\n  - name: MD5String\n    type: STRING\n    path: data.event.MD5String\n    observables: [hash]\n  - name: FalconHostLink\n    type: STRING\n    path: data.event.FalconHostLink\n    observables: [url]\n  - name: Technique\n    type: STRING\n    path: data.event.Technique\n    observables: [mitre_attack_technique]\n  - name: Tactic\n    type: STRING\n    path: data.event.Tactic\n  - name: Severity\n    type: BIGINT\n    path: data.event.Severity\n  - name: SeverityName\n    type: STRING\n    path: data.event.SeverityName\n  - name: FileName\n    type: STRING\n    path: data.event.FileName\n  - name: FilePath\n    type: STRING\n    path: data.event.FilePath\n  - name: CommandLine\n    type: STRING\n    path: data.event.CommandLine\n  - name: Description\n    type: STRING\n    path: data.event.Description\n  - name: AgentId\n    type: STRING\n    path: data.event.AgentId\n  - name: ProcessId\n    type: BIGINT\n    path: data.event.ProcessId\n  - name: ParentProcessId\n    type: BIGINT\n    path: data.event.ParentProcessId\n  - name: RiskScore\n    type: BIGINT\n    path: data.event.RiskScore\n  - name: Score\n    type: BIGINT\n    path: data.event.Score\n  - name: LeadType\n    type: STRING\n    path: data.event.LeadType\n  - name: data\n    type: VARIANT\n    scan_for_observables:\n      ip:\n        equals:\n        - userip\n        - localip\n        - localaddress\n        - remoteaddress\n      hostname:\n        equals:\n        - computername\n        - hostname\n        - hostnamefield\n      hash:\n        equals:\n        - md5string\n        - sha1string\n        - sha256string\n      mac:\n        equals:\n        - macaddress\n      email:\n        equals:\n        - userid\n      username:\n        equals:\n        - username\n      trace_id:\n        equals:\n        - sessionid\n      url:\n        equals:\n        - falconhostlink\n      mitre_attack_technique:\n        equals:\n        - technique\n    comment: The full raw event, shreddable; untyped because the feed multiplexes event shapes with differing\n      keys.\ntime:\n  coalesce:\n    - path: data.metadata.eventCreationTime\n      time_formats: [\"#unix\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "CrowdStrike"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "CrowdStrike Event Streams"
+    },
+    {
+      "key": "lw.connector",
+      "value": "crowdstrike_event_stream"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "events"
+    }
+  ],
+  "version": 2
+}

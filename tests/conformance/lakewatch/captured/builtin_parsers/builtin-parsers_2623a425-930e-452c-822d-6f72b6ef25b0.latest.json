@@ -1,0 +1,17 @@
+{
+  "description": "Application, security, and system events recorded by Windows Event Log, as JSON from Fluent Bit's winevtlog input.",
+  "name": "builtin-parsers/2623a425-930e-452c-822d-6f72b6ef25b0/versions/2",
+  "parser_name": "windows_event_logs",
+  "spec": "description: \"Application, security, and system events recorded by Windows Event Log, as JSON from Fluent\n  Bit's winevtlog input.\"\nfields:\n- name: ProcessID\n  type: STRING\n  comment: Identifies the process that generated the event.\n- name: ThreadID\n  type: STRING\n  comment: Identifies the thread that generated the event.\n- name: EventID\n  type: STRING\n  required: true\n  comment: The identifier that the provider used to identify the event.\n- name: ProviderName\n  type: STRING\n  comment: The name of the event provider that logged the event.\n- name: ProviderGuid\n  type: STRING\n  comment: The globally unique identifier that uniquely identifies the provider.\n- name: Qualifiers\n  type: STRING\n  comment: A legacy provider uses a 32-bit number to identify its events. If the event\n    is logged by a legacy provider, the value of EventID element contains the low-order\n    16 bits of the event identifier and the Qualifier attribute contains the high-order\n    16 bits of the event identifier.\n- name: Version\n  type: STRING\n  comment: The version number of the event's definition.\n- name: Level\n  type: STRING\n  comment: The severity level defined in the event.\n- name: Task\n  type: STRING\n  comment: The task defined in the event. Task and opcode are typically used to identify\n    the location in the application from where the event was logged.\n- name: Opcode\n  type: STRING\n  comment: The opcode defined in the event. Task and opcode are typically used to\n    identify the location in the application from where the event was logged.\n- name: Keywords\n  type: STRING\n  comment: A bitmask of the keywords defined in the event. Keywords are used to classify\n    types of events (for example, events associated with reading data).\n- name: EventRecordID\n  type: STRING\n  comment: The record number assigned to the event when it was logged.\n- name: ActivityID\n  type: STRING\n  observables:\n  - trace_id\n  comment: A globally unique identifier that identifies the current activity. The\n    events that are published with this identifier are part of the same activity.\n- name: RelatedActivityID\n  type: STRING\n  comment: A globally unique identifier that identifies the activity to which control\n    was transferred to. The related events would then have this identifier as their\n    ActivityID identifier.\n- name: Channel\n  type: STRING\n  comment: The channel to which the event was logged.\n- name: Computer\n  type: STRING\n  comment: The name of the computer on which the event occurred.\n- name: UserID\n  type: STRING\n  observables:\n  - username\n  comment: The security identifier (SID) of the user in string form.\n- name: Message\n  type: STRING\n  comment: The rendered message string of the event.\ntime:\n  coalesce:\n  - path: TimeCreated\n    time_formats:\n    - yyyy-M-d HH:mm:ss xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Windows"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Windows Event Logs (Fluent Bit)"
+    }
+  ],
+  "version": 2
+}

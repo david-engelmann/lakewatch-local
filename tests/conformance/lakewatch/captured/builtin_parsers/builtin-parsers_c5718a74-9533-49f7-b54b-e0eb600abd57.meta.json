@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/c5718a74-9533-49f7-b54b-e0eb600abd57",
+  "parser_id": "c5718a74-9533-49f7-b54b-e0eb600abd57",
+  "parser_name": "island_browser_audit",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Island"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Island Browser Audit"
+    }
+  ]
+}

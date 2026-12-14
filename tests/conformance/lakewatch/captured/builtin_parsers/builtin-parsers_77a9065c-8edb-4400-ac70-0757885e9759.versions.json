@@ -1,0 +1,7 @@
+[
+  {
+    "description": "User session, authentication, and device status recorded by Zscaler Private Access.",
+    "name": "builtin-parsers/77a9065c-8edb-4400-ac70-0757885e9759/versions/1",
+    "version": 1
+  }
+]

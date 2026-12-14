@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/701439db-d105-4cee-b8c1-4aaee4dcf3ba",
+  "parser_id": "701439db-d105-4cee-b8c1-4aaee4dcf3ba",
+  "parser_name": "akamai_waf",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Akamai"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Akamai WAF"
+    },
+    {
+      "key": "lw.connector",
+      "value": "akamai_waf"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "akamai_waf_events"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Netskope user behavior analytics (UBA) alerts from the Data Export alerts endpoint.",
+    "name": "builtin-parsers/7b79e455-426f-43ee-8772-f83bdd2ffea0/versions/1",
+    "version": 1
+  }
+]

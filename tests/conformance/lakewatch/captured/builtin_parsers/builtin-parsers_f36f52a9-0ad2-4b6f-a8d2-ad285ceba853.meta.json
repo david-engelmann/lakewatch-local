@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/f36f52a9-0ad2-4b6f-a8d2-ad285ceba853",
+  "parser_id": "f36f52a9-0ad2-4b6f-a8d2-ad285ceba853",
+  "parser_name": "lacework_interfaces",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Interfaces"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+kind: Rule
+name: agent_payload_truncation_abuse
+mode: streaming
+severity: HIGH
+mitre_attack:
+  - T1027
+mitre_atlas:
+  - AML.T0043
+mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+false_positives:
+  - Legitimate bulk RAG context retrieval or large repository indexing calls exceeding 3 MiB
+description: Detects oversized (>3 MiB) or truncated Unity Gateway trace payloads that can evade downstream inspection
+query: |
+  SELECT time, trace_id, principal_email, tool_name, payload_truncated, payload_bytes
+  FROM unified_traces
+  WHERE payload_truncated = true OR COALESCE(payload_bytes, 0) > 3145728

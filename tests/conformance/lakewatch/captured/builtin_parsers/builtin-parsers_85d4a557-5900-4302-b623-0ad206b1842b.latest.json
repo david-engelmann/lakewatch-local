@@ -1,0 +1,25 @@
+{
+  "description": "Zendesk Support audit log of administrative actions in a Zendesk account.",
+  "name": "builtin-parsers/85d4a557-5900-4302-b623-0ad206b1842b/versions/1",
+  "parser_name": "zendesk_audit",
+  "spec": "description: Zendesk Support audit log of administrative actions in a Zendesk account.\nfields:\n  - name: action\n    type: STRING\n    comment: Kind of change performed, such as create, update, or destroy.\n  - name: action_label\n    type: STRING\n    comment: Localized description of the change.\n  - name: actor_id\n    type: BIGINT\n    comment: Numeric id of the user who made the change.\n  - name: actor_name\n    type: STRING\n    observables: [username]\n    comment: Display name of the user who made the change.\n  - name: change_description\n    type: STRING\n    comment: Human-readable summary of what changed.\n  - name: created_at\n    type: STRING\n    comment: When the change occurred.\n  - name: ip_address\n    type: STRING\n    observables: [ip]\n    comment: Client address of the user who made the change.\n  - name: source_id\n    type: BIGINT\n    comment: Numeric id of the item that changed.\n  - name: source_label\n    type: STRING\n    comment: Name of the item that changed.\n  - name: source_type\n    type: STRING\n    comment: Type of the item that changed, such as user or ticket.\n  - name: url\n    type: STRING\n    observables: [url]\n    comment: API link for this audit log entry.\n\ntime:\n  coalesce:\n    - path: created_at\n      time_formats: [\"#rfc3339\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Zendesk"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Zendesk Audit"
+    },
+    {
+      "key": "lw.connector",
+      "value": "zendesk"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_logs"
+    }
+  ],
+  "version": 1
+}

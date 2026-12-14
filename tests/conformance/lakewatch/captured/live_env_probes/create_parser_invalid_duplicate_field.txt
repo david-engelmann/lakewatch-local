@@ -1,0 +1,1 @@
+Error: spec.fields: 'trace_id' duplicates another top-level field name; names must be distinct, ignoring case, because each becomes a column of the parsed table

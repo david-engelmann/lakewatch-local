@@ -1,0 +1,12 @@
+[
+  {
+    "description": "Databricks audit logs capture account and workspace activity including user actions, API calls, and administrative changes. This parser is for the JSON files written by Databricks audit log delivery (https://docs.databricks.com/aws/en/admin/account-settings/audit-log-delivery). Do not use it for the system.access.audit system table, which uses different column names (for example, event_time, action_name, and service_name) and can be queried directly.",
+    "name": "builtin-parsers/1296ae31-a862-4004-adc0-38bdd145f902/versions/1",
+    "version": 1
+  },
+  {
+    "description": "Databricks audit logs capture account and workspace activity including user actions, API calls, and administrative changes. This parser is for the JSON files written by Databricks audit log delivery (https://docs.databricks.com/aws/en/admin/account-settings/audit-log-delivery). Do not use it for the system.access.audit system table, which uses different column names (for example, event_time, action_name, and service_name) and can be queried directly.",
+    "name": "builtin-parsers/1296ae31-a862-4004-adc0-38bdd145f902/versions/2",
+    "version": 2
+  }
+]

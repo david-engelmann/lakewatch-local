@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/500b4440-1aa9-4001-8511-54258aa71703",
+  "parser_id": "500b4440-1aa9-4001-8511-54258aa71703",
+  "parser_name": "sublime_mdm",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Sublime Security"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Sublime Message Data Model"
+    }
+  ]
+}

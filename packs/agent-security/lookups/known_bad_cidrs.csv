@@ -1,0 +1,4 @@
+cidr,threat_tag,confidence
+198.51.100.0/24,tor_exit_sim,high
+203.0.113.128/25,suspicious_proxy_sim,medium
+2001:db8:bad::/48,malicious_v6_sim,high

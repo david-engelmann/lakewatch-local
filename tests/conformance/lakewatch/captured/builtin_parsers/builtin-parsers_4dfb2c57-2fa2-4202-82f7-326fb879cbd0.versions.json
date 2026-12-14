@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Snyk group and organization audit log events read from the REST audit logs search API.",
+    "name": "builtin-parsers/4dfb2c57-2fa2-4202-82f7-326fb879cbd0/versions/1",
+    "version": 1
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/cfb75c92-bc58-4ab4-afc1-0aba8de806dd",
+  "parser_id": "cfb75c92-bc58-4ab4-afc1-0aba8de806dd",
+  "parser_name": "wiz_audit",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Wiz"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Wiz Audit"
+    },
+    {
+      "key": "lw.connector",
+      "value": "wiz_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_log_entries"
+    }
+  ]
+}

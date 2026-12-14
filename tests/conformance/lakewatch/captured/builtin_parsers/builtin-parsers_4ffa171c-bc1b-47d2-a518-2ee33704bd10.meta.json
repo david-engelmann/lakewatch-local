@@ -1,0 +1,16 @@
+{
+  "latest_version": 2,
+  "name": "builtin-parsers/4ffa171c-bc1b-47d2-a518-2ee33704bd10",
+  "parser_id": "4ffa171c-bc1b-47d2-a518-2ee33704bd10",
+  "parser_name": "auth0_events",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Auth0"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Auth0 Events"
+    }
+  ]
+}

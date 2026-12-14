@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Web proxy requests evaluated by Cisco Umbrella, including destinations, identities, and security policy decisions.",
+    "name": "builtin-parsers/20980897-23f5-452c-a60b-2108fb9a31ac/versions/1",
+    "version": 1
+  }
+]

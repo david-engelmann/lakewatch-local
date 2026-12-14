@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/3eb14fbe-5fd7-421d-9592-6ca748cc84f6",
+  "parser_id": "3eb14fbe-5fd7-421d-9592-6ca748cc84f6",
+  "parser_name": "azure_monitor_activity",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Azure"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Azure Monitor Logs (Generic)"
+    }
+  ]
+}

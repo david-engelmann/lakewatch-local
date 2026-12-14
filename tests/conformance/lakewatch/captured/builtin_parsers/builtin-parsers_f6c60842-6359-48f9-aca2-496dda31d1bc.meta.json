@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/f6c60842-6359-48f9-aca2-496dda31d1bc",
+  "parser_id": "f6c60842-6359-48f9-aca2-496dda31d1bc",
+  "parser_name": "aws_vpc_dns",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AWS"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AWS VPC DNS"
+    }
+  ]
+}

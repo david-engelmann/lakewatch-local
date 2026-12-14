@@ -1,0 +1,17 @@
+{
+  "description": "Administrative actions and configuration changes recorded by Zscaler Private Access.",
+  "name": "builtin-parsers/16362fde-90c0-48f1-8280-e44876e9227f/versions/1",
+  "parser_name": "zscaler_zpa_audit_log",
+  "spec": "description: \"Administrative actions and configuration changes recorded by Zscaler Private Access.\"\nfields:\n- name: ModifiedTime\n  type: STRING\n  comment: The time when the object was last modified.\n- name: ModifiedBy\n  type: STRING\n  required: true\n  comment: The ID of the user who modified the object.\n- name: RequestID\n  type: STRING\n  comment: The unique ID associated with the request.\n- name: SessionID\n  type: STRING\n  comment: The ID of the user session.\n- name: AuditOldValue\n  type: VARIANT\n  comment: The previous value before the change.\n- name: AuditNewValue\n  type: VARIANT\n  comment: The new value after the change.\n- name: AuditOperationType\n  type: STRING\n  required: true\n  comment: The action performed.\n- name: ObjectType\n  type: STRING\n  comment: The location within the ZPA Admin Portal where the Action was performed.\n- name: ObjectName\n  type: STRING\n  comment: The name of the object being affected.\n- name: ObjectID\n  type: STRING\n  comment: The ID of the affected object.\n- name: CustomerID\n  type: STRING\n  comment: The ZPA tenant ID of the customer.\n- name: User\n  type: STRING\n  observables:\n  - email\n  - username\n  - actor_id\n  comment: The username of the admin associated with the audit action.\n- name: ClientAuditUpdate\n  type: BIGINT\n  comment: Indicates whether the client audit was updated. Value is either 0 or 1.\n- name: CreationTime\n  type: STRING\n  required: true\ntime:\n  coalesce:\n  - path: CreationTime\n    time_formats:\n    - '#rfc3339'\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Zscaler"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Zscaler ZPA Audit Log"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Netskope remediation alerts from the Data Export alerts endpoint.",
+    "name": "builtin-parsers/7dab100a-4710-4f7c-82f1-165d83b8c3e8/versions/1",
+    "version": 1
+  }
+]

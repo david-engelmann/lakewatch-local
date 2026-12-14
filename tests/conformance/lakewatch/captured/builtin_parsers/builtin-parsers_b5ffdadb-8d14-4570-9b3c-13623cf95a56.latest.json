@@ -1,0 +1,25 @@
+{
+  "description": "OnePassword Item usage",
+  "name": "builtin-parsers/b5ffdadb-8d14-4570-9b3c-13623cf95a56/versions/1",
+  "parser_name": "onepassword_item_usage",
+  "spec": "description: OnePassword Item usage\nfields:\n  - name: uuid\n    type: STRING\n    comment: The uuid of the event.\n  - name: timestamp\n    type: STRING\n    comment: The date and time of the event in rfc3339 standard format\n  - name: used_version\n    type: INT\n    comment: The version of the item that was accessed.\n  - name: vault_uuid\n    type: STRING\n    comment: The uuid of the vault the item is in.\n  - name: item_uuid\n    type: STRING\n    comment: The uuid of the item that was accessed.\n  - name: action\n    type: STRING\n    comment: Details about how the item was used. Actions are only captured from client apps using 1Password 8.4.0 or later.\n  - name: user\n    type: STRUCT\n    comment: The user object that accessed the item.\n    fields:\n      - name: uuid\n        type: STRING\n        observables: [actor_id]\n        comment: The uuid of the user that accessed the item or attempted to sign in to the account.\n      - name: name\n        type: STRING\n        comment: The name of the user, hydrated at the time the event was generated.\n      - name: email\n        type: STRING\n        observables: [email]\n        comment: The email address of the user, hydrated at the time the event was generated.\n      - name: user_type\n        type: STRING\n        comment: The type of the user account.\n      - name: user_account_uuid\n        type: STRING\n        comment: The account UUID associated with the user.\n  - name: client\n    type: STRUCT\n    comment: The client object used to accessed the item.\n    fields:\n      - name: app_name\n        type: STRING\n        comment: The name of the 1Password app the item was accessed from.\n      - name: app_version\n        type: STRING\n        comment: The version number of the app.\n      - name: platform_name\n        type: STRING\n        comment: The name of the platform the item was accessed from.\n      - name: platform_version\n        type: STRING\n        comment: The version of the browser or computer where 1Password is installed, or the CPU of the machine where the 1Password command-line tool is installed.\n      - name: os_name\n        type: STRING\n        comment: The name of the operating system the item was accessed from.\n      - name: os_version\n        type: STRING\n        comment: The version of the operating system the item was accessed from.\n      - name: ip_address\n        type: STRING\n        observables: [ip]\n        comment: The IP address the item was accessed from.\n  - name: location\n    type: STRUCT\n    comment: The location object containing geographic information about where the item was accessed.\n    fields:\n      - name: country\n        type: STRING\n        comment: The country code of where the event happened.\n      - name: region\n        type: STRING\n        comment: The region code of where the event happened.\n      - name: city\n        type: STRING\n        comment: The city code of where the event happened.\n      - name: longitude\n        type: DOUBLE\n        comment: The longitude of where the event happened.\n      - name: latitude\n        type: DOUBLE\n        comment: The latitude of where the event happened.\n  - name: account_uuid\n    type: STRING\n    observables: [actor_id]\n    comment: The 1Password account UUID.\n\ntime:\n  coalesce:\n    - path: timestamp\n      time_formats: [\"#rfc3339\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "1Password"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "1Password Item Usage"
+    },
+    {
+      "key": "lw.connector",
+      "value": "one_password_event_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "item_usages"
+    }
+  ],
+  "version": 1
+}

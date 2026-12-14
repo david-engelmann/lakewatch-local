@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Detection Summary events include multiple detections, when multiple malicious behaviors are detected.",
+    "name": "builtin-parsers/6d395c2e-a353-4b14-9c8e-abaaa16265ee/versions/1",
+    "version": 1
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Network connection and traffic activity recorded by Cloudflare Spectrum.",
+    "name": "builtin-parsers/ba6f3d9b-02d2-46e4-bfc8-4fd3b2b7029c/versions/1",
+    "version": 1
+  }
+]

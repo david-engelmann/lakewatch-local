@@ -1,0 +1,5 @@
+{
+  "effective_default_security_alert_collation_window": "1h",
+  "effective_default_system_alert_collation_window": "1d",
+  "name": "catalogs/workspace/alertConfig"
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "description": "CrowdStrike Falcon Data Replicator sensor events identified by event_simpleName, with the complete source record retained in event.",
+    "name": "builtin-parsers/683791ba-de8e-4fac-b202-a02c5a11aa8d/versions/1",
+    "version": 1
+  }
+]

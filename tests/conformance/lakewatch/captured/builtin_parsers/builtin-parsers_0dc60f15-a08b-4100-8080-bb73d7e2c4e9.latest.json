@@ -1,0 +1,25 @@
+{
+  "description": "The audit log of events from an organization.",
+  "name": "builtin-parsers/0dc60f15-a08b-4100-8080-bb73d7e2c4e9/versions/1",
+  "parser_name": "atlassian_audit",
+  "spec": "description: The audit log of events from an organization.\nfields:\n  - name: id\n    type: STRING\n    comment: Unique identifier of the event object\n  - name: type\n    type: STRING\n    comment: Type name of the event object\n  - name: action\n    type: STRING\n    comment: Kind of action associated with the event. The complete list can be accessed with event-actions API\n  - name: actor\n    type: STRUCT\n    comment: Actor associated with the event\n    fields:\n      - name: id\n        type: STRING\n        observables: [actor_id]\n        comment: Unique identifier of the event actor\n      - name: name\n        type: STRING\n        observables: [username]\n        comment: Name of the actor who performed the event\n      - name: email\n        type: STRING\n        observables: [email]\n        comment: Email of the actor who performed the event\n      - name: picture\n        type: STRING\n        comment: Profile picture of the actor who performed the event\n      - name: links\n        type: STRUCT\n        comment: Profile of the actor who performed the event\n        fields:\n          - name: self\n            type: STRING\n            comment: The event self link\n            observables: [url]\n          - name: alt\n            type: STRING\n            comment: The event alt link\n            observables: [url]\n  - name: context\n    type: VARIANT\n    comment: One or more entities that the action was performed against\n  - name: container\n    type: VARIANT\n    comment: List of containers associated with the events\n  - name: location\n    type: STRUCT\n    comment: Location where the action was performed\n    fields:\n      - name: ip\n        type: STRING\n        observables: [ip]\n        comment: IP address of the actor location\n      - name: geo\n        type: STRING\n        comment: Geo location of the IP address\n      - name: countryName\n        type: STRING\n        comment: Country location according to the IP address\n      - name: regionName\n        type: STRING\n        comment: Region location according to the IP address\n      - name: city\n        type: STRING\n        comment: City location according to the IP address\n  - name: message\n    type: STRUCT\n    comment: Message associated with the event object\n    fields:\n      - name: content\n        type: STRING\n        comment: Message content associated with the event\n      - name: format\n        type: STRING\n        comment: Message format with the event\n  - name: links\n    type: STRUCT\n    comment: URL to fetch this resource\n    fields:\n      - name: self\n        type: STRING\n        comment: The event self link\n        observables: [url]\n      - name: alt\n        type: STRING\n        comment: The event alt link\n        observables: [url]\n  - name: relations\n    type: VARIANT\n    comment: Relations associated with the event object\n\ntime:\n  coalesce:\n    - path: time\n      time_formats: [\"#rfc3339\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Atlassian"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Atlassian Audit"
+    },
+    {
+      "key": "lw.connector",
+      "value": "atlassian_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_logs"
+    }
+  ],
+  "version": 1
+}

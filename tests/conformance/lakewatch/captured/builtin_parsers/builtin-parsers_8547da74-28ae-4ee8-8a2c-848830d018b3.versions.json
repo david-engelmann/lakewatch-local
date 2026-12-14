@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Iru audit logs for device inventory, security posture, and management data. Relevant for monitoring device compliance, application status, and endpoint security events.",
+    "name": "builtin-parsers/8547da74-28ae-4ee8-8a2c-848830d018b3/versions/1",
+    "version": 1
+  }
+]

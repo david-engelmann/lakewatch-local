@@ -1,0 +1,25 @@
+{
+  "description": "General audit events not included in the other log types.",
+  "name": "builtin-parsers/fd1eae2f-eaab-4274-8707-6c185f27e65d/versions/1",
+  "parser_name": "microsoft365_audit_general",
+  "spec": "description: General audit events not included in the other log types.\nfields:\n  - name: CreationTime\n    type: TIMESTAMP\n    time_formats: [\"#rfc3339\"]\n    comment: The date and time in Coordinated Universal Time (UTC) when the user performed the activity.\n  - name: Id\n    type: STRING\n    comment: Unique identifier of an audit record.\n  - name: RecordType\n    type: INT\n    comment: The type of operation indicated by the record.\n  - name: Operation\n    type: STRING\n    comment: The name of the user or admin activity.\n  - name: OrganizationId\n    type: STRING\n    comment: The GUID for your organization's Office 365 tenant.\n  - name: UserType\n    type: INT\n    comment: The type of user that performed the operation.\n  - name: UserKey\n    type: STRING\n    observables: [username]\n    comment: An alternative ID for the user identified in the UserId property.\n  - name: Workload\n    type: STRING\n    comment: The Office 365 service where the activity occurred.\n  - name: Version\n    type: INT\n    comment: Versioning indicator.\n  - name: ResultStatus\n    type: STRING\n    comment: Indicates whether the action was successful or not.\n  - name: ObjectId\n    type: STRING\n    comment: For SharePoint and OneDrive for Business activity, the full path name of the file or folder accessed by the user, or for Exchange admin audit logging, the name of the object that was modified by the cmdlet.\n  - name: UserId\n    type: STRING\n    observables: [username]\n    comment: The UPN (User Principal Name) of the user who performed the action.\n  - name: ClientIP\n    type: STRING\n    observables: [ip, net_addr]\n    comment: The IP address of the device that was used when the activity was logged.\n  - name: Scope\n    type: STRING\n    comment: Was this event created by a hosted M365 service or an on-premises server.\n  - name: AppAccessContext\n    type: STRUCT\n    comment: The application context for the user or service principal that performed the action.\n    fields:\n      - name: AADSessionId\n        type: STRING\n        comment: The Azure Active Directory (AAD) SessionId of the AAD sign-in that was performed by the app on behalf of the user.\n      - name: APIId\n        type: STRING\n        comment: The Id for the API pathway that is used to access the resource.\n      - name: ClientAppId\n        type: STRING\n        comment: The Id of the AAD app that performed the access on behalf of the user.\n      - name: ClientAppName\n        type: STRING\n        comment: The name of the AAD app that performed the access on behalf of the user.\n      - name: CorrelationId\n        type: STRING\n        observables: [trace_id]\n        comment: An identifier that can be used to correlate a specific user's actions across Microsoft 365 services.\n  - name: payload\n    type: VARIANT\n    scan_for_observables:\n      ip:\n        contains: [ip]\n      domain:\n        equals: [domain]\n        ends_with: [domain]\n      hostname:\n        contains: [hostname, computername, machinename, devicename]\n      url:\n        equals: [url, uri, httppath]\n        ends_with: [url, uri]\n      email:\n        contains: [email]\n        ends_with: [smtp]\n      username:\n        contains: [username, upn]\n      actor_id:\n        equals: [aadappid, applicationid, principalid]\n      trace_id:\n        equals: [correlationid]\n    comment: Event keys with no column in the common schema, so the shape varies by workload; absent when the event adds none.\n\ntime:\n  coalesce:\n    - path: CreationTime\n      time_formats: [\"#rfc3339\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Microsoft 365"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Microsoft 365 General Audit"
+    },
+    {
+      "key": "lw.connector",
+      "value": "m365_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_general"
+    }
+  ],
+  "version": 1
+}

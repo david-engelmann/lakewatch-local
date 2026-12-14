@@ -1,0 +1,7 @@
+[
+  {
+    "description": "The Okta System Log records system events related to your organization in order to provide an audit trail that can be used to understand platform activity and to diagnose problems.",
+    "name": "builtin-parsers/b666a5b4-b7dd-40bc-a63e-c69be883b1ae/versions/1",
+    "version": 1
+  }
+]

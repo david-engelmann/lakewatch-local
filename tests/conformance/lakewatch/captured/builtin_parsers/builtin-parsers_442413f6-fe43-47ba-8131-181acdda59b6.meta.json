@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/442413f6-fe43-47ba-8131-181acdda59b6",
+  "parser_id": "442413f6-fe43-47ba-8131-181acdda59b6",
+  "parser_name": "appomni_alerts",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AppOmni"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AppOmni Alerts"
+    }
+  ]
+}

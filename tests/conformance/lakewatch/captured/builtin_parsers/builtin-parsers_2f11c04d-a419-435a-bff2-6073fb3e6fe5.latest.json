@@ -1,0 +1,25 @@
+{
+  "description": "Duo authentication log events read from the Admin API v2 authentication logs endpoint.",
+  "name": "builtin-parsers/2f11c04d-a419-435a-bff2-6073fb3e6fe5/versions/1",
+  "parser_name": "duo_authentication",
+  "spec": "description: Duo authentication log events read from the Admin API v2 authentication logs endpoint.\nfields:\n  - name: txid\n    type: STRING\n    required: true\n    observables: [trace_id]\n    comment: Unique identifier of the authentication transaction\n  - name: isotimestamp\n    type: TIMESTAMP\n    comment: Time the authentication event occurred (UTC)\n  - name: timestamp\n    type: BIGINT\n    comment: Time the authentication event occurred, in Unix epoch seconds\n  - name: event_type\n    type: STRING\n    comment: Type of the event, such as authentication or enrollment\n  - name: result\n    type: STRING\n    comment: Outcome of the authentication, such as success, denied or fraud\n  - name: reason\n    type: STRING\n    comment: Reason given for the result\n  - name: factor\n    type: STRING\n    comment: Authentication factor used, such as push, passcode or phone call\n  - name: alias\n    type: STRING\n    observables: [username]\n    comment: Username alias used to authenticate, when one was used\n  - name: email\n    type: STRING\n    observables: [email]\n    comment: Email address of the user, when Duo has one\n  - name: ood_software\n    type: STRING\n    comment: Out-of-date software that Duo flagged on the access device\n  - name: trusted_endpoint_status\n    type: STRING\n    comment: Trusted Endpoints status of the access device\n  - name: application\n    type: STRUCT\n    comment: Application the user authenticated to\n    fields:\n      - name: key\n        type: STRING\n        comment: Application integration key\n      - name: name\n        type: STRING\n        comment: Application name\n      - name: destination_name\n        type: STRING\n        comment: Name of the destination resource of the application\n  - name: user\n    type: STRUCT\n    comment: User who authenticated\n    fields:\n      - name: key\n        type: STRING\n        observables: [actor_id]\n        comment: Duo user key\n      - name: name\n        type: STRING\n        observables: [username]\n        comment: Username\n      - name: groups\n        type: ARRAY\n        comment: Names of the Duo groups the user belongs to\n        element:\n          type: STRING\n  - name: auth_device\n    type: STRUCT\n    comment: Device used for the second factor\n    fields:\n      - name: ip\n        type: STRING\n        observables: [ip]\n        comment: IP address of the authentication device\n      - name: key\n        type: STRING\n        comment: Duo device key\n      - name: name\n        type: STRING\n        comment: Device name\n      - name: serial\n        type: STRING\n        observables: [serial_number]\n        comment: Device serial number\n      - name: type\n        type: STRING\n        comment: Device type\n      - name: location\n        type: STRUCT\n        comment: Location of the authentication device\n        fields:\n          - name: city\n            type: STRING\n            comment: City\n          - name: country\n            type: STRING\n            comment: Country\n          - name: state\n            type: STRING\n            comment: State or region\n  - name: access_device\n    type: VARIANT\n    comment: Device the user accessed the application from; keys vary with the Duo plan\n    scan_for_observables:\n      ip:\n        equals:\n          - ip\n      hostname:\n        equals:\n          - hostname\n  - name: adaptive_trust_assessments\n    type: VARIANT\n    comment: Risk-based authentication assessments, when Duo includes them\n  - name: passport_assessment\n    type: VARIANT\n    comment: Duo Passport assessment, when Duo includes it\n  - name: rbfs_triggered_attacks\n    type: VARIANT\n    comment: Risk-based factor selection attacks that triggered, when Duo includes them\n  - name: trusted_session_info\n    type: VARIANT\n    comment: Trusted session details, when Duo includes them\n\ntime:\n  coalesce:\n    - path: isotimestamp\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Duo"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Duo Authentication"
+    },
+    {
+      "key": "lw.connector",
+      "value": "duo_security_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "authentication_logs"
+    }
+  ],
+  "version": 1
+}

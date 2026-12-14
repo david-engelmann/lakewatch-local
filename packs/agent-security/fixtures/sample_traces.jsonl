@@ -1,0 +1,2 @@
+{"start_time":"2026-12-10T11:58:00Z","trace_id":"t-001","span_id":"s-001","resource":{"principal_email":"agent-bot@example.test"},"attributes":{"client_ip":"198.51.100.42","mcp_tool_name":"shell_exec","databricks_policy_evaluation_outcome":"DENY","databricks_trace_payload_truncated":false}}
+{"start_time":"2026-12-10T11:58:10Z","trace_id":"t-002","span_id":"s-002","resource":{"principal_email":"dev@example.test"},"attributes":{"client_ip":"10.0.0.5","mcp_tool_name":"read_file","databricks_policy_evaluation_outcome":"ALLOW","databricks_trace_payload_truncated":false}}

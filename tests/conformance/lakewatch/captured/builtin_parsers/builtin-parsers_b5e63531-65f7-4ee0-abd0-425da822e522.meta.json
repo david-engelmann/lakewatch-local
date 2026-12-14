@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/b5e63531-65f7-4ee0-abd0-425da822e522",
+  "parser_id": "b5e63531-65f7-4ee0-abd0-425da822e522",
+  "parser_name": "workato_job_logs",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Workato"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Workato Job Logs"
+    }
+  ]
+}

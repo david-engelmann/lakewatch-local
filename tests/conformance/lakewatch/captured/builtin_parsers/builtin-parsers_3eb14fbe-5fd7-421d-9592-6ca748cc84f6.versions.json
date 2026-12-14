@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Generic catch-all for Azure Monitor log records, such as Azure Activity Log subscription events and any resource or diagnostic log category without a dedicated parser, keeping the category-specific payload in properties. Prefer the dedicated Microsoft Entra ID and Microsoft Graph parsers for those logs.",
+    "name": "builtin-parsers/3eb14fbe-5fd7-421d-9592-6ca748cc84f6/versions/1",
+    "version": 1
+  }
+]

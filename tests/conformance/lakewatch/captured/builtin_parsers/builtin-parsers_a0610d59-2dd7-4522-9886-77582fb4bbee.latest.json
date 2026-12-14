@@ -1,0 +1,25 @@
+{
+  "description": "Duo telephony log events read from the Admin API v2 telephony logs endpoint.",
+  "name": "builtin-parsers/a0610d59-2dd7-4522-9886-77582fb4bbee/versions/1",
+  "parser_name": "duo_telephony",
+  "spec": "description: Duo telephony log events read from the Admin API v2 telephony logs endpoint.\nfields:\n  - name: telephony_id\n    type: STRING\n    required: true\n    comment: Unique identifier of the telephony event\n  - name: ts\n    type: TIMESTAMP\n    comment: Time the telephony event occurred (UTC)\n  - name: txid\n    type: STRING\n    observables: [trace_id]\n    comment: Identifier of the authentication transaction that caused the telephony event\n  - name: context\n    type: STRING\n    comment: What triggered the telephony event, such as authentication or enrollment\n  - name: credits\n    type: BIGINT\n    comment: Telephony credits the event used\n  - name: phone\n    type: STRING\n    comment: Phone number the message or call was sent to\n  - name: type\n    type: STRING\n    comment: Kind of telephony event, such as sms or phone\n\ntime:\n  coalesce:\n    - path: ts\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Duo"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Duo Telephony"
+    },
+    {
+      "key": "lw.connector",
+      "value": "duo_security_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "telephony_logs"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Changes in scheduled query results reported by osquery.",
+    "name": "builtin-parsers/de49ccae-7117-46c7-8a1f-8e189bf2b22c/versions/1",
+    "version": 1
+  }
+]

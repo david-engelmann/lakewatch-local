@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/fee25ce5-c214-4799-97f6-7b49cadab79b",
+  "parser_id": "fee25ce5-c214-4799-97f6-7b49cadab79b",
+  "parser_name": "island_system_event",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Island"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Island System Event"
+    }
+  ]
+}

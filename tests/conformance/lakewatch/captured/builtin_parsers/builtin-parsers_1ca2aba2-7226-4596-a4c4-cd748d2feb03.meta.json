@@ -1,0 +1,24 @@
+{
+  "latest_version": 2,
+  "name": "builtin-parsers/1ca2aba2-7226-4596-a4c4-cd748d2feb03",
+  "parser_id": "1ca2aba2-7226-4596-a4c4-cd748d2feb03",
+  "parser_name": "crowdstrike_event_streams",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "CrowdStrike"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "CrowdStrike Event Streams"
+    },
+    {
+      "key": "lw.connector",
+      "value": "crowdstrike_event_stream"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "events"
+    }
+  ]
+}

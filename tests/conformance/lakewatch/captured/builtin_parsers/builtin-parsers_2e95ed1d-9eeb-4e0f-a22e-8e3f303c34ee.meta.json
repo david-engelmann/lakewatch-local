@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/2e95ed1d-9eeb-4e0f-a22e-8e3f303c34ee",
+  "parser_id": "2e95ed1d-9eeb-4e0f-a22e-8e3f303c34ee",
+  "parser_name": "github_audit_lfc",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "GitHub"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "GitHub Audit"
+    },
+    {
+      "key": "lw.connector",
+      "value": "github"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_logs"
+    }
+  ]
+}

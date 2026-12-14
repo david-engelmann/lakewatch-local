@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/b6d1325d-450d-444d-a8ce-a3861793d6a8",
+  "parser_id": "b6d1325d-450d-444d-a8ce-a3861793d6a8",
+  "parser_name": "lacework_connections",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Connections"
+    }
+  ]
+}

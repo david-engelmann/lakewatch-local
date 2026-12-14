@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Endpoint process, file, registry, and network activity recorded by Carbon Black.",
+    "name": "builtin-parsers/19707f22-bf56-446d-af12-318dd87820df/versions/1",
+    "version": 1
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "description": "SentinelOne management console activities (audit log) read from the Activities API.",
+  "name": "builtin-parsers/cb2ffa16-0941-44a2-ab4c-d09aaa6f156f/versions/1",
+  "parser_name": "sentinelone_activities",
+  "spec": "description: SentinelOne management console activities (audit log) read from the Activities API.\nfields:\n  - name: id\n    type: STRING\n    required: true\n    comment: Unique identifier of the activity\n  - name: activityUuid\n    type: STRING\n    comment: UUID of the activity\n  - name: activityType\n    type: BIGINT\n    comment: Numeric activity type; the activity-types API lists the descriptions\n  - name: primaryDescription\n    type: STRING\n    comment: Primary description of the activity\n  - name: secondaryDescription\n    type: STRING\n    comment: Secondary description of the activity\n  - name: description\n    type: STRING\n    comment: Additional description of the activity\n  - name: comments\n    type: STRING\n    comment: Comments attached to the activity\n  - name: createdAt\n    type: TIMESTAMP\n    comment: Time the activity was created (UTC)\n  - name: updatedAt\n    type: TIMESTAMP\n    comment: Time the activity was last updated (UTC)\n  - name: userId\n    type: STRING\n    observables: [actor_id]\n    comment: Identifier of the console user who performed the activity, when a user performed it\n  - name: agentId\n    type: STRING\n    comment: Identifier of the agent the activity relates to\n  - name: agentUpdatedVersion\n    type: STRING\n    comment: Agent version after an agent update activity\n  - name: osFamily\n    type: STRING\n    comment: Operating system family of the related agent\n  - name: threatId\n    type: STRING\n    comment: Identifier of the threat the activity relates to\n  - name: hash\n    type: STRING\n    observables: [hash]\n    comment: File hash the activity relates to, when applicable\n  - name: accountId\n    type: STRING\n    comment: Identifier of the SentinelOne account\n  - name: accountName\n    type: STRING\n    comment: Name of the SentinelOne account\n  - name: siteId\n    type: STRING\n    comment: Identifier of the SentinelOne site\n  - name: siteName\n    type: STRING\n    comment: Name of the SentinelOne site\n  - name: groupId\n    type: STRING\n    comment: Identifier of the agent group\n  - name: groupName\n    type: STRING\n    comment: Name of the agent group\n  - name: data\n    type: VARIANT\n    comment: Activity-type-specific details; keys vary by activity type\n    scan_for_observables:\n      ip:\n        equals:\n          - ipAddress\n          - externalIp\n      email:\n        equals:\n          - username\n          - userEmail\n          - email\n      hostname:\n        equals:\n          - computerName\n\ntime:\n  coalesce:\n    - path: createdAt\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "SentinelOne"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "SentinelOne Activities"
+    },
+    {
+      "key": "lw.connector",
+      "value": "sentinelone_activity_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "activities"
+    }
+  ],
+  "version": 1
+}

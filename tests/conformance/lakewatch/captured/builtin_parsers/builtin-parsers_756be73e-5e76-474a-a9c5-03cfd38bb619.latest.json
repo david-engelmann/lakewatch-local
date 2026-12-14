@@ -1,0 +1,17 @@
+{
+  "description": "Unmanaged Host discovery information provided by Falcon Insight.",
+  "name": "builtin-parsers/756be73e-5e76-474a-a9c5-03cfd38bb619/versions/1",
+  "parser_name": "crowdstrike_not_managed_assets",
+  "spec": "# Adapted from Panther's Crowdstrike.NotManagedAssets schema:\n# https://docs.panther.com/data-onboarding/supported-logs/crowdstrike/falcon-data-replicator#crowdstrike.notmanagedassets\ndescription: Unmanaged Host discovery information provided by Falcon Insight.\nfields:\n  - name: aip\n    type: STRING\n    required: true\n    observables: [ip]\n  - name: aipCount\n    type: BIGINT\n    required: true\n  - name: localipCount\n    type: BIGINT\n    required: true\n  - name: cid\n    type: STRING\n    required: true\n    observables: [trace_id]\n  - name: CurrentLocalIP\n    type: STRING\n    required: true\n    observables: [ip]\n  - name: subnet\n    type: STRING\n  - name: MAC\n    type: STRING\n    required: true\n  - name: MACPrefix\n    type: STRING\n    required: true\n  - name: discovererCount\n    type: BIGINT\n    required: true\n  - name: discoverer_aid\n    type: ARRAY\n    element:\n      type: STRING\n  - name: discoverer_devicetype\n    type: STRING\n  - name: FirstDiscoveredDate\n    type: TIMESTAMP\n    time_formats: ['#unix']\n  - name: LastDiscoveredBy\n    type: STRING\n  - name: LocalAddressIP4\n    type: STRING\n    observables: [ip]\n  - name: ComputerName\n    type: STRING\n  - name: NeighborName\n    type: STRING\ntime:\n  coalesce:\n    - path: _time\n      time_formats: ['#unix']\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "CrowdStrike"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "CrowdStrike NotManagedAssets"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Google Cloud DNS query logs contain detailed information about DNS queries that your Cloud DNS zones receive.",
+    "name": "builtin-parsers/cebeb0a4-1b19-410a-8ce9-32a8c2389812/versions/1",
+    "version": 1
+  }
+]

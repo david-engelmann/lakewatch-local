@@ -1,0 +1,7 @@
+[
+  {
+    "description": "The Issues Log records key events in Wiz related to issues, such as vulnerability findings and security incidents. It is used to track, manage, and remediate security vulnerabilities and incidents.",
+    "name": "builtin-parsers/10cfaa79-ac28-4925-9afa-f81ab368d8f5/versions/1",
+    "version": 1
+  }
+]

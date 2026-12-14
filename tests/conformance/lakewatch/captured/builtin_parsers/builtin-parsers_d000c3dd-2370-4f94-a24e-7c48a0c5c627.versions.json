@@ -1,0 +1,7 @@
+[
+  {
+    "description": "The Vulnerability Finding Log records information about security vulnerabilities detected in Wiz, including details about the vulnerabilities, affected assets, and remediation steps.",
+    "name": "builtin-parsers/d000c3dd-2370-4f94-a24e-7c48a0c5c627/versions/1",
+    "version": 1
+  }
+]

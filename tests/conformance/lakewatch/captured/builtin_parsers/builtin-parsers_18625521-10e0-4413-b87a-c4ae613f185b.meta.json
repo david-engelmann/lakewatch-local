@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/18625521-10e0-4413-b87a-c4ae613f185b",
+  "parser_id": "18625521-10e0-4413-b87a-c4ae613f185b",
+  "parser_name": "netskope_incident",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Netskope"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Netskope Incident"
+    },
+    {
+      "key": "lw.connector",
+      "value": "netskope_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "incident"
+    }
+  ]
+}

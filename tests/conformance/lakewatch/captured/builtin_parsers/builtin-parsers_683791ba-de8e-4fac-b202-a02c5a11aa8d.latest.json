@@ -1,0 +1,17 @@
+{
+  "description": "CrowdStrike Falcon Data Replicator sensor events identified by event_simpleName, with the complete source record retained in event.",
+  "name": "builtin-parsers/683791ba-de8e-4fac-b202-a02c5a11aa8d/versions/1",
+  "parser_name": "crowdstrike_fdr_event",
+  "spec": "# Common fields and timestamp precedence follow Panther's Crowdstrike.FDREvent schema:\n# https://docs.panther.com/data-onboarding/supported-logs/crowdstrike/falcon-data-replicator#crowdstrike.fdrevent\ndescription: CrowdStrike Falcon Data Replicator sensor events identified by event_simpleName, with the complete source record retained in event.\nfields:\n  - name: event\n    type: VARIANT\n    copy_event: whole\n    scan_for_observables:\n      ip:\n        equals: [aip, localaddressip4, localaddressip6, remoteaddressip4, remoteaddressip6]\n      domain:\n        equals: [domainname]\n      hostname:\n        equals: [computername, hostname]\n      hash:\n        equals: [md5hashdata, sha1hashdata, sha256hashdata, authenticodehashdata]\n      mac:\n        equals: [macaddress]\n      username:\n        equals: [username]\n      trace_id:\n        equals: [aid, cid, treeid]\n    comment: All event attributes, including undeclared keys and future FDR event types.\n  - name: name\n    type: STRING\n  - name: aid\n    type: STRING\n    observables: [trace_id]\n  - name: aip\n    type: STRING\n    observables: [ip]\n  - name: cid\n    type: STRING\n    observables: [trace_id]\n  - name: id\n    type: STRING\n  - name: event_platform\n    type: STRING\n  - name: event_simpleName\n    type: STRING\n    required: true\n  - name: fdr_event_type\n    type: STRING\n    path: event_simpleName\n  - name: ComputerName\n    type: STRING\n    observables: [hostname]\n  - name: ConfigBuild\n    type: STRING\n  - name: ConfigStateHash\n    type: STRING\n  - name: Entitlements\n    type: STRING\n  - name: TreeId\n    type: STRING\n    observables: [trace_id]\n  - name: ContextThreadId\n    type: STRING\n  - name: ContextProcessId\n    type: STRING\n  - name: InContext\n    type: STRING\n  - name: TargetProcessId\n    type: STRING\n  - name: FileName\n    type: STRING\n  - name: FilePath\n    type: STRING\n\ntime:\n  coalesce:\n    - path: ContextTimeStamp\n      time_formats: [\"#unix\"]\n    - path: timestamp\n      time_formats: [\"#unix\", \"#rfc3339\"]\n    - path: _time\n      time_formats: [\"MM/dd/yyyy HH:mm:ss.SSSSSS\", \"#unix\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "CrowdStrike"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "CrowdStrike Falcon Data Replicator"
+    }
+  ],
+  "version": 1
+}

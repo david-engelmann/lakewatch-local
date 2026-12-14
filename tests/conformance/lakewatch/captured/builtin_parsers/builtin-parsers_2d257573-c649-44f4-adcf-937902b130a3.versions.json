@@ -1,0 +1,7 @@
+[
+  {
+    "description": "IP traffic flows to and from network interfaces in Amazon VPCs.",
+    "name": "builtin-parsers/2d257573-c649-44f4-adcf-937902b130a3/versions/1",
+    "version": 1
+  }
+]

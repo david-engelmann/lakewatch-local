@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Netskope watchlist alerts from the Data Export alerts endpoint.",
+    "name": "builtin-parsers/ac63f792-8a7a-4d95-9f7e-3da0cc40ef76/versions/1",
+    "version": 1
+  }
+]

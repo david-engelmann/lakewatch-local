@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/9251930c-3ced-408c-a4db-d44dde8ca5ff",
+  "parser_id": "9251930c-3ced-408c-a4db-d44dde8ca5ff",
+  "parser_name": "microsoft365_audit_azure_active_directory",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Microsoft 365"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Microsoft 365 Entra ID Audit"
+    },
+    {
+      "key": "lw.connector",
+      "value": "m365_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_azure_active_directory"
+    }
+  ]
+}

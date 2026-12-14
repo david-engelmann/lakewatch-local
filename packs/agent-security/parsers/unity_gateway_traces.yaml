@@ -1,0 +1,85 @@
+description: Custom parser for Databricks Unity Gateway Unified Trace Table OTel records
+time:
+  coalesce:
+    - path: start_time
+      time_formats: ["#rfc3339"]
+fields:
+  - name: trace_id
+    type: STRING
+    required: true
+  - name: span_id
+    type: STRING
+    required: true
+  - name: principal_email
+    type: STRING
+    path: resource.principal_email
+    observables:
+      - email
+  - name: source_ip
+    type: STRING
+    path: attributes.client_ip
+    observables:
+      - ip
+  - name: tool_name
+    type: STRING
+    path: attributes.mcp_tool_name
+  - name: policy_outcome
+    type: STRING
+    path: attributes.databricks_policy_evaluation_outcome
+    validate:
+      in: ["ALLOW", "DENY", "ASK", "TRANSFORM", "ERROR"]
+  - name: payload_truncated
+    type: BOOLEAN
+    path: attributes.databricks_trace_payload_truncated
+  - name: tool_args
+    type: STRING
+    path: attributes.mcp_tool_args
+  - name: mcp_server
+    type: STRING
+    path: attributes.mcp_server_name
+  - name: prompt_text
+    type: STRING
+    path: attributes.gen_ai_prompt
+  - name: response_text
+    type: STRING
+    path: attributes.gen_ai_completion
+  - name: model_name
+    type: STRING
+    path: attributes.gen_ai_request_model
+  - name: payload_bytes
+    type: INT
+    path: attributes.databricks_trace_payload_bytes
+  - name: cli_command
+    type: STRING
+    path: attributes.agent_cli_command
+  - name: destination_url
+    type: STRING
+    path: attributes.egress_url
+    observables:
+      - url
+  - name: destination_host
+    type: STRING
+    path: attributes.egress_host
+    observables:
+      - hostname
+  - name: file_path
+    type: STRING
+    path: attributes.target_file_path
+  - name: file_hash
+    type: STRING
+    path: attributes.target_file_sha256
+    observables:
+      - hash
+  - name: token_count
+    type: INT
+    path: attributes.gen_ai_usage_total_tokens
+  - name: extra_attrs
+    type: VARIANT
+    path: attributes.extra
+    scan_for_observables:
+      ip:
+        equals: [remote_ip]
+      email:
+        ends_with: [_email]
+      url:
+        ends_with: [_url]

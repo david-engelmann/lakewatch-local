@@ -1,0 +1,16 @@
+{
+  "latest_version": 2,
+  "name": "builtin-parsers/118218d7-c972-43b8-9a31-49293d8cb58a",
+  "parser_id": "118218d7-c972-43b8-9a31-49293d8cb58a",
+  "parser_name": "notion_audit_logs",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Notion"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Notion Audit Logs"
+    }
+  ]
+}

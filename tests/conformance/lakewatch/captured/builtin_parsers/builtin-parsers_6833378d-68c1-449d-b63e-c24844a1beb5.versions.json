@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Signed manifests of delivered CloudTrail log files, used to validate log integrity.",
+    "name": "builtin-parsers/6833378d-68c1-449d-b63e-c24844a1beb5/versions/1",
+    "version": 1
+  }
+]

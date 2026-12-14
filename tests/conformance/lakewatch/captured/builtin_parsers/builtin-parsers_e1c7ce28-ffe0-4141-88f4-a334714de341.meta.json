@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/e1c7ce28-ffe0-4141-88f4-a334714de341",
+  "parser_id": "e1c7ce28-ffe0-4141-88f4-a334714de341",
+  "parser_name": "lacework_container_vuln_details",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Container Vulnerability Details"
+    }
+  ]
+}

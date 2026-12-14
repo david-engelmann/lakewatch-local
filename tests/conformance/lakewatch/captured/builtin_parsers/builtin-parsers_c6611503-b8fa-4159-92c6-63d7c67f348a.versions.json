@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Interactive, non-interactive, service-principal, and managed-identity sign-in events from the Microsoft Entra ID sign-in logs.",
+    "name": "builtin-parsers/c6611503-b8fa-4159-92c6-63d7c67f348a/versions/1",
+    "version": 1
+  }
+]

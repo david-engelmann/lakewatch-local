@@ -1,0 +1,25 @@
+{
+  "description": "Integration activity for a team, recording when integrations and apps are added, modified, enabled, disabled or removed.",
+  "name": "builtin-parsers/a92cdec6-6f61-416a-8c31-4021479ad2bc/versions/1",
+  "parser_name": "slack_integration_logs",
+  "spec": "description: Integration activity for a team, recording when integrations and apps are added, modified, enabled, disabled or removed.\nfields:\n  - name: date\n    type: BIGINT\n    comment: Unix timestamp of when the integration change was performed.\n  - name: user_id\n    type: STRING\n    observables: [actor_id]\n    comment: The id of the user who performed the change.\n  - name: user_name\n    type: STRING\n    observables: [username]\n    comment: The username of the user who performed the change.\n  - name: service_id\n    type: STRING\n    comment: The id of the service the change applies to.\n  - name: service_type\n    type: STRING\n    comment: The type of service the change applies to.\n  - name: app_id\n    type: STRING\n    comment: The id of the app the change applies to.\n  - name: app_type\n    type: STRING\n    comment: The type of app the change applies to.\n  - name: change_type\n    type: STRING\n    comment: The kind of change performed, such as added, removed, enabled, disabled or updated.\n  - name: scope\n    type: STRING\n    comment: The OAuth scope granted or affected by the change.\n  - name: channel\n    type: STRING\n    comment: The channel the integration change relates to.\n  - name: reason\n    type: STRING\n    comment: The reason a disable change occurred, populated only for disable events.\n  - name: rss_feed\n    type: BOOLEAN\n    comment: Whether the entry describes an RSS feed integration; when true the rss_feed fields below are populated.\n  - name: rss_feed_change_type\n    type: STRING\n    comment: The kind of change performed on the RSS feed.\n  - name: rss_feed_title\n    type: STRING\n    comment: The title of the RSS feed.\n  - name: rss_feed_url\n    type: STRING\n    comment: The URL of the RSS feed.\n\ntime:\n  coalesce:\n    - path: date\n      time_formats: [\"#unix\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Slack"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Slack Integration Logs"
+    },
+    {
+      "key": "lw.connector",
+      "value": "slack_access_and_integration_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "integration_logs"
+    }
+  ],
+  "version": 1
+}

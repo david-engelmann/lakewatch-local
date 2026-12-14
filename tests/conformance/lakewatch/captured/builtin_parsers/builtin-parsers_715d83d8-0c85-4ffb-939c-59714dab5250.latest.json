@@ -1,0 +1,17 @@
+{
+  "description": "Sensor and Host information provided by Falcon Insight (Network Information: IP Address, LAN/Ethernet Interface, Gateway Address, MAC Address).",
+  "name": "builtin-parsers/715d83d8-0c85-4ffb-939c-59714dab5250/versions/1",
+  "parser_name": "crowdstrike_managed_assets",
+  "spec": "# Adapted from Panther's Crowdstrike.ManagedAssets schema:\n# https://docs.panther.com/data-onboarding/supported-logs/crowdstrike/falcon-data-replicator#crowdstrike.managedassets\ndescription: 'Sensor and Host information provided by Falcon Insight (Network Information: IP Address,\n  LAN/Ethernet Interface, Gateway Address, MAC Address).'\nfields:\n  - name: aid\n    type: STRING\n    required: true\n    observables: [trace_id]\n  - name: cid\n    type: STRING\n    required: true\n    observables: [trace_id]\n  - name: GatewayIP\n    type: STRING\n    observables: [ip]\n  - name: GatewayMAC\n    type: STRING\n  - name: MACPrefix\n    type: STRING\n    required: true\n  - name: MAC\n    type: STRING\n    required: true\n  - name: LocalAddressIP4\n    type: STRING\n    required: true\n    observables: [ip]\n  - name: InterfaceAlias\n    type: STRING\n  - name: InterfaceDescription\n    type: STRING\ntime:\n  coalesce:\n    - path: _time\n      time_formats: ['#unix']\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "CrowdStrike"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "CrowdStrike ManagedAssets"
+    }
+  ],
+  "version": 1
+}

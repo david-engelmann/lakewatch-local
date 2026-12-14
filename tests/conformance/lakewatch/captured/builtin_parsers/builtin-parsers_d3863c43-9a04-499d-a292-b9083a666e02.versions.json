@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Netskope malware alerts from the Data Export alerts endpoint.",
+    "name": "builtin-parsers/d3863c43-9a04-499d-a292-b9083a666e02/versions/1",
+    "version": 1
+  }
+]

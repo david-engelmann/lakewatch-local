@@ -1,0 +1,19 @@
+kind: Rule
+name: agent_unapproved_egress_burst
+mode: scheduled
+severity: HIGH
+mitre_attack:
+  - T1041
+mitre_atlas:
+  - AML.T0024
+mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+false_positives:
+  - Research or web-browsing agents querying multiple distinct public documentation domains
+description: Detects an agent principal contacting 3 or more distinct external destination hosts within 15 minutes
+query: |
+  FROM unified_traces
+  |> WHERE destination_host IS NOT NULL
+       AND LOWER(destination_host) NOT LIKE '%.internal.local'
+       AND time >= TIMERANGE_NOW() - INTERVAL 15 MINUTE
+  |> AGGREGATE COUNT(DISTINCT destination_host) AS distinct_hosts, MAX(time) AS event_time GROUP BY principal_email
+  |> WHERE distinct_hosts >= 3

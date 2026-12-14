@@ -1,0 +1,17 @@
+{
+  "description": "Detected Application Information provided by Falcon Discover.",
+  "name": "builtin-parsers/10c4ce7e-3293-46ca-a812-113929c9492e/versions/1",
+  "parser_name": "crowdstrike_app_info",
+  "spec": "# Adapted from Panther's Crowdstrike.AppInfo schema:\n# https://docs.panther.com/data-onboarding/supported-logs/crowdstrike/falcon-data-replicator#crowdstrike.appinfo\ndescription: Detected Application Information provided by Falcon Discover.\nfields:\n  - name: cid\n    type: STRING\n    required: true\n    observables: [trace_id]\n  - name: CompanyName\n    type: STRING\n    required: true\n  - name: detectioncount\n    type: BIGINT\n    required: true\n  - name: FileName\n    type: STRING\n    required: true\n  - name: SHA256HashData\n    type: STRING\n    required: true\n    observables: [hash]\n  - name: FileDescription\n    type: STRING\n  - name: FileVersion\n    type: STRING\n  - name: ProductName\n    type: STRING\n  - name: ProductVersion\n    type: STRING\ntime:\n  coalesce:\n    - path: _time\n      time_formats: ['#unix']\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "CrowdStrike"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "CrowdStrike AppInfo"
+    }
+  ],
+  "version": 1
+}

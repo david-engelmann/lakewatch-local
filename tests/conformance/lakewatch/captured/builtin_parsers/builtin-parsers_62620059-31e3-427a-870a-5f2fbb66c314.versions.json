@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Google Cloud VPC Firewall Rules Logging allows you to audit, verify, and analyze the effects of your firewall rules.",
+    "name": "builtin-parsers/62620059-31e3-427a-870a-5f2fbb66c314/versions/1",
+    "version": 1
+  }
+]

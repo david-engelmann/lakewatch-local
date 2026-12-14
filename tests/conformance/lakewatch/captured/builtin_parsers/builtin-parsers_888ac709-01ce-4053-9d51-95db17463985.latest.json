@@ -1,0 +1,25 @@
+{
+  "description": "OnePassword Audit attempts",
+  "name": "builtin-parsers/888ac709-01ce-4053-9d51-95db17463985/versions/1",
+  "parser_name": "onepassword_audit_event",
+  "spec": "description: OnePassword Audit attempts\nfields:\n  - name: uuid\n    type: STRING\n    comment: The uuid of the event.\n  - name: timestamp\n    type: STRING\n    comment: The date and time of the event in rfc3339 standard format\n  - name: actor_uuid\n    type: STRING\n    observables: [actor_id]\n    comment: ActorUUID field\n  - name: actor_details\n    type: STRUCT\n    comment: The details of the team member that performed the action.\n    fields:\n      - name: uuid\n        type: STRING\n        observables: [actor_id]\n        comment: The team member uuid.\n      - name: name\n        type: STRING\n        observables: [username]\n        comment: The team member name.\n      - name: email\n        type: STRING\n        observables: [email]\n        comment: The team member email.\n  - name: actor_type\n    type: STRING\n    comment: The type of actor that performed the action.\n  - name: actor_account_uuid\n    type: STRING\n    comment: The account UUID of the actor.\n    observables: [actor_id]\n  - name: account_uuid\n    type: STRING\n    observables: [actor_id]\n    comment: The 1Password account UUID.\n  - name: action\n    type: STRING\n    comment: The action that was performed.\n  - name: object_type\n    type: STRING\n    comment: The type of object that was affected by the event.\n  - name: object_uuid\n    type: STRING\n    comment: The uuid of the object that was affected by the event.\n  - name: object_details\n    type: STRUCT\n    comment: The details of the team member that was affected by the event. This property is only returned for events where the object of the action is a team member.\n    fields:\n      - name: uuid\n        type: STRING\n        observables: [actor_id]\n        comment: The team member uuid.\n      - name: name\n        type: STRING\n        observables: [username]\n        comment: The team member name.\n      - name: email\n        type: STRING\n        observables: [email]\n        comment: The team member email.\n  - name: aux_id\n    type: INT\n    comment: The id of additional information about the activity.\n  - name: aux_uuid\n    type: STRING\n    comment: The uuid of additional information about the activity.\n  - name: aux_details\n    type: STRUCT\n    comment: The details of the team member who relates to the additional information about the activity. This property is only returned for events where the additional information about an activity relates to a team member.\n    fields:\n      - name: uuid\n        type: STRING\n        observables: [actor_id]\n        comment: The team member uuid.\n      - name: name\n        type: STRING\n        observables: [username]\n        comment: The team member name.\n      - name: email\n        type: STRING\n        observables: [email]\n        comment: The team member email.\n  - name: aux_info\n    type: STRING\n    comment: The additional information about the activity.\n  - name: session\n    type: STRUCT\n    comment: The session information gathered about the client.\n    fields:\n      - name: uuid\n        type: STRING\n        comment: The uuid of the session that created the event.\n      - name: login_time\n        type: STRING\n        comment: The date and time of the session login.\n      - name: device_uuid\n        type: STRING\n        comment: The UUID of the login device.\n      - name: ip\n        type: STRING\n        observables: [ip]\n        comment: The IP address of the login device.\n  - name: location\n    type: STRUCT\n    comment: The location of where the event happened\n    fields:\n      - name: country\n        type: STRING\n        comment: The country code of where the event happened\n      - name: region\n        type: STRING\n        comment: The region code of where the event happened\n      - name: city\n        type: STRING\n        comment: The city code of where the event happened\n      - name: longitude\n        type: DOUBLE\n        comment: The longitude of where the event happened\n      - name: latitude\n        type: DOUBLE\n        comment: The latitude of where the event happened\n\ntime:\n  coalesce:\n    - path: timestamp\n      time_formats: [\"#rfc3339\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "1Password"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "1Password Audit Events"
+    },
+    {
+      "key": "lw.connector",
+      "value": "one_password_event_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_events"
+    }
+  ],
+  "version": 1
+}

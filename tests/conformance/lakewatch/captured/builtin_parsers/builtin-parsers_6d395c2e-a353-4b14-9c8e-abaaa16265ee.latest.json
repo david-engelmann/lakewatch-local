@@ -1,0 +1,17 @@
+{
+  "description": "Detection Summary events include multiple detections, when multiple malicious behaviors are detected.",
+  "name": "builtin-parsers/6d395c2e-a353-4b14-9c8e-abaaa16265ee/versions/1",
+  "parser_name": "crowdstrike_detection_summary",
+  "spec": "# Adapted from Panther's Crowdstrike.DetectionSummary schema:\n# https://docs.panther.com/data-onboarding/supported-logs/crowdstrike/falcon-data-replicator#crowdstrike.detectionsummary\ndescription: Detection Summary events include multiple detections, when multiple malicious behaviors are detected.\nfields:\n  - name: cid\n    type: STRING\n    observables: [trace_id]\n  - name: Technique\n    type: STRING\n  - name: ProcessId\n    type: BIGINT\n  - name: AgentIdString\n    type: STRING\n  - name: DetectName\n    type: STRING\n  - name: ComputerName\n    type: STRING\n    observables: [hostname]\n  - name: ProcessStartTime\n    type: TIMESTAMP\n    time_formats: [\"#unix\"]\n  - name: GrandparentCommandLine\n    type: STRING\n  - name: MACAddress\n    type: STRING\n    observables: [mac]\n  - name: CommandLine\n    type: STRING\n  - name: Objective\n    type: STRING\n  - name: Nonce\n    type: BIGINT\n  - name: SHA256String\n    type: STRING\n    observables: [hash]\n  - name: ExternalApiType\n    type: STRING\n    required: true\n    validate:\n      contains_any: [DetectionSummaryEvent]\n  - name: PatternDispositionValue\n    type: BIGINT\n  - name: DetectId\n    type: STRING\n  - name: Severity\n    type: BIGINT\n  - name: PatternDispositionDescription\n    type: STRING\n  - name: SeverityName\n    type: STRING\n  - name: MD5String\n    type: STRING\n    observables: [hash]\n  - name: EventUUID\n    type: STRING\n  - name: UserName\n    type: STRING\n    observables: [username]\n  - name: FilePath\n    type: STRING\n  - name: timestamp\n    type: TIMESTAMP\n    time_formats: [\"#rfc3339\"]\n  - name: ParentCommandLine\n    type: STRING\n  - name: DetectDescription\n    type: STRING\n  - name: LocalIP\n    type: STRING\n    observables: [ip]\n  - name: ProcessEndTime\n    type: TIMESTAMP\n    time_formats: [\"#unix\"]\n  - name: SHA1String\n    type: STRING\n    observables: [hash]\n  - name: OriginSourceIpAddress\n    type: STRING\n    observables: [ip]\n  - name: GrandparentImageFileName\n    type: STRING\n  - name: MachineDomain\n    type: STRING\n  - name: ParentImageFileName\n    type: STRING\n  - name: FalconHostLink\n    type: STRING\n    observables: [url]\n  - name: UTCTimestamp\n    type: TIMESTAMP\n    time_formats: [\"#unix\"]\n  - name: FileName\n    type: STRING\n  - name: ParentProcessId\n    type: BIGINT\n  - name: EventType\n    type: STRING\n    required: true\n  - name: CustomerIdString\n    type: STRING\n  - name: Tactic\n    type: STRING\n  - name: SensorId\n    type: STRING\n  - name: eid\n    type: BIGINT\n  - name: PatternDispositionFlags\n    type: VARIANT\n  - name: fdr_event_type\n    type: STRING\n    path: ExternalApiType\n\ntime:\n  coalesce:\n    - path: timestamp\n      time_formats: [\"#rfc3339\"]\n    - path: UTCTimestamp\n      time_formats: [\"#unix\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "CrowdStrike"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "CrowdStrike Detection Summary"
+    }
+  ],
+  "version": 1
+}

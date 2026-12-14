@@ -1,0 +1,22 @@
+[package]
+name = "lw-sigma"
+description = "Sigma YAML rule compiler targeting Databricks Lakewatch SQL and Pipe Syntax rules"
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/lw-sigma"
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+serde-saphyr.workspace = true
+thiserror.workspace = true
+regex.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

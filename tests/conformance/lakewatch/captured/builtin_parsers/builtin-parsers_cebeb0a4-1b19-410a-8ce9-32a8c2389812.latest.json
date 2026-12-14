@@ -1,0 +1,17 @@
+{
+  "description": "Google Cloud DNS query logs contain detailed information about DNS queries that your Cloud DNS zones receive.",
+  "name": "builtin-parsers/cebeb0a4-1b19-410a-8ce9-32a8c2389812/versions/1",
+  "parser_name": "gcp_dns",
+  "spec": "description: Google Cloud DNS query logs contain detailed information about DNS queries\n  that your Cloud DNS zones receive.\nfields:\n- name: alias_query_response_code\n  type: STRING\n- name: egressError\n  type: STRING\n- name: healthyIps\n  type: STRING\n- name: unHealthyIps\n  type: STRING\n- name: insertId\n  type: STRING\n  required: true\n- name: jsonPayload\n  type: VARIANT\n  required: true\n  fields:\n  - name: authAnswer\n    type: BOOLEAN\n  - name: serverLatency\n    type: DOUBLE\n  - name: queryName\n    type: STRING\n    observables:\n    - domain\n  - name: vmProjectId\n    type: STRING\n  - name: vmZoneName\n    type: STRING\n  - name: vmInstanceName\n    type: STRING\n  - name: vmInstanceId\n    type: STRING\n  - name: vmInstanceIdString\n    type: STRING\n  - name: responseCode\n    type: STRING\n  - name: destinationIP\n    type: STRING\n    observables:\n    - ip\n  - name: protocol\n    type: STRING\n  - name: structuredRdata\n    type: ARRAY\n    element:\n      type: VARIANT\n      fields:\n      - name: class\n        type: STRING\n      - name: ttl\n        type: STRING\n      - name: domainName\n        type: STRING\n        observables:\n        - domain\n      - name: rvalue\n        type: STRING\n      - name: type\n        type: STRING\n  - name: queryType\n    type: STRING\n  - name: sourceIP\n    type: STRING\n    observables:\n    - ip\n  - name: sourceNetwork\n    type: STRING\n  - name: egressIP\n    type: STRING\n    observables:\n    - ip\n  - name: rdata\n    type: STRING\n    comment: DNS answer in presentation format, RFC 1035 5.1, truncated to 260 bytes\n  - name: dns64Translated\n    type: BOOLEAN\n    comment: Indicates if DNS64 translation was applied to the query\n  - name: rdata_extracted_domains\n    type: ARRAY\n    comment: Domain names extracted from the DNS response data\n    element:\n      type: STRING\n      observables:\n      - domain\n  - name: rdata_extracted_ip_addresses\n    type: ARRAY\n    comment: IP addresses extracted from the DNS response data\n    element:\n      type: STRING\n      observables:\n      - ip\n  - name: outgoingPeeredNetwork\n    type: STRING\n    comment: Network path for queries resolved via VPC peering\n- name: resource\n  type: VARIANT\n  required: true\n  fields:\n  - name: type\n    type: STRING\n    required: true\n  - name: labels\n    type: VARIANT\n    fields:\n    - name: target_type\n      type: STRING\n    - name: location\n      type: STRING\n    - name: source_type\n      type: STRING\n    - name: project_id\n      type: STRING\n    - name: target_name\n      type: STRING\n- name: severity\n  type: STRING\n  required: true\n- name: logName\n  type: STRING\n  required: true\n  validate:\n    contains_any:\n    - dns.googleapis.com%2Fdns_queries\n- name: receiveTimestamp\n  type: TIMESTAMP\n  required: true\n  time_formats:\n  - '#rfc3339'\ntime:\n  coalesce:\n  - path: timestamp\n    time_formats:\n    - '#rfc3339'\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Google Cloud"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Google Cloud DNS"
+    }
+  ],
+  "version": 1
+}

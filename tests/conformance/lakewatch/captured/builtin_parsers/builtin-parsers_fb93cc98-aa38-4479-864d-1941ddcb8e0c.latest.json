@@ -1,0 +1,17 @@
+{
+  "description": "Status is a diagnostic osquery log about the daemon.",
+  "name": "builtin-parsers/fb93cc98-aa38-4479-864d-1941ddcb8e0c/versions/1",
+  "parser_name": "osquery_status",
+  "spec": "description: Status is a diagnostic osquery log about the daemon.\nfields:\n- name: decorations\n  type: VARIANT\n- name: filename\n  type: STRING\n  required: true\n- name: hostIdentifier\n  type: STRING\n  required: true\n  observables:\n  - domain\n- name: line\n  type: BIGINT\n  required: true\n- name: logType\n  type: STRING\n  comment: Log type read directly from native log_type.\n  path: log_type\n- name: message\n  type: STRING\n- name: severity\n  type: BIGINT\n  required: true\n- name: unixTime\n  type: BIGINT\n  required: true\n- name: version\n  type: STRING\n  required: true\ntime:\n  coalesce:\n  - path: calendarTime\n    time_formats:\n    - EEE MMM d HH:mm:ss yyyy z\n    - EEE MMM  d HH:mm:ss yyyy z\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "osquery"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "osquery Status"
+    }
+  ],
+  "version": 1
+}

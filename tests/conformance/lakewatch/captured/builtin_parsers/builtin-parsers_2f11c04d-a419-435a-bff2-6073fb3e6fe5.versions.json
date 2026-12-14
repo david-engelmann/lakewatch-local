@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Duo authentication log events read from the Admin API v2 authentication logs endpoint.",
+    "name": "builtin-parsers/2f11c04d-a419-435a-bff2-6073fb3e6fe5/versions/1",
+    "version": 1
+  }
+]

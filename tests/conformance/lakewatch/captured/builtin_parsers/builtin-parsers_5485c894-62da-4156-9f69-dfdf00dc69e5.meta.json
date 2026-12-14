@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/5485c894-62da-4156-9f69-dfdf00dc69e5",
+  "parser_id": "5485c894-62da-4156-9f69-dfdf00dc69e5",
+  "parser_name": "google_workspace_reports",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Google Workspace"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Google Workspace Reports"
+    },
+    {
+      "key": "lw.connector",
+      "value": "google_workspace"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "activities"
+    }
+  ]
+}

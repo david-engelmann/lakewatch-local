@@ -1,0 +1,1 @@
+{"start_time":"2026-12-10T11:59:20Z","trace_id":"leak-n1","span_id":"s-1","resource":{"principal_email":"dev@example.test"},"attributes":{"client_ip":"10.0.0.31","gen_ai_request_model":"databricks-llama-3","gen_ai_completion":"All 12 detection rules passed offline verification.","databricks_policy_evaluation_outcome":"ALLOW"}}

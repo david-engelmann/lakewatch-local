@@ -1,0 +1,17 @@
+{
+  "description": "Model invocation requests, responses, and errors recorded by Amazon Bedrock.",
+  "name": "builtin-parsers/a4fc1106-b4b9-448f-919e-4da1825e0696/versions/1",
+  "parser_name": "aws_bedrock_model_invocation",
+  "spec": "description: \"Model invocation requests, responses, and errors recorded by Amazon Bedrock.\"\nfields:\n- name: accountId\n  type: STRING\n  required: true\n  observables:\n  - aws_account_id\n- name: errorCode\n  type: STRING\n- name: identity\n  type: VARIANT\n  fields:\n  - name: arn\n    type: STRING\n    observables:\n    - aws_arn\n- name: inferenceRegion\n  type: STRING\n- name: input\n  type: VARIANT\n  fields:\n  - name: cacheReadInputTokenCount\n    type: BIGINT\n  - name: cacheWriteInputTokenCount\n    type: BIGINT\n  - name: inputBodyJson\n    type: VARIANT\n  - name: inputContentType\n    type: STRING\n  - name: inputTokenCount\n    type: BIGINT\n- name: modelId\n  type: STRING\n  required: true\n- name: operation\n  type: STRING\n- name: output\n  type: VARIANT\n  fields:\n  - name: outputBodyJson\n    type: VARIANT\n  - name: outputVideoDurationSeconds\n    type: DOUBLE\n  - name: outputVideoFramesPerSecond\n    type: BIGINT\n  - name: outputVideoHeight\n    type: BIGINT\n  - name: outputVideoS3Path\n    type: STRING\n  - name: outputVideoWidth\n    type: BIGINT\n  - name: outputContentType\n    type: STRING\n  - name: outputTokenCount\n    type: BIGINT\n- name: performanceConfig\n  type: VARIANT\n  fields:\n  - name: latency\n    type: STRING\n- name: region\n  type: STRING\n- name: requestId\n  type: STRING\n- name: schemaType\n  type: STRING\n- name: schemaVersion\n  type: STRING\n- name: status\n  type: STRING\ntime:\n  coalesce:\n  - path: timestamp\n    time_formats:\n    - '#rfc3339'\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AWS"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AWS Bedrock Model Invocation"
+    }
+  ],
+  "version": 1
+}

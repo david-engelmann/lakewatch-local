@@ -1,0 +1,7 @@
+[
+  {
+    "description": "AWS resource configuration snapshots and compliance evaluations from AWS Config.",
+    "name": "builtin-parsers/66058157-5d91-49ee-a6bf-08b16db4acbd/versions/1",
+    "version": 1
+  }
+]

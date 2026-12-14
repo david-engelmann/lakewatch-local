@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/6e794174-24fd-4133-8f94-a2e876684ead",
+  "parser_id": "6e794174-24fd-4133-8f94-a2e876684ead",
+  "parser_name": "aws_cloudwatch_events",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AWS"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AWS CloudWatch Events"
+    }
+  ]
+}

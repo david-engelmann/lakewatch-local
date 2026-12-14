@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/f9aac140-af48-4e20-b91d-88cac7b55446",
+  "parser_id": "f9aac140-af48-4e20-b91d-88cac7b55446",
+  "parser_name": "workato_audit",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Workato"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Workato Audit"
+    }
+  ]
+}

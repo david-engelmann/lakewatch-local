@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/6f980bf8-bb0d-40ff-bbe0-939166f3adb2",
+  "parser_id": "6f980bf8-bb0d-40ff-bbe0-939166f3adb2",
+  "parser_name": "cloudflare_http_request",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Cloudflare"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Cloudflare HTTP Request"
+    }
+  ]
+}

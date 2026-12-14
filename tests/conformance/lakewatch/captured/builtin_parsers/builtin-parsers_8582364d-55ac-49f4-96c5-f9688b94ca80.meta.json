@@ -1,0 +1,16 @@
+{
+  "latest_version": 2,
+  "name": "builtin-parsers/8582364d-55ac-49f4-96c5-f9688b94ca80",
+  "parser_id": "8582364d-55ac-49f4-96c5-f9688b94ca80",
+  "parser_name": "zscaler_zia_dns_log",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Zscaler"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Zscaler ZIA DNS Log"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Contains the activity events for a specific account and application such as the Admin console application or the Google Drive application.",
+    "name": "builtin-parsers/5485c894-62da-4156-9f69-dfdf00dc69e5/versions/1",
+    "version": 1
+  }
+]

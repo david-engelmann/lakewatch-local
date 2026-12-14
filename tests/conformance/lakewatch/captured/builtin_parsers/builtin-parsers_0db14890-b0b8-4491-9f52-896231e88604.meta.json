@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/0db14890-b0b8-4491-9f52-896231e88604",
+  "parser_id": "0db14890-b0b8-4491-9f52-896231e88604",
+  "parser_name": "lacework_machine_details",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Machine Details"
+    }
+  ]
+}

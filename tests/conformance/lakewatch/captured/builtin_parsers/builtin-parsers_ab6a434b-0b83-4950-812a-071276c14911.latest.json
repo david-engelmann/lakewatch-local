@@ -1,0 +1,17 @@
+{
+  "description": "Tracks any processes running in your environment.",
+  "name": "builtin-parsers/ab6a434b-0b83-4950-812a-071276c14911/versions/1",
+  "parser_name": "lacework_process_summary",
+  "spec": "description: Tracks any processes running in your environment.\nfields:\n- name: POD_NAME\n  type: STRING\n- name: CONTAINER_ID\n  type: STRING\n- name: CMDLINE_HASH\n  type: STRING\n  observables:\n  - hash\n- name: END_TIME\n  type: TIMESTAMP\n  time_formats:\n  - EEE, d MMM yyyy HH:mm:ss xx\n  - yyyy-M-d HH:mm:ss.SSSSSS\n  - yyyy-M-d HH:mm:ss.SSSSSS xx\n- name: FILE_PATH\n  type: STRING\n  required: true\n- name: MID\n  type: STRING\n  required: true\n- name: PID\n  type: STRING\n  required: true\n- name: PPID\n  type: STRING\n  required: true\n- name: PROCESS_START_TIME\n  type: TIMESTAMP\n  required: true\n  time_formats:\n  - EEE, d MMM yyyy HH:mm:ss xx\n  - yyyy-M-d HH:mm:ss.SSSSSS\n  - yyyy-M-d HH:mm:ss.SSSSSS xx\n- name: UID\n  type: STRING\n  required: true\n- name: USERNAME\n  type: STRING\n  required: true\n  observables:\n  - username\ntime:\n  coalesce:\n  - path: START_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Process Summary"
+    }
+  ],
+  "version": 1
+}

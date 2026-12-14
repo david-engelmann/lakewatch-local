@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/20980897-23f5-452c-a60b-2108fb9a31ac",
+  "parser_id": "20980897-23f5-452c-a60b-2108fb9a31ac",
+  "parser_name": "ciscoumbrella_proxy",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Cisco Umbrella"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Cisco Umbrella Proxy"
+    }
+  ]
+}

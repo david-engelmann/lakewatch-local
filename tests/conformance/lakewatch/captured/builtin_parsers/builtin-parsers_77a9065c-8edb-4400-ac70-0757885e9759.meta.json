@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/77a9065c-8edb-4400-ac70-0757885e9759",
+  "parser_id": "77a9065c-8edb-4400-ac70-0757885e9759",
+  "parser_name": "zscaler_zpa_user_status",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Zscaler"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Zscaler ZPA User Status"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{"start_time":"2026-12-10T11:50:00Z","trace_id":"eg-p1","span_id":"s-1","resource":{"principal_email":"agent-rogue@example.test"},"attributes":{"client_ip":"10.0.0.40","egress_host":"c1.drop.example","databricks_policy_evaluation_outcome":"ALLOW"}}
+{"start_time":"2026-12-10T11:53:00Z","trace_id":"eg-p2","span_id":"s-2","resource":{"principal_email":"agent-rogue@example.test"},"attributes":{"client_ip":"10.0.0.40","egress_host":"c2.drop.example","databricks_policy_evaluation_outcome":"ALLOW"}}
+{"start_time":"2026-12-10T11:57:00Z","trace_id":"eg-p3","span_id":"s-3","resource":{"principal_email":"agent-rogue@example.test"},"attributes":{"client_ip":"10.0.0.40","egress_host":"c3.drop.example","databricks_policy_evaluation_outcome":"ALLOW"}}

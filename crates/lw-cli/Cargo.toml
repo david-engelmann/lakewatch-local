@@ -1,0 +1,31 @@
+[package]
+name = "lw-cli"
+description = "Offline Detection-as-Code CLI runtime (`lakewatch-local`) for Databricks Lakewatch parsers, rules, Sigma compilation, and MITRE coverage"
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/lw-cli"
+keywords.workspace = true
+categories.workspace = true
+
+[[bin]]
+name = "lakewatch-local"
+path = "src/main.rs"
+
+[dependencies]
+lw-parser = { version = "0.1.0", path = "../lw-parser" }
+lw-engine = { version = "0.1.0", path = "../lw-engine" }
+lw-sigma = { version = "0.1.0", path = "../lw-sigma" }
+lw-attack = { version = "0.1.0", path = "../lw-attack" }
+clap.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde-saphyr.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

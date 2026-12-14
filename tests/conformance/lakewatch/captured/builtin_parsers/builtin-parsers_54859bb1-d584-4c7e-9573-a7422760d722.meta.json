@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/54859bb1-d584-4c7e-9573-a7422760d722",
+  "parser_id": "54859bb1-d584-4c7e-9573-a7422760d722",
+  "parser_name": "onepassword_sign_in_attempt",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "1Password"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "1Password Sign-In Attempts"
+    },
+    {
+      "key": "lw.connector",
+      "value": "one_password_event_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "sign_in_attempts"
+    }
+  ]
+}

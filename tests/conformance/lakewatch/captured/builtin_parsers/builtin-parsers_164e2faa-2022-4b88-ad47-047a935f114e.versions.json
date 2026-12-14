@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Netskope administrator audit events from the Data Export audit endpoint.",
+    "name": "builtin-parsers/164e2faa-2022-4b88-ad47-047a935f114e/versions/1",
+    "version": 1
+  }
+]

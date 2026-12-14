@@ -1,0 +1,17 @@
+{
+  "description": "Attacks and security control events detected by Push Security.",
+  "name": "builtin-parsers/e9852c11-c729-47de-8ec5-cbac06c515d0/versions/1",
+  "parser_name": "pushsecurity_controls",
+  "spec": "description: \"Attacks and security control events detected by Push Security.\"\nfields:\n- name: id\n  type: STRING\n  required: true\n- name: new\n  type: VARIANT\n  required: true\n  fields:\n  - name: action\n    type: STRING\n  - name: appType\n    type: STRING\n  - name: browser\n    type: STRING\n  - name: email\n    type: STRING\n    observables:\n    - email\n  - name: employee\n    type: VARIANT\n    fields:\n    - name: chatopsEnabled\n      type: BOOLEAN\n    - name: creationTimestamp\n      type: TIMESTAMP\n      time_formats:\n      - '#unix'\n    - name: department\n      type: STRING\n    - name: email\n      type: STRING\n      observables:\n      - email\n    - name: firstName\n      type: STRING\n    - name: id\n      type: STRING\n    - name: lastName\n      type: STRING\n    - name: licensed\n      type: BOOLEAN\n    - name: location\n      type: STRING\n  - name: mode\n    type: STRING\n  - name: os\n    type: STRING\n  - name: referrerUrl\n    type: STRING\n    observables:\n    - url\n  - name: sourceIpAddress\n    type: STRING\n    observables:\n    - ip\n  - name: url\n    type: STRING\n    observables:\n    - url\n  - name: userAgent\n    type: STRING\n- name: object\n  type: STRING\n  required: true\n- name: category\n  type: STRING\n  required: true\n  validate:\n    in:\n    - CONTROL\n- name: version\n  type: BIGINT\n  required: true\ntime:\n  coalesce:\n  - path: timestamp\n    time_formats:\n    - '#unix'\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Push Security"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Push Security Controls"
+    }
+  ],
+  "version": 1
+}

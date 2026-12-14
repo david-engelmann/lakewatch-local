@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/840237a6-6792-4e3e-924e-eac0e85aa2c0",
+  "parser_id": "840237a6-6792-4e3e-924e-eac0e85aa2c0",
+  "parser_name": "aws_transit_gateway_flow",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AWS"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AWS Transit Gateway Flow"
+    }
+  ]
+}

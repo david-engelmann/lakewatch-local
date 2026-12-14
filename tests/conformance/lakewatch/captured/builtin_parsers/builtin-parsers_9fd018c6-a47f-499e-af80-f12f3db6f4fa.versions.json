@@ -1,0 +1,7 @@
+[
+  {
+    "description": "API calls and account activity recorded by AWS CloudTrail.",
+    "name": "builtin-parsers/9fd018c6-a47f-499e-af80-f12f3db6f4fa/versions/1",
+    "version": 1
+  }
+]

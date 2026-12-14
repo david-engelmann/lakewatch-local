@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/b5ffdadb-8d14-4570-9b3c-13623cf95a56",
+  "parser_id": "b5ffdadb-8d14-4570-9b3c-13623cf95a56",
+  "parser_name": "onepassword_item_usage",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "1Password"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "1Password Item Usage"
+    },
+    {
+      "key": "lw.connector",
+      "value": "one_password_event_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "item_usages"
+    }
+  ]
+}

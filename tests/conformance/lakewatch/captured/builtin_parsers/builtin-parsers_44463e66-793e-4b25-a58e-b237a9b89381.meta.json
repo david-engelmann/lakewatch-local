@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/44463e66-793e-4b25-a58e-b237a9b89381",
+  "parser_id": "44463e66-793e-4b25-a58e-b237a9b89381",
+  "parser_name": "aws_cloudtrail_insight",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AWS"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AWS CloudTrail Insights"
+    }
+  ]
+}

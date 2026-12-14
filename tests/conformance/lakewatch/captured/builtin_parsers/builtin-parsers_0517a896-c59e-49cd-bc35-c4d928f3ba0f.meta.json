@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/0517a896-c59e-49cd-bc35-c4d928f3ba0f",
+  "parser_id": "0517a896-c59e-49cd-bc35-c4d928f3ba0f",
+  "parser_name": "microsoftdefenderxdr_advanced_hunting",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Microsoft Defender XDR"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Microsoft Defender XDR Advanced Hunting"
+    }
+  ]
+}

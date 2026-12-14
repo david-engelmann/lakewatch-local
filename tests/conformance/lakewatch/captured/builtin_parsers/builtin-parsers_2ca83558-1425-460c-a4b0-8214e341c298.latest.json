@@ -1,0 +1,17 @@
+{
+  "description": "DNS requests evaluated by Cisco Umbrella, including identities, destinations, and security policy decisions.",
+  "name": "builtin-parsers/2ca83558-1425-460c-a4b0-8214e341c298/versions/1",
+  "parser_name": "ciscoumbrella_dns",
+  "spec": "description: \"DNS requests evaluated by Cisco Umbrella, including identities, destinations, and security policy decisions.\"\nfields:\n- name: policyIdentity\n  type: STRING\n  comment: The first identity that matched the request in order of granularity.\n  path: _c1\n- name: identities_raw\n  type: STRING\n  path: _c2\n  comment: Raw comma-delimited identities cell; retained without splitting.\n- name: internalIp\n  type: STRING\n  observables:\n  - ip\n  comment: The internal IP address that made the request.\n  path: _c3\n- name: externalIp\n  type: STRING\n  observables:\n  - ip\n  comment: The external IP address that made the request.\n  path: _c4\n- name: action\n  type: STRING\n  comment: Whether the request was allowed or blocked.\n  path: _c5\n- name: queryType\n  type: STRING\n  comment: The type of DNS request that was made. For more information, see Common\n    DNS Request Types.\n  path: _c6\n- name: responseCode\n  type: STRING\n  comment: The DNS return code for this request. For more information, see Common\n    DNS return codes for any DNS service (and Umbrella).\n  path: _c7\n- name: domain\n  type: STRING\n  observables:\n  - domain\n  comment: The domain that was requested.\n  path: _c8\n- name: categories_raw\n  type: STRING\n  path: _c9\n  comment: Raw comma-delimited categories cell; retained without splitting.\n- name: policyIdentityType\n  type: STRING\n  comment: The first identity type matched with this request in order of granularity.\n    Available in version 3 and above.\n  path: _c10\n- name: identityTypes_raw\n  type: STRING\n  path: _c11\n  comment: Raw comma-delimited identityTypes cell; retained without splitting.\n- name: blockedCategories_raw\n  type: STRING\n  path: _c12\n  comment: Raw comma-delimited blockedCategories cell; retained without splitting.\n- name: ruleId\n  type: STRING\n  comment: The ID of the access rule when the DNS request is matched by a policy.\n  path: _c13\n- name: destinationCountries_raw\n  type: STRING\n  path: _c14\n  comment: Raw comma-delimited destinationCountries cell; retained without splitting.\n- name: organizationId\n  type: STRING\n  comment: The Umbrella organization ID.\n  path: _c15\ntime:\n  coalesce:\n  - path: _c0\n    time_formats:\n    - yyyy-M-d HH:mm:ss\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Cisco Umbrella"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Cisco Umbrella DNS"
+    }
+  ],
+  "version": 1
+}

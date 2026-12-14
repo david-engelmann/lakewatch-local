@@ -1,0 +1,12 @@
+[
+  {
+    "description": "Network sessions and firewall policy actions recorded by Zscaler Internet Access.",
+    "name": "builtin-parsers/86373968-6852-4ca1-9446-366e2549652a/versions/1",
+    "version": 1
+  },
+  {
+    "description": "Network sessions and firewall policy actions recorded by Zscaler Internet Access.",
+    "name": "builtin-parsers/86373968-6852-4ca1-9446-366e2549652a/versions/2",
+    "version": 2
+  }
+]

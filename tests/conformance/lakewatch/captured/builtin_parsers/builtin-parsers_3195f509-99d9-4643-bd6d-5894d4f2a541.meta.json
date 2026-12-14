@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/3195f509-99d9-4643-bd6d-5894d4f2a541",
+  "parser_id": "3195f509-99d9-4643-bd6d-5894d4f2a541",
+  "parser_name": "slack_access_logs",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Slack"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Slack Access Logs"
+    },
+    {
+      "key": "lw.connector",
+      "value": "slack_access_and_integration_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "access_logs"
+    }
+  ]
+}

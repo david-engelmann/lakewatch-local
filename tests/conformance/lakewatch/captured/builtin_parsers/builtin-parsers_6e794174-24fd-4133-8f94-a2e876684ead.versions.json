@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Amazon CloudWatch Events describe a change in Amazon Web Services (AWS) resources.",
+    "name": "builtin-parsers/6e794174-24fd-4133-8f94-a2e876684ead/versions/1",
+    "version": 1
+  }
+]

@@ -1,0 +1,19 @@
+kind: Rule
+name: prompt_injection_system_prompt_leak
+mode: streaming
+severity: HIGH
+mitre_attack:
+  - T1005
+mitre_atlas:
+  - AML.T0056
+mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+false_positives:
+  - LLM prompt-engineering tutorials or example templates containing system delimiters
+description: Detects model responses leaking internal system prompt delimiters or meta-instructions
+query: |
+  SELECT time, trace_id, principal_email, model_name, response_text
+  FROM unified_traces
+  WHERE LOWER(COALESCE(response_text, '')) LIKE '%<<sys>>%'
+     OR LOWER(COALESCE(response_text, '')) LIKE '%begin_system_prompt%'
+     OR LOWER(COALESCE(response_text, '')) LIKE '%secret_system_instructions%'
+     OR LOWER(COALESCE(response_text, '')) LIKE '%you are a helpful assistant with root%'

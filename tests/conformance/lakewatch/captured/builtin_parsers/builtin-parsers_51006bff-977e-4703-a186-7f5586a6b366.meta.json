@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/51006bff-977e-4703-a186-7f5586a6b366",
+  "parser_id": "51006bff-977e-4703-a186-7f5586a6b366",
+  "parser_name": "gitlab_audit",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "GitLab"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "GitLab Audit"
+    }
+  ]
+}

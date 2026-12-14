@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Login activity for a team, grouping each user's sessions by IP address and user agent with the associated ISP and geo location.",
+    "name": "builtin-parsers/3195f509-99d9-4643-bd6d-5894d4f2a541/versions/1",
+    "version": 1
+  }
+]

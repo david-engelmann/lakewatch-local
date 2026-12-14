@@ -1,0 +1,12 @@
+[
+  {
+    "description": "DNS queries, responses, and policy actions recorded by Zscaler Internet Access.",
+    "name": "builtin-parsers/8582364d-55ac-49f4-96c5-f9688b94ca80/versions/1",
+    "version": 1
+  },
+  {
+    "description": "DNS queries, responses, and policy actions recorded by Zscaler Internet Access.",
+    "name": "builtin-parsers/8582364d-55ac-49f4-96c5-f9688b94ca80/versions/2",
+    "version": 2
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "description": "Netskope CTEP alerts from the Data Export alerts endpoint.",
+  "name": "builtin-parsers/909f4eef-42f8-4247-bbc4-fc1d8b12da46/versions/1",
+  "parser_name": "netskope_alert_ctep",
+  "spec": "description: \"Netskope CTEP alerts from the Data Export alerts endpoint.\"\nfields:\n  - name: _id\n    type: STRING\n    comment: \"Netskope identifier of the alert.\"\n  - name: _insertion_epoch_timestamp\n    type: BIGINT\n  - name: alert_type\n    type: STRING\n    comment: \"Type of the alert.\"\n  - name: alert_name\n    type: STRING\n    comment: \"Name of the alert.\"\n  - name: app\n    type: STRING\n    comment: \"Cloud application name.\"\n  - name: severity\n    type: STRING\n    comment: \"Severity of the alert.\"\n  - name: timestamp\n    type: BIGINT\n    comment: \"Time of the alert as Unix epoch seconds.\"\n  - name: type\n    type: STRING\n    comment: \"Netskope event type.\"\n  - name: user\n    type: STRING\n    observables: [email]\n    comment: \"User associated with the alert.\"\n\ntime:\n  coalesce:\n    - path: timestamp\n      time_formats: [\"#unix\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Netskope"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Netskope Alert CTEP"
+    },
+    {
+      "key": "lw.connector",
+      "value": "netskope_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "alert_ctep"
+    }
+  ],
+  "version": 1
+}

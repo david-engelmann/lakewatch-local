@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/a9f8a76a-0d73-491a-8d87-06cbda81de55",
+  "parser_id": "a9f8a76a-0d73-491a-8d87-06cbda81de55",
+  "parser_name": "github_audit",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "GitHub"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "GitHub Audit"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Status is a diagnostic osquery log about the daemon.",
+    "name": "builtin-parsers/fb93cc98-aa38-4479-864d-1941ddcb8e0c/versions/1",
+    "version": 1
+  }
+]

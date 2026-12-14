@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/10cfaa79-ac28-4925-9afa-f81ab368d8f5",
+  "parser_id": "10cfaa79-ac28-4925-9afa-f81ab368d8f5",
+  "parser_name": "wiz_issues",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Wiz"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Wiz Issues"
+    },
+    {
+      "key": "lw.connector",
+      "value": "wiz_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "issues"
+    }
+  ]
+}

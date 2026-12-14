@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/9fd018c6-a47f-499e-af80-f12f3db6f4fa",
+  "parser_id": "9fd018c6-a47f-499e-af80-f12f3db6f4fa",
+  "parser_name": "aws_cloudtrail",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AWS"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AWS CloudTrail"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Actions and changes recorded across a Cloudflare account and its zones.",
+  "name": "builtin-parsers/2ed0182f-0168-4ce7-bf83-3a69b5194150/versions/1",
+  "parser_name": "cloudflare_audit",
+  "spec": "description: Actions and changes recorded across a Cloudflare account and its zones.\nfields:\n  - name: ActionResult\n    type: BOOLEAN\n    comment: Whether the action was successful\n  - name: ActionType\n    type: STRING\n    comment: Type of action taken\n  - name: ActorEmail\n    type: STRING\n    observables: [email]\n    comment: Email of the actor\n  - name: ActorID\n    type: STRING\n    observables: [actor_id, username]\n    comment: Unique identifier of the actor in Cloudflare's system\n  - name: ActorIP\n    type: STRING\n    observables: [ip]\n    comment: Physical network address of the actor\n  - name: ActorType\n    type: STRING\n    comment: Type of user that started the audit trail\n  - name: ID\n    type: STRING\n    required: true\n    comment: Unique identifier of an audit log\n  - name: Interface\n    type: STRING\n    comment: Entry point or interface of the audit log\n  - name: Metadata\n    type: VARIANT\n    comment: Additional audit log-specific information. Metadata is organized in key:value pairs. Key and Value formats can vary by ResourceType.\n  - name: NewValue\n    type: VARIANT\n    comment: Contains the new value for the audited item\n  - name: OldValue\n    type: VARIANT\n    comment: Contains the old value for the audited item\n  - name: OwnerID\n    type: STRING\n    observables: [actor_id, username]\n    comment: The identifier of the user that was acting or was acted on behalf of. If a user did the action themselves, this value will be the same as the ActorID.\n  - name: ResourceID\n    type: STRING\n    comment: Unique identifier of the resource within Cloudflares system\n  - name: ResourceType\n    type: STRING\n    required: true\n    comment: The type of resource that was changed\ntime:\n  coalesce:\n    - path: When\n      time_formats: [\"#rfc3339\", \"#extended\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Cloudflare"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Cloudflare Audit"
+    }
+  ],
+  "version": 1
+}

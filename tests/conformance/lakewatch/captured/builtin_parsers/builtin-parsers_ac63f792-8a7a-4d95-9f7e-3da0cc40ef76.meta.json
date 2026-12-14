@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/ac63f792-8a7a-4d95-9f7e-3da0cc40ef76",
+  "parser_id": "ac63f792-8a7a-4d95-9f7e-3da0cc40ef76",
+  "parser_name": "netskope_alert_watchlist",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Netskope"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Netskope Alert Watchlist"
+    },
+    {
+      "key": "lw.connector",
+      "value": "netskope_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "alert_watchlist"
+    }
+  ]
+}

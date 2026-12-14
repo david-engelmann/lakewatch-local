@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/4dfb2c57-2fa2-4202-82f7-326fb879cbd0",
+  "parser_id": "4dfb2c57-2fa2-4202-82f7-326fb879cbd0",
+  "parser_name": "snyk_group_audit_logs",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Snyk"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Snyk Group Audit Logs"
+    },
+    {
+      "key": "lw.connector",
+      "value": "snyk_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "group_audit_logs"
+    }
+  ]
+}

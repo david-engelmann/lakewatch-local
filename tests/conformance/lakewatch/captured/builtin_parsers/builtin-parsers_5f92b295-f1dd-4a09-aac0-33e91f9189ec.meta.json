@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/5f92b295-f1dd-4a09-aac0-33e91f9189ec",
+  "parser_id": "5f92b295-f1dd-4a09-aac0-33e91f9189ec",
+  "parser_name": "azure_identity_protection",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Azure"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Microsoft Entra ID Protection"
+    }
+  ]
+}

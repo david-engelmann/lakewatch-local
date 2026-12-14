@@ -1,0 +1,17 @@
+{
+  "description": "Sensor and Host information provided by Falcon Insight.",
+  "name": "builtin-parsers/8953c28e-629b-4c7e-87d1-d82b1c6757c4/versions/1",
+  "parser_name": "crowdstrike_aid_master",
+  "spec": "# Adapted from Panther's Crowdstrike.AIDMaster schema:\n# https://docs.panther.com/data-onboarding/supported-logs/crowdstrike/falcon-data-replicator#crowdstrike.aidmaster\ndescription: Sensor and Host information provided by Falcon Insight.\nfields:\n  - name: AgentLoadFlags\n    type: INT\n    required: true\n  - name: AgentLocalTime\n    type: TIMESTAMP\n    required: true\n    time_formats: ['#unix']\n  - name: AgentTimeOffset\n    type: FLOAT\n    required: true\n  - name: AgentVersion\n    type: STRING\n    required: true\n  - name: aid\n    type: STRING\n    required: true\n    observables: [trace_id]\n  - name: cid\n    type: STRING\n    required: true\n    observables: [trace_id]\n  - name: aip\n    type: STRING\n    required: true\n    observables: [ip]\n  - name: BiosManufacturer\n    type: STRING\n  - name: BiosVersion\n    type: STRING\n  - name: ChassisType\n    type: STRING\n  - name: City\n    type: STRING\n  - name: Country\n    type: STRING\n  - name: Continent\n    type: STRING\n  - name: ComputerName\n    type: STRING\n  - name: ConfigBuild\n    type: STRING\n  - name: ConfigIDBuild\n    type: STRING\n  - name: event_platform\n    type: STRING\n  - name: FalconGroupingTags\n    type: STRING\n  - name: FirstSeen\n    type: TIMESTAMP\n    time_formats: ['#unix']\n  - name: MachineDomain\n    type: STRING\n  - name: OU\n    type: STRING\n  - name: PointerSize\n    type: STRING\n  - name: ProductType\n    type: STRING\n  - name: SensorGroupingTags\n    type: STRING\n  - name: ServicePackMajor\n    type: STRING\n  - name: SiteName\n    type: STRING\n  - name: SystemManufacturer\n    type: STRING\n  - name: SystemProductName\n    type: STRING\n  - name: Timezone\n    type: STRING\n  - name: Version\n    type: STRING\n  - name: HostHiddenStatus\n    type: STRING\ntime:\n  coalesce:\n    - path: Time\n      time_formats: ['#unix']\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "CrowdStrike"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "CrowdStrike AIDMaster"
+    }
+  ],
+  "version": 1
+}

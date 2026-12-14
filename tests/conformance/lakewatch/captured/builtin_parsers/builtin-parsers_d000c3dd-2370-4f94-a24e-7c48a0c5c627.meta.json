@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/d000c3dd-2370-4f94-a24e-7c48a0c5c627",
+  "parser_id": "d000c3dd-2370-4f94-a24e-7c48a0c5c627",
+  "parser_name": "wiz_vulnerability_finding",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Wiz"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Wiz Vulnerability Findings"
+    },
+    {
+      "key": "lw.connector",
+      "value": "wiz_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "vulnerability_findings"
+    }
+  ]
+}

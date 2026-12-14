@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/ba6f3d9b-02d2-46e4-bfc8-4fd3b2b7029c",
+  "parser_id": "ba6f3d9b-02d2-46e4-bfc8-4fd3b2b7029c",
+  "parser_name": "cloudflare_spectrum",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Cloudflare"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Cloudflare Spectrum"
+    }
+  ]
+}

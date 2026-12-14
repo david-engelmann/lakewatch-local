@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Threat detection findings from continuous monitoring of AWS accounts, workloads, and data.",
+    "name": "builtin-parsers/e7a7af1f-f44b-4c36-adaf-29d2138b0968/versions/1",
+    "version": 1
+  }
+]

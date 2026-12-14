@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Azure Active Directory audit events.",
+    "name": "builtin-parsers/9251930c-3ced-408c-a4db-d44dde8ca5ff/versions/1",
+    "version": 1
+  }
+]

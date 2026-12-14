@@ -1,0 +1,7 @@
+[
+  {
+    "description": "The Audit Log records key events in Wiz, such as login, logout, and user update. The Audit Log is primarily used to investigate potentially suspicious activity or diagnose and troubleshoot errors.",
+    "name": "builtin-parsers/cfb75c92-bc58-4ab4-afc1-0aba8de806dd/versions/1",
+    "version": 1
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "description": "The report enables you to access the log entries containing audit information about user activities.",
+  "name": "builtin-parsers/4e3e3e18-5eff-46e7-8b17-8baa04cc4273/versions/1",
+  "parser_name": "workday_activity",
+  "spec": "description: The report enables you to access the log entries containing audit information about user activities.\nfields:\n  - name: requestTime\n    type: TIMESTAMP\n    time_formats: [\"#rfc3339\"]\n    comment: Request time of the action.\n  - name: systemAccount\n    type: STRING\n    observables: [email]\n    comment: System account that initiated the request.\n  - name: activityAction\n    type: STRING\n    comment: Type of action that was executed.\n  - name: userAgent\n    type: STRING\n    comment: Client browser and operating system information from the user signon used to make this request.\n  - name: taskId\n    type: STRING\n    comment: Workday ID of the task executed in the transaction.\n  - name: deviceType\n    type: STRING\n    comment: Device type from the user signon used to make the request.\n  - name: ipAddress\n    type: STRING\n    observables: [ip]\n    comment: User's IP Address from the user signon used to make the request.\n  - name: userActivityEntryCount\n    type: BIGINT\n    comment: User Activity Count for the inputted filter parameters.\n  - name: sessionId\n    type: STRING\n    comment: System ID for tracking signons from the user signon used to make the request.\n  - name: target\n    type: STRUCT\n    comment: Instance which the action is executed on.\n    fields:\n      - name: id\n        type: STRING\n        comment: Reference id\n      - name: descriptor\n        type: STRING\n        comment: A description of the instance\n      - name: href\n        type: STRING\n        observables: [url]\n        comment: A link to the instance\n  - name: taskDisplayName\n    type: STRING\n    comment: Action executed in the transaction.\n\ntime:\n  coalesce:\n    - path: requestTime\n      time_formats: [\"#rfc3339\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Workday"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Workday Activity"
+    },
+    {
+      "key": "lw.connector",
+      "value": "workday_activity_logging"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "activity_logging"
+    }
+  ],
+  "version": 1
+}

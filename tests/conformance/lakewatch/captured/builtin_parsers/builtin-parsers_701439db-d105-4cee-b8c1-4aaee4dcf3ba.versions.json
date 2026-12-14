@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Akamai Web Application Firewall (WAF) security events from the SIEM integration API.",
+    "name": "builtin-parsers/701439db-d105-4cee-b8c1-4aaee4dcf3ba/versions/1",
+    "version": 1
+  }
+]

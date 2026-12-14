@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Sensor and Host information provided by Falcon Insight (Network Information: IP Address, LAN/Ethernet Interface, Gateway Address, MAC Address).",
+    "name": "builtin-parsers/715d83d8-0c85-4ffb-939c-59714dab5250/versions/1",
+    "version": 1
+  }
+]

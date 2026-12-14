@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Workato Genie conversation events describing agent runs, model calls, tool invocations, and user feedback.",
+    "name": "builtin-parsers/d7e2dd5a-a500-4dae-a552-41e77b79029a/versions/1",
+    "version": 1
+  }
+]

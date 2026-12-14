@@ -1,0 +1,52 @@
+{
+  "statement_id": "01f1f75c-9222-1a72-86b3-4dbdda5668a9",
+  "status": {
+    "state": "SUCCEEDED"
+  },
+  "manifest": {
+    "format": "JSON_ARRAY",
+    "schema": {
+      "column_count": 1,
+      "columns": [
+        {
+          "name": "databaseName",
+          "type_text": "STRING",
+          "type_name": "STRING",
+          "position": 0
+        }
+      ]
+    },
+    "total_chunk_count": 1,
+    "chunks": [
+      {
+        "chunk_index": 0,
+        "row_offset": 0,
+        "row_count": 5
+      }
+    ],
+    "total_row_count": 5,
+    "truncated": false
+  },
+  "result": {
+    "chunk_index": 0,
+    "row_offset": 0,
+    "row_count": 5,
+    "data_array": [
+      [
+        "__lakewatch"
+      ],
+      [
+        "datasources"
+      ],
+      [
+        "default"
+      ],
+      [
+        "detection"
+      ],
+      [
+        "information_schema"
+      ]
+    ]
+  }
+}

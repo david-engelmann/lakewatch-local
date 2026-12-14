@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/2ca83558-1425-460c-a4b0-8214e341c298",
+  "parser_id": "2ca83558-1425-460c-a4b0-8214e341c298",
+  "parser_name": "ciscoumbrella_dns",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Cisco Umbrella"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Cisco Umbrella DNS"
+    }
+  ]
+}

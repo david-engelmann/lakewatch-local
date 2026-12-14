@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Kubernetes audit logs provide a record of the individual users, administrators, or system components that have affected your cluster.",
+    "name": "builtin-parsers/28666e8a-c8bf-4c41-a7a7-f39fa2ee1791/versions/1",
+    "version": 1
+  }
+]

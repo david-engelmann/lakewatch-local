@@ -1,0 +1,17 @@
+{
+  "description": "Iru audit logs for device inventory, security posture, and management data. Relevant for monitoring device compliance, application status, and endpoint security events.",
+  "name": "builtin-parsers/8547da74-28ae-4ee8-8a2c-848830d018b3/versions/1",
+  "parser_name": "iru_audit",
+  "spec": "description: \"Iru audit logs for device inventory, security posture, and management data. Relevant for monitoring device compliance, application status, and endpoint security events.\"\nfields:\n  - name: id\n    type: STRING\n    required: true\n    comment: The Iru log event ID.\n  - name: action\n    type: STRING\n    required: true\n    comment: \"What was done, this is validated against a list of expected values - create, update, delete\"\n  - name: actor_id\n    type: STRING\n    required: true\n    observables: [actor_id]\n    comment: The id of the who or what did the event\n  - name: actor_type\n    type: STRING\n    required: true\n    comment: \"The type of actor who did the event, admin user, api token, etc. This is validated against a list of expected values\"\n  - name: new_state\n    type: VARIANT\n    comment: The data of the new state. This is what will be validated by the schemas\n  - name: received_at\n    type: TIMESTAMP\n    time_formats: [\"#rfc3339\"]\n    comment: The time the event was received\n  - name: target_component\n    type: STRING\n    comment: The sub-component section of target that was updated\n  - name: target_id\n    type: STRING\n    required: true\n    observables: [trace_id]\n    comment: The id of what was updated\n  - name: target_type\n    type: STRING\n    required: true\n    comment: \"The type of object that was updated - blueprint, library_item, device, user, etc\"\n  - name: event_category\n    type: STRING\n    comment: The category of the event\n  - name: tenant_id\n    type: STRING\n    observables: [trace_id]\n    comment: The id of the tenant that the event belongs to\n  - name: timeline_id\n    type: STRING\n    observables: [trace_id]\n    comment: The id of the timeline that the event belongs to\n  - name: metadata\n    type: VARIANT\n    comment: Context information about the event itself. Not validated. Could hold information specific to a certain security framework or standard.\ntime:\n  coalesce:\n    - path: occurred_at\n      time_formats: [\"#rfc3339\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Iru"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Iru Audit"
+    }
+  ],
+  "version": 1
+}

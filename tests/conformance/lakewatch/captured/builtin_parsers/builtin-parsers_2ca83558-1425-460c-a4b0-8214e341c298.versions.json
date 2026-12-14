@@ -1,0 +1,7 @@
+[
+  {
+    "description": "DNS requests evaluated by Cisco Umbrella, including identities, destinations, and security policy decisions.",
+    "name": "builtin-parsers/2ca83558-1425-460c-a4b0-8214e341c298/versions/1",
+    "version": 1
+  }
+]

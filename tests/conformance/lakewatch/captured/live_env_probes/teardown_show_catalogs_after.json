@@ -1,0 +1,49 @@
+{
+  "statement_id": "01f1f75d-2b57-1d7e-82e9-aab2f03e0b4c",
+  "status": {
+    "state": "SUCCEEDED"
+  },
+  "manifest": {
+    "format": "JSON_ARRAY",
+    "schema": {
+      "column_count": 1,
+      "columns": [
+        {
+          "name": "catalog",
+          "type_text": "STRING",
+          "type_name": "STRING",
+          "position": 0
+        }
+      ]
+    },
+    "total_chunk_count": 1,
+    "chunks": [
+      {
+        "chunk_index": 0,
+        "row_offset": 0,
+        "row_count": 4
+      }
+    ],
+    "total_row_count": 4,
+    "truncated": false
+  },
+  "result": {
+    "chunk_index": 0,
+    "row_offset": 0,
+    "row_count": 4,
+    "data_array": [
+      [
+        "icegauge_r2"
+      ],
+      [
+        "samples"
+      ],
+      [
+        "system"
+      ],
+      [
+        "workspace"
+      ]
+    ]
+  }
+}

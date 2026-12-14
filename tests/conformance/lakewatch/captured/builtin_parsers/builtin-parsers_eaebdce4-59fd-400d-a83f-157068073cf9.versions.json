@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Endpoint process, file, registry, and network telemetry from SentinelOne Deep Visibility.",
+    "name": "builtin-parsers/eaebdce4-59fd-400d-a83f-157068073cf9/versions/1",
+    "version": 1
+  }
+]

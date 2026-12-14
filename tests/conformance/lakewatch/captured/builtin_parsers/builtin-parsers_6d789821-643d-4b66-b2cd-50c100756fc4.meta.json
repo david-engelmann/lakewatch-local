@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/6d789821-643d-4b66-b2cd-50c100756fc4",
+  "parser_id": "6d789821-643d-4b66-b2cd-50c100756fc4",
+  "parser_name": "lacework_pod_summary",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Pod Summary"
+    }
+  ]
+}

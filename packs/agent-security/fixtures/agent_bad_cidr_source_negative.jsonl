@@ -1,0 +1,2 @@
+{"start_time":"2026-12-10T11:59:00Z","trace_id":"cidr-n1","span_id":"s-1","resource":{"principal_email":"dev@example.test"},"attributes":{"client_ip":"10.0.0.5","mcp_tool_name":"read_file","databricks_policy_evaluation_outcome":"ALLOW"}}
+{"start_time":"2026-12-10T11:59:10Z","trace_id":"cidr-n2","span_id":"s-2","resource":{"principal_email":"dev6@example.test"},"attributes":{"client_ip":"2001:db8:cafe::1","mcp_tool_name":"read_file","databricks_policy_evaluation_outcome":"ALLOW"}}

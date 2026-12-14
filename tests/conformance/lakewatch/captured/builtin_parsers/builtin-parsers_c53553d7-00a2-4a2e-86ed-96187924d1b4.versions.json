@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Netskope policy alerts, including the matched policy and file details, from the Data Export alerts endpoint.",
+    "name": "builtin-parsers/c53553d7-00a2-4a2e-86ed-96187924d1b4/versions/1",
+    "version": 1
+  }
+]

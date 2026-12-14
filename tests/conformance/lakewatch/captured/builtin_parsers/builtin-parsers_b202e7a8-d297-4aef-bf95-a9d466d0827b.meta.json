@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/b202e7a8-d297-4aef-bf95-a9d466d0827b",
+  "parser_id": "b202e7a8-d297-4aef-bf95-a9d466d0827b",
+  "parser_name": "gcp_audit_log",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Google Cloud"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Google Cloud Audit Logs"
+    }
+  ]
+}

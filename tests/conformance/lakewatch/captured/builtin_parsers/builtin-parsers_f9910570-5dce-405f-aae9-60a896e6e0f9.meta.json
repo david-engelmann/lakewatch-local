@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/f9910570-5dce-405f-aae9-60a896e6e0f9",
+  "parser_id": "f9910570-5dce-405f-aae9-60a896e6e0f9",
+  "parser_name": "netskope_alert_quarantine",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Netskope"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Netskope Alert Quarantine"
+    },
+    {
+      "key": "lw.connector",
+      "value": "netskope_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "alert_quarantine"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "description": "Netskope administrator audit events from the Data Export audit endpoint.",
+  "name": "builtin-parsers/164e2faa-2022-4b88-ad47-047a935f114e/versions/1",
+  "parser_name": "netskope_audit",
+  "spec": "description: \"Netskope administrator audit events from the Data Export audit endpoint.\"\nfields:\n  - name: _id\n    type: STRING\n    comment: \"Netskope identifier of the event.\"\n  - name: _insertion_epoch_timestamp\n    type: BIGINT\n  - name: audit_log_event\n    type: STRING\n  - name: changed_ds\n    type: STRING\n  - name: count\n    type: BIGINT\n  - name: details\n    type: STRING\n  - name: is_netskope_personnel\n    type: BOOLEAN\n  - name: organization_unit\n    type: STRING\n    comment: \"Organization unit of the user.\"\n  - name: report_id\n    type: STRING\n  - name: severity_level\n    type: BIGINT\n  - name: supporting_data\n    type: STRING\n  - name: timestamp\n    type: BIGINT\n    comment: \"Time of the event as Unix epoch seconds.\"\n  - name: type\n    type: STRING\n    comment: \"Netskope event type.\"\n  - name: ur_normalized\n    type: STRING\n    observables: [email]\n  - name: user\n    type: STRING\n    observables: [email]\n    comment: \"User associated with the event.\"\n\ntime:\n  coalesce:\n    - path: timestamp\n      time_formats: [\"#unix\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Netskope"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Netskope Audit"
+    },
+    {
+      "key": "lw.connector",
+      "value": "netskope_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit"
+    }
+  ],
+  "version": 1
+}

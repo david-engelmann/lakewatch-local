@@ -1,0 +1,17 @@
+{
+  "description": "Contains activity audit information",
+  "name": "builtin-parsers/7ec02dfc-e891-49e2-9486-b93a8223cbc4/versions/1",
+  "parser_name": "crowdstrike_activity_audit",
+  "spec": "# Adapted from Panther's Crowdstrike.ActivityAudit schema:\n# https://docs.panther.com/data-onboarding/supported-logs/crowdstrike/falcon-data-replicator#crowdstrike.activityaudit\ndescription: Contains activity audit information\nfields:\n  - name: AgentIdString\n    type: STRING\n  - name: cid\n    type: STRING\n    observables: [trace_id]\n  - name: ExternalApiType\n    type: STRING\n    required: true\n    validate:\n      contains_any: [ActivityAuditEvent]\n  - name: Nonce\n    type: BIGINT\n  - name: ServiceName\n    type: STRING\n  - name: UserId\n    type: STRING\n    observables: [email]\n  - name: UserIp\n    type: STRING\n    observables: [ip]\n  - name: CustomerIdString\n    type: STRING\n  - name: EventType\n    type: STRING\n    required: true\n    validate:\n      in: [Event_ExternalApiEvent]\n  - name: OperationName\n    type: STRING\n  - name: UTCTimestamp\n    type: TIMESTAMP\n    time_formats: [\"#unix\"]\n  - name: timestamp\n    type: TIMESTAMP\n    required: true\n    time_formats: [\"#rfc3339\"]\n  - name: AuditKeyValues\n    type: ARRAY\n    element:\n      type: STRUCT\n      fields:\n        - name: Key\n          type: STRING\n        - name: ValueString\n          type: STRING\n  - name: eid\n    type: BIGINT\n  - name: Success\n    type: BOOLEAN\n  - name: EventUUID\n    type: STRING\n  - name: fdr_event_type\n    type: STRING\n    path: ExternalApiType\n\ntime:\n  coalesce:\n    - path: timestamp\n      time_formats: [\"#rfc3339\"]\n    - path: UTCTimestamp\n      time_formats: [\"#unix\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "CrowdStrike"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "CrowdStrike Activity Audit"
+    }
+  ],
+  "version": 1
+}

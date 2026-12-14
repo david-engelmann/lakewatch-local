@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/47ad3fc6-69c8-4f4d-8d4e-dfd7cf567404",
+  "parser_id": "47ad3fc6-69c8-4f4d-8d4e-dfd7cf567404",
+  "parser_name": "windows_event_logs_xml",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Windows"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Windows Event Logs (XML)"
+    }
+  ]
+}

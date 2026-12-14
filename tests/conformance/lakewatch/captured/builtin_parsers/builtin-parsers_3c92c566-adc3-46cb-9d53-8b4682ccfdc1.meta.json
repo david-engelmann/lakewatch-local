@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/3c92c566-adc3-46cb-9d53-8b4682ccfdc1",
+  "parser_id": "3c92c566-adc3-46cb-9d53-8b4682ccfdc1",
+  "parser_name": "lacework_cmdline",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Command Line"
+    }
+  ]
+}

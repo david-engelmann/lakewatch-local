@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/fd1eae2f-eaab-4274-8707-6c185f27e65d",
+  "parser_id": "fd1eae2f-eaab-4274-8707-6c185f27e65d",
+  "parser_name": "microsoft365_audit_general",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Microsoft 365"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Microsoft 365 General Audit"
+    },
+    {
+      "key": "lw.connector",
+      "value": "m365_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_general"
+    }
+  ]
+}

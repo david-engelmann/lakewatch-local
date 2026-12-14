@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Administrative actions and configuration changes recorded by Zscaler Private Access.",
+    "name": "builtin-parsers/16362fde-90c0-48f1-8280-e44876e9227f/versions/1",
+    "version": 1
+  }
+]

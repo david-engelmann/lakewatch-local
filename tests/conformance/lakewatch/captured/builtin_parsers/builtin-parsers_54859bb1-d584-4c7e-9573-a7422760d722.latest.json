@@ -1,0 +1,25 @@
+{
+  "description": "OnePassword SignIn attempts",
+  "name": "builtin-parsers/54859bb1-d584-4c7e-9573-a7422760d722/versions/1",
+  "parser_name": "onepassword_sign_in_attempt",
+  "spec": "description: OnePassword SignIn attempts\nfields:\n  - name: uuid\n    type: STRING\n    comment: The uuid of the event.\n  - name: session_uuid\n    type: STRING\n    comment: The uuid of the session that created the event.\n  - name: timestamp\n    type: STRING\n    comment: The date and time of the event in rfc3339 standard format\n  - name: category\n    type: STRING\n    comment: The category of the sign-in attempt.\n  - name: type\n    type: STRING\n    comment: The type details of the sign-in attempt.\n  - name: country\n    type: STRING\n    comment: The country code of from where the event happened\n  - name: details\n    type: STRUCT\n    comment: Additional information about the sign-in attempt, such as any firewall rules that prevent a user from signing in.\n    fields:\n      - name: value\n        type: STRING\n        comment: The country, continent, or IP address of the sign-in attempt\n  - name: target_user\n    type: STRUCT\n    comment: The user object attempted sign-in\n    fields:\n      - name: uuid\n        type: STRING\n        observables: [actor_id]\n        comment: The uuid of the user that accessed the item or attempted to sign in to the account.\n      - name: name\n        type: STRING\n        comment: The name of the user, hydrated at the time the event was generated.\n      - name: email\n        type: STRING\n        observables: [email]\n        comment: The email address of the user, hydrated at the time the event was generated.\n      - name: user_type\n        type: STRING\n        comment: The type of the user account.\n      - name: user_account_uuid\n        type: STRING\n        comment: The account UUID associated with the user.\n  - name: client\n    type: STRUCT\n    comment: The client object used for sign-in attempt\n    fields:\n      - name: app_name\n        type: STRING\n        comment: The name of the 1Password app the item was accessed from.\n      - name: app_version\n        type: STRING\n        comment: The version number of the app.\n      - name: platform_name\n        type: STRING\n        comment: The name of the platform the item was accessed from.\n      - name: platform_version\n        type: STRING\n        comment: The version of the browser or computer where 1Password is installed, or the CPU of the machine where the 1Password command-line tool is installed.\n      - name: os_name\n        type: STRING\n        comment: The name of the operating system the item was accessed from.\n      - name: os_version\n        type: STRING\n        comment: The version of the operating system the item was accessed from.\n      - name: ip_address\n        type: STRING\n        observables: [ip]\n        comment: The IP address the item was accessed from.\n  - name: location\n    type: STRUCT\n    comment: The location of where the event happened\n    fields:\n      - name: country\n        type: STRING\n        comment: The country code of where the event happened\n      - name: region\n        type: STRING\n        comment: The region code of where the event happened\n      - name: city\n        type: STRING\n        comment: The city code of where the event happened\n      - name: longitude\n        type: DOUBLE\n        comment: The longitude of where the event happened\n      - name: latitude\n        type: DOUBLE\n        comment: The latitude of where the event happened\n  - name: account_uuid\n    type: STRING\n    observables: [actor_id]\n    comment: The 1Password account UUID.\n\ntime:\n  coalesce:\n    - path: timestamp\n      time_formats: [\"#rfc3339\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "1Password"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "1Password Sign-In Attempts"
+    },
+    {
+      "key": "lw.connector",
+      "value": "one_password_event_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "sign_in_attempts"
+    }
+  ],
+  "version": 1
+}

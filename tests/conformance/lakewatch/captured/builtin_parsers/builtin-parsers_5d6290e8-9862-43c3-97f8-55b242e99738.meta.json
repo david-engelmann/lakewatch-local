@@ -1,0 +1,16 @@
+{
+  "latest_version": 2,
+  "name": "builtin-parsers/5d6290e8-9862-43c3-97f8-55b242e99738",
+  "parser_id": "5d6290e8-9862-43c3-97f8-55b242e99738",
+  "parser_name": "sublime_message_event",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Sublime Security"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Sublime Message Event"
+    }
+  ]
+}

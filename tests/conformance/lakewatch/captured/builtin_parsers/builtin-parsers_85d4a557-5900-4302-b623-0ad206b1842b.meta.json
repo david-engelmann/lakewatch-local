@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/85d4a557-5900-4302-b623-0ad206b1842b",
+  "parser_id": "85d4a557-5900-4302-b623-0ad206b1842b",
+  "parser_name": "zendesk_audit",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Zendesk"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Zendesk Audit"
+    },
+    {
+      "key": "lw.connector",
+      "value": "zendesk"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_logs"
+    }
+  ]
+}

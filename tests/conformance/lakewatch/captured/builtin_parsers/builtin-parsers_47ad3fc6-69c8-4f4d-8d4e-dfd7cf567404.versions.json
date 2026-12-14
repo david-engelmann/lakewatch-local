@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Application, security, and system events recorded by Windows Event Log, in their native XML form.",
+    "name": "builtin-parsers/47ad3fc6-69c8-4f4d-8d4e-dfd7cf567404/versions/1",
+    "version": 1
+  }
+]

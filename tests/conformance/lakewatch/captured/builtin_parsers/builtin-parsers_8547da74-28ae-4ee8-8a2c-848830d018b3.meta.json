@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/8547da74-28ae-4ee8-8a2c-848830d018b3",
+  "parser_id": "8547da74-28ae-4ee8-8a2c-848830d018b3",
+  "parser_name": "iru_audit",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Iru"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Iru Audit"
+    }
+  ]
+}

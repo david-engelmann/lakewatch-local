@@ -1,0 +1,12 @@
+[
+  {
+    "description": "Detection and audit events streamed from the CrowdStrike Falcon Streaming API.",
+    "name": "builtin-parsers/1ca2aba2-7226-4596-a4c4-cd748d2feb03/versions/1",
+    "version": 1
+  },
+  {
+    "description": "Detection and audit events streamed from the CrowdStrike Falcon Streaming API.",
+    "name": "builtin-parsers/1ca2aba2-7226-4596-a4c4-cd748d2feb03/versions/2",
+    "version": 2
+  }
+]

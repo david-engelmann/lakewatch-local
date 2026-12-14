@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/83a2cd2f-1508-4e70-97a7-d8a876cc5860",
+  "parser_id": "83a2cd2f-1508-4e70-97a7-d8a876cc5860",
+  "parser_name": "netskope_alert_dlp",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Netskope"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Netskope Alert DLP"
+    },
+    {
+      "key": "lw.connector",
+      "value": "netskope_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "alert_dlp"
+    }
+  ]
+}

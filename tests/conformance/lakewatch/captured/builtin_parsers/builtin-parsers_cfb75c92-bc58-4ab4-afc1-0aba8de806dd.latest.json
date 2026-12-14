@@ -1,0 +1,25 @@
+{
+  "description": "The Audit Log records key events in Wiz, such as login, logout, and user update. The Audit Log is primarily used to investigate potentially suspicious activity or diagnose and troubleshoot errors.",
+  "name": "builtin-parsers/cfb75c92-bc58-4ab4-afc1-0aba8de806dd/versions/1",
+  "parser_name": "wiz_audit",
+  "spec": "description: The Audit Log records key events in Wiz, such as login, logout, and user update. The Audit Log is primarily used to investigate potentially suspicious activity or diagnose and troubleshoot errors.\nfields:\n  - name: timestamp\n    type: TIMESTAMP\n    time_formats: [\"#rfc3339\"]\n    comment: Timestamp of the event.\n  - name: id\n    type: STRING\n    comment: Unique identifier of the audit log entry.\n  - name: action\n    type: STRING\n    comment: The action performed.\n  - name: requestId\n    type: STRING\n    comment: Unique identifier of the request.\n  - name: status\n    type: STRING\n    comment: Status of the audit log event.\n  - name: actionParameters\n    type: STRING\n    comment: Parameters related to the action.\n  - name: userAgent\n    type: STRING\n    comment: User agent string.\n  - name: sourceIP\n    type: STRING\n    observables: [ip]\n    comment: Source IP address.\n  - name: serviceAccount\n    type: STRUCT\n    comment: Service account associated with the action.\n    fields:\n      - name: id\n        type: STRING\n        observables: [actor_id]\n        comment: ID of the service account.\n      - name: name\n        type: STRING\n        comment: Name of the service account.\n  - name: user\n    type: STRUCT\n    comment: User associated with the action, if applicable.\n    fields:\n      - name: id\n        type: STRING\n        observables: [actor_id]\n        comment: ID of the user.\n      - name: name\n        type: STRING\n        observables: [username]\n        comment: Name of the user.\n\ntime:\n  coalesce:\n    - path: timestamp\n      time_formats: [\"#rfc3339\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Wiz"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Wiz Audit"
+    },
+    {
+      "key": "lw.connector",
+      "value": "wiz_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_log_entries"
+    }
+  ],
+  "version": 1
+}

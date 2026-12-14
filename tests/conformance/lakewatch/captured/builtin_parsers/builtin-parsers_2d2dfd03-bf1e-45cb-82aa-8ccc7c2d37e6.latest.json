@@ -1,0 +1,17 @@
+{
+  "description": "Details about supported and configured cloud resources.",
+  "name": "builtin-parsers/2d2dfd03-bf1e-45cb-82aa-8ccc7c2d37e6/versions/1",
+  "parser_name": "lacework_cloud_configuration",
+  "spec": "description: Details about supported and configured cloud resources.\nfields:\n- name: END_TIME\n  type: TIMESTAMP\n  required: true\n  time_formats:\n  - EEE, d MMM yyyy HH:mm:ss xx\n  - yyyy-M-d HH:mm:ss.SSSSSS\n  - yyyy-M-d HH:mm:ss.SSSSSS xx\n  comment: The time and date when the hourly aggregation time period ends.\n- name: URN\n  type: STRING\n  observables:\n  - aws_arn\n  comment: URN of the resource.\n- name: SERVICE\n  type: STRING\n  comment: The service that the resource belongs to.\n- name: STATUS\n  type: VARIANT\n  comment: The status of the resource.\n- name: CLOUD_DETAILS\n  type: VARIANT\n  comment: Cloud details.\n- name: RESOURCE_TYPE\n  type: STRING\n  comment: The resource type.\n- name: RESOURCE_ID\n  type: STRING\n  comment: The ID of the resource.\n- name: RESOURCE_REGION\n  type: STRING\n  comment: The region that the resource belongs to.\n- name: RESOURCE_CONFIG\n  type: VARIANT\n  comment: The configuration of the resource.\n- name: RESOURCE_TAGS\n  type: VARIANT\n  comment: The tags associated with the resource.\n- name: CSP\n  type: STRING\n  comment: The cloud provider.\n- name: API_KEY\n  type: STRING\n  comment: The key describing the API used to fetch data for the resource.\ntime:\n  coalesce:\n  - path: START_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Cloud Configuration"
+    }
+  ],
+  "version": 1
+}

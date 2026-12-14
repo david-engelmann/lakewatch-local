@@ -1,0 +1,7 @@
+[
+  {
+    "description": "WAF Web ACL traffic information logs.",
+    "name": "builtin-parsers/1711bddd-5584-47a3-820e-8d32096f2e21/versions/1",
+    "version": 1
+  }
+]

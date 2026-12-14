@@ -1,0 +1,7 @@
+[
+  {
+    "description": "App Connector sessions, health, and connectivity status reported by Zscaler Private Access.",
+    "name": "builtin-parsers/ef0bd62c-6710-4445-9090-b277dded6e16/versions/1",
+    "version": 1
+  }
+]

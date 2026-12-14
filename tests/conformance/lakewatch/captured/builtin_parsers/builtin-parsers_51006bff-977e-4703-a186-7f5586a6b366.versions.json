@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Audit events recording user and administrative activity in GitLab.",
+    "name": "builtin-parsers/51006bff-977e-4703-a186-7f5586a6b366/versions/1",
+    "version": 1
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/cb2ffa16-0941-44a2-ab4c-d09aaa6f156f",
+  "parser_id": "cb2ffa16-0941-44a2-ab4c-d09aaa6f156f",
+  "parser_name": "sentinelone_activities",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "SentinelOne"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "SentinelOne Activities"
+    },
+    {
+      "key": "lw.connector",
+      "value": "sentinelone_activity_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "activities"
+    }
+  ]
+}

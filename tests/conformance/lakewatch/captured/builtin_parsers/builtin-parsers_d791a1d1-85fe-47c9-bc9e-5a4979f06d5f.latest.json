@@ -1,0 +1,17 @@
+{
+  "description": "Provides details around any vulnerabilities on hosts across your environment.",
+  "name": "builtin-parsers/d791a1d1-85fe-47c9-bc9e-5a4979f06d5f/versions/1",
+  "parser_name": "lacework_host_vuln_details",
+  "spec": "description: Provides details around any vulnerabilities on hosts across your environment.\nfields:\n- name: FIX_INFO\n  type: VARIANT\n- name: SEVERITY\n  type: STRING\n- name: STATUS\n  type: STRING\n- name: VULN_ID\n  type: STRING\n  observables:\n  - cve\n- name: CVE_PROPS\n  type: VARIANT\n- name: END_TIME\n  type: TIMESTAMP\n  time_formats:\n  - EEE, d MMM yyyy HH:mm:ss xx\n  - yyyy-M-d HH:mm:ss.SSSSSS\n  - yyyy-M-d HH:mm:ss.SSSSSS xx\n- name: EVAL_CTX\n  type: VARIANT\n  required: true\n- name: FEATURE_KEY\n  type: VARIANT\n  required: true\n- name: MACHINE_TAGS\n  type: VARIANT\n  required: true\n- name: MID\n  type: STRING\n  required: true\ntime:\n  coalesce:\n  - path: START_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Host Vulnerability Details"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,1 @@
+{"start_time":"2026-12-10T11:58:00Z","trace_id":"trunc-n1","span_id":"s-1","resource":{"principal_email":"dev@example.test"},"attributes":{"client_ip":"10.0.0.15","mcp_tool_name":"summarize","databricks_policy_evaluation_outcome":"ALLOW","databricks_trace_payload_truncated":false,"databricks_trace_payload_bytes":4096}}

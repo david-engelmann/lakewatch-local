@@ -1,0 +1,2890 @@
+[
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/701439db-d105-4cee-b8c1-4aaee4dcf3ba",
+    "parser_id": "701439db-d105-4cee-b8c1-4aaee4dcf3ba",
+    "parser_name": "akamai_waf",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Akamai"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Akamai WAF"
+      },
+      {
+        "key": "lw.connector",
+        "value": "akamai_waf"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "akamai_waf_events"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/28666e8a-c8bf-4c41-a7a7-f39fa2ee1791",
+    "parser_id": "28666e8a-c8bf-4c41-a7a7-f39fa2ee1791",
+    "parser_name": "amazon_eks_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AWS"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Amazon EKS Audit"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/9beaa6e8-fcee-46b9-a838-82b5009b5aeb",
+    "parser_id": "9beaa6e8-fcee-46b9-a838-82b5009b5aeb",
+    "parser_name": "anthropic_audit_log_activities",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Anthropic"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Anthropic Audit Log Activities"
+      },
+      {
+        "key": "lw.connector",
+        "value": "anthropic"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "audit_log_activities"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/cbd728ba-8f4e-427c-bb16-c74014391324",
+    "parser_id": "cbd728ba-8f4e-427c-bb16-c74014391324",
+    "parser_name": "anthropic_chats",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Anthropic"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Anthropic Chats"
+      },
+      {
+        "key": "lw.connector",
+        "value": "anthropic"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "chats"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/ef80da0a-a1c6-4d14-af56-26b4214ba570",
+    "parser_id": "ef80da0a-a1c6-4d14-af56-26b4214ba570",
+    "parser_name": "anthropic_messages",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Anthropic"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Anthropic Messages"
+      },
+      {
+        "key": "lw.connector",
+        "value": "anthropic"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "messages"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/442413f6-fe43-47ba-8131-181acdda59b6",
+    "parser_id": "442413f6-fe43-47ba-8131-181acdda59b6",
+    "parser_name": "appomni_alerts",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AppOmni"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "AppOmni Alerts"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/eb5bb543-f4f3-47bd-b8b8-1f0d359d7a24",
+    "parser_id": "eb5bb543-f4f3-47bd-b8b8-1f0d359d7a24",
+    "parser_name": "appomni_events",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AppOmni"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "AppOmni Events"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/0dc60f15-a08b-4100-8080-bb73d7e2c4e9",
+    "parser_id": "0dc60f15-a08b-4100-8080-bb73d7e2c4e9",
+    "parser_name": "atlassian_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Atlassian"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Atlassian Audit"
+      },
+      {
+        "key": "lw.connector",
+        "value": "atlassian_audit_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "audit_logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 2,
+    "name": "builtin-parsers/4ffa171c-bc1b-47d2-a518-2ee33704bd10",
+    "parser_id": "4ffa171c-bc1b-47d2-a518-2ee33704bd10",
+    "parser_name": "auth0_events",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Auth0"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Auth0 Events"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/a4fc1106-b4b9-448f-919e-4da1825e0696",
+    "parser_id": "a4fc1106-b4b9-448f-919e-4da1825e0696",
+    "parser_name": "aws_bedrock_model_invocation",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AWS"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "AWS Bedrock Model Invocation"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/9fd018c6-a47f-499e-af80-f12f3db6f4fa",
+    "parser_id": "9fd018c6-a47f-499e-af80-f12f3db6f4fa",
+    "parser_name": "aws_cloudtrail",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AWS"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "AWS CloudTrail"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/6833378d-68c1-449d-b63e-c24844a1beb5",
+    "parser_id": "6833378d-68c1-449d-b63e-c24844a1beb5",
+    "parser_name": "aws_cloudtrail_digest",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AWS"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "AWS CloudTrail Digest"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/44463e66-793e-4b25-a58e-b237a9b89381",
+    "parser_id": "44463e66-793e-4b25-a58e-b237a9b89381",
+    "parser_name": "aws_cloudtrail_insight",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AWS"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "AWS CloudTrail Insights"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/6e794174-24fd-4133-8f94-a2e876684ead",
+    "parser_id": "6e794174-24fd-4133-8f94-a2e876684ead",
+    "parser_name": "aws_cloudwatch_events",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AWS"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "AWS CloudWatch Events"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/66058157-5d91-49ee-a6bf-08b16db4acbd",
+    "parser_id": "66058157-5d91-49ee-a6bf-08b16db4acbd",
+    "parser_name": "aws_config",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AWS"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "AWS Config"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/e7a7af1f-f44b-4c36-adaf-29d2138b0968",
+    "parser_id": "e7a7af1f-f44b-4c36-adaf-29d2138b0968",
+    "parser_name": "aws_guardduty",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AWS"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "AWS GuardDuty"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/4762eabd-8cb7-4ab2-be08-801f00663225",
+    "parser_id": "4762eabd-8cb7-4ab2-be08-801f00663225",
+    "parser_name": "aws_s3_server_access",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AWS"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "AWS S3 Server Access"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/d741d8c3-2e26-4b6a-993e-785c8fe8bf3d",
+    "parser_id": "d741d8c3-2e26-4b6a-993e-785c8fe8bf3d",
+    "parser_name": "aws_security_finding_format",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AWS"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "AWS Security Finding Format"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/840237a6-6792-4e3e-924e-eac0e85aa2c0",
+    "parser_id": "840237a6-6792-4e3e-924e-eac0e85aa2c0",
+    "parser_name": "aws_transit_gateway_flow",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AWS"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "AWS Transit Gateway Flow"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/f6c60842-6359-48f9-aca2-496dda31d1bc",
+    "parser_id": "f6c60842-6359-48f9-aca2-496dda31d1bc",
+    "parser_name": "aws_vpc_dns",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AWS"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "AWS VPC DNS"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/2d257573-c649-44f4-adcf-937902b130a3",
+    "parser_id": "2d257573-c649-44f4-adcf-937902b130a3",
+    "parser_name": "aws_vpc_flow",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AWS"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "AWS VPC Flow"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/1711bddd-5584-47a3-820e-8d32096f2e21",
+    "parser_id": "1711bddd-5584-47a3-820e-8d32096f2e21",
+    "parser_name": "aws_waf_web_acl",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "AWS"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "AWS WAF Web ACL"
+      }
+    ]
+  },
+  {
+    "latest_version": 2,
+    "name": "builtin-parsers/3e739213-29c8-4127-85d8-719cc4e24f89",
+    "parser_id": "3e739213-29c8-4127-85d8-719cc4e24f89",
+    "parser_name": "azure_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Azure"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Microsoft Entra ID Audit"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/0dc28788-ebcc-4df4-bb8d-831c4245cd5b",
+    "parser_id": "0dc28788-ebcc-4df4-bb8d-831c4245cd5b",
+    "parser_name": "azure_graph_activity",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Azure"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Microsoft Graph Activity"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/5f92b295-f1dd-4a09-aac0-33e91f9189ec",
+    "parser_id": "5f92b295-f1dd-4a09-aac0-33e91f9189ec",
+    "parser_name": "azure_identity_protection",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Azure"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Microsoft Entra ID Protection"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/3eb14fbe-5fd7-421d-9592-6ca748cc84f6",
+    "parser_id": "3eb14fbe-5fd7-421d-9592-6ca748cc84f6",
+    "parser_name": "azure_monitor_activity",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Azure"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Azure Monitor Logs (Generic)"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/87cb5018-6895-4cc8-ab21-45abdeef074a",
+    "parser_id": "87cb5018-6895-4cc8-ab21-45abdeef074a",
+    "parser_name": "azure_provisioning",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Azure"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Microsoft Entra ID Provisioning"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/c6611503-b8fa-4159-92c6-63d7c67f348a",
+    "parser_id": "c6611503-b8fa-4159-92c6-63d7c67f348a",
+    "parser_name": "azure_signin",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Azure"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Microsoft Entra ID Sign-in"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/51036440-9e84-473c-96b9-ed7ff4987f2a",
+    "parser_id": "51036440-9e84-473c-96b9-ed7ff4987f2a",
+    "parser_name": "box_event_logs",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Box"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Box Audit Logs"
+      },
+      {
+        "key": "lw.connector",
+        "value": "box_audit_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "event_logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/1074a897-486e-477b-8403-b5a35eaca800",
+    "parser_id": "1074a897-486e-477b-8403-b5a35eaca800",
+    "parser_name": "carbonblack_alert_v2",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Carbon Black"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Carbon Black Alerts"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/19707f22-bf56-446d-af12-318dd87820df",
+    "parser_id": "19707f22-bf56-446d-af12-318dd87820df",
+    "parser_name": "carbonblack_endpoint_event",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Carbon Black"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Carbon Black Endpoint Event"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/2ca83558-1425-460c-a4b0-8214e341c298",
+    "parser_id": "2ca83558-1425-460c-a4b0-8214e341c298",
+    "parser_name": "ciscoumbrella_dns",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Cisco Umbrella"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Cisco Umbrella DNS"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/20980897-23f5-452c-a60b-2108fb9a31ac",
+    "parser_id": "20980897-23f5-452c-a60b-2108fb9a31ac",
+    "parser_name": "ciscoumbrella_proxy",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Cisco Umbrella"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Cisco Umbrella Proxy"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/2ed0182f-0168-4ce7-bf83-3a69b5194150",
+    "parser_id": "2ed0182f-0168-4ce7-bf83-3a69b5194150",
+    "parser_name": "cloudflare_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Cloudflare"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Cloudflare Audit"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/6811d629-a30b-4f1b-bf1c-215fd2f4a7bc",
+    "parser_id": "6811d629-a30b-4f1b-bf1c-215fd2f4a7bc",
+    "parser_name": "cloudflare_firewall",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Cloudflare"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Cloudflare Firewall"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/6f980bf8-bb0d-40ff-bbe0-939166f3adb2",
+    "parser_id": "6f980bf8-bb0d-40ff-bbe0-939166f3adb2",
+    "parser_name": "cloudflare_http_request",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Cloudflare"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Cloudflare HTTP Request"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/ba6f3d9b-02d2-46e4-bfc8-4fd3b2b7029c",
+    "parser_id": "ba6f3d9b-02d2-46e4-bfc8-4fd3b2b7029c",
+    "parser_name": "cloudflare_spectrum",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Cloudflare"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Cloudflare Spectrum"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/7ec02dfc-e891-49e2-9486-b93a8223cbc4",
+    "parser_id": "7ec02dfc-e891-49e2-9486-b93a8223cbc4",
+    "parser_name": "crowdstrike_activity_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "CrowdStrike"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "CrowdStrike Activity Audit"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/8953c28e-629b-4c7e-87d1-d82b1c6757c4",
+    "parser_id": "8953c28e-629b-4c7e-87d1-d82b1c6757c4",
+    "parser_name": "crowdstrike_aid_master",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "CrowdStrike"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "CrowdStrike AIDMaster"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/10c4ce7e-3293-46ca-a812-113929c9492e",
+    "parser_id": "10c4ce7e-3293-46ca-a812-113929c9492e",
+    "parser_name": "crowdstrike_app_info",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "CrowdStrike"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "CrowdStrike AppInfo"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/6d395c2e-a353-4b14-9c8e-abaaa16265ee",
+    "parser_id": "6d395c2e-a353-4b14-9c8e-abaaa16265ee",
+    "parser_name": "crowdstrike_detection_summary",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "CrowdStrike"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "CrowdStrike Detection Summary"
+      }
+    ]
+  },
+  {
+    "latest_version": 2,
+    "name": "builtin-parsers/1ca2aba2-7226-4596-a4c4-cd748d2feb03",
+    "parser_id": "1ca2aba2-7226-4596-a4c4-cd748d2feb03",
+    "parser_name": "crowdstrike_event_streams",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "CrowdStrike"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "CrowdStrike Event Streams"
+      },
+      {
+        "key": "lw.connector",
+        "value": "crowdstrike_event_stream"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "events"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/683791ba-de8e-4fac-b202-a02c5a11aa8d",
+    "parser_id": "683791ba-de8e-4fac-b202-a02c5a11aa8d",
+    "parser_name": "crowdstrike_fdr_event",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "CrowdStrike"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "CrowdStrike Falcon Data Replicator"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/715d83d8-0c85-4ffb-939c-59714dab5250",
+    "parser_id": "715d83d8-0c85-4ffb-939c-59714dab5250",
+    "parser_name": "crowdstrike_managed_assets",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "CrowdStrike"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "CrowdStrike ManagedAssets"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/756be73e-5e76-474a-a9c5-03cfd38bb619",
+    "parser_id": "756be73e-5e76-474a-a9c5-03cfd38bb619",
+    "parser_name": "crowdstrike_not_managed_assets",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "CrowdStrike"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "CrowdStrike NotManagedAssets"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/7e63ad9b-995f-4d23-b0e5-8be883ef07fe",
+    "parser_id": "7e63ad9b-995f-4d23-b0e5-8be883ef07fe",
+    "parser_name": "crowdstrike_user_info",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "CrowdStrike"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "CrowdStrike UserInfo"
+      }
+    ]
+  },
+  {
+    "latest_version": 2,
+    "name": "builtin-parsers/1296ae31-a862-4004-adc0-38bdd145f902",
+    "parser_id": "1296ae31-a862-4004-adc0-38bdd145f902",
+    "parser_name": "databricks_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Databricks"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Databricks Audit"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/41000ec0-441c-4f77-b266-ef94c1c9637d",
+    "parser_id": "41000ec0-441c-4f77-b266-ef94c1c9637d",
+    "parser_name": "duo_administrator",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Duo"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Duo Administrator"
+      },
+      {
+        "key": "lw.connector",
+        "value": "duo_security_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "administrator_logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/2f11c04d-a419-435a-bff2-6073fb3e6fe5",
+    "parser_id": "2f11c04d-a419-435a-bff2-6073fb3e6fe5",
+    "parser_name": "duo_authentication",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Duo"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Duo Authentication"
+      },
+      {
+        "key": "lw.connector",
+        "value": "duo_security_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "authentication_logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/a0610d59-2dd7-4522-9886-77582fb4bbee",
+    "parser_id": "a0610d59-2dd7-4522-9886-77582fb4bbee",
+    "parser_name": "duo_telephony",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Duo"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Duo Telephony"
+      },
+      {
+        "key": "lw.connector",
+        "value": "duo_security_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "telephony_logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/06aef9b0-d63a-4c82-adb2-8d5db4dbc906",
+    "parser_id": "06aef9b0-d63a-4c82-adb2-8d5db4dbc906",
+    "parser_name": "fluentd_syslog3164",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Fluentd"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Fluentd Syslog (RFC 3164)"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/29ed0f6c-3a62-436d-b0bb-2c408cd0bf0e",
+    "parser_id": "29ed0f6c-3a62-436d-b0bb-2c408cd0bf0e",
+    "parser_name": "gcp_access_transparency",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Google Cloud"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Google Cloud Access Transparency"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/b202e7a8-d297-4aef-bf95-a9d466d0827b",
+    "parser_id": "b202e7a8-d297-4aef-bf95-a9d466d0827b",
+    "parser_name": "gcp_audit_log",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Google Cloud"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Google Cloud Audit Logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/cebeb0a4-1b19-410a-8ce9-32a8c2389812",
+    "parser_id": "cebeb0a4-1b19-410a-8ce9-32a8c2389812",
+    "parser_name": "gcp_dns",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Google Cloud"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Google Cloud DNS"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/62620059-31e3-427a-870a-5f2fbb66c314",
+    "parser_id": "62620059-31e3-427a-870a-5f2fbb66c314",
+    "parser_name": "gcp_firewall",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Google Cloud"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Google Cloud Firewall"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/d2fda2c3-e16e-41a4-bf8e-87a968ee6ee6",
+    "parser_id": "d2fda2c3-e16e-41a4-bf8e-87a968ee6ee6",
+    "parser_name": "gcp_http_load_balancer",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Google Cloud"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Google Cloud HTTP Load Balancer"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/a9f8a76a-0d73-491a-8d87-06cbda81de55",
+    "parser_id": "a9f8a76a-0d73-491a-8d87-06cbda81de55",
+    "parser_name": "github_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "GitHub"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "GitHub Audit"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/2e95ed1d-9eeb-4e0f-a22e-8e3f303c34ee",
+    "parser_id": "2e95ed1d-9eeb-4e0f-a22e-8e3f303c34ee",
+    "parser_name": "github_audit_lfc",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "GitHub"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "GitHub Audit"
+      },
+      {
+        "key": "lw.connector",
+        "value": "github"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "audit_logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/6c402843-d92c-4508-b5b1-4c3e4c20bea9",
+    "parser_id": "6c402843-d92c-4508-b5b1-4c3e4c20bea9",
+    "parser_name": "github_webhook",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "GitHub"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "GitHub Webhook"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/51006bff-977e-4703-a186-7f5586a6b366",
+    "parser_id": "51006bff-977e-4703-a186-7f5586a6b366",
+    "parser_name": "gitlab_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "GitLab"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "GitLab Audit"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/5485c894-62da-4156-9f69-dfdf00dc69e5",
+    "parser_id": "5485c894-62da-4156-9f69-dfdf00dc69e5",
+    "parser_name": "google_workspace_reports",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Google Workspace"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Google Workspace Reports"
+      },
+      {
+        "key": "lw.connector",
+        "value": "google_workspace"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "activities"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/8547da74-28ae-4ee8-8a2c-848830d018b3",
+    "parser_id": "8547da74-28ae-4ee8-8a2c-848830d018b3",
+    "parser_name": "iru_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Iru"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Iru Audit"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/9df0e69f-afec-41d7-bf53-c1c25b581da7",
+    "parser_id": "9df0e69f-afec-41d7-bf53-c1c25b581da7",
+    "parser_name": "island_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Island"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Island Audit"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/c5718a74-9533-49f7-b54b-e0eb600abd57",
+    "parser_id": "c5718a74-9533-49f7-b54b-e0eb600abd57",
+    "parser_name": "island_browser_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Island"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Island Browser Audit"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/fee25ce5-c214-4799-97f6-7b49cadab79b",
+    "parser_id": "fee25ce5-c214-4799-97f6-7b49cadab79b",
+    "parser_name": "island_system_event",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Island"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Island System Event"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/d1e87db7-e60e-480c-8c24-335c8385a566",
+    "parser_id": "d1e87db7-e60e-480c-8c24-335c8385a566",
+    "parser_name": "lacework_agent_management",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Agent Management"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/90392dd9-31a6-4e68-ace0-e51be821e035",
+    "parser_id": "90392dd9-31a6-4e68-ace0-e51be821e035",
+    "parser_name": "lacework_all_files",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework All Files"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/a1a9b233-627e-4a8f-aa84-493ddc677c66",
+    "parser_id": "a1a9b233-627e-4a8f-aa84-493ddc677c66",
+    "parser_name": "lacework_cloud_compliance",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Cloud Compliance"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/2d2dfd03-bf1e-45cb-82aa-8ccc7c2d37e6",
+    "parser_id": "2d2dfd03-bf1e-45cb-82aa-8ccc7c2d37e6",
+    "parser_name": "lacework_cloud_configuration",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Cloud Configuration"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/3c92c566-adc3-46cb-9d53-8b4682ccfdc1",
+    "parser_id": "3c92c566-adc3-46cb-9d53-8b4682ccfdc1",
+    "parser_name": "lacework_cmdline",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Command Line"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/b6d1325d-450d-444d-a8ce-a3861793d6a8",
+    "parser_id": "b6d1325d-450d-444d-a8ce-a3861793d6a8",
+    "parser_name": "lacework_connections",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Connections"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/721ee0c6-939f-4f4e-b973-4190b340c9d4",
+    "parser_id": "721ee0c6-939f-4f4e-b973-4190b340c9d4",
+    "parser_name": "lacework_container_summary",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Container Summary"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/e1c7ce28-ffe0-4141-88f4-a334714de341",
+    "parser_id": "e1c7ce28-ffe0-4141-88f4-a334714de341",
+    "parser_name": "lacework_container_vuln_details",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Container Vulnerability Details"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/4d9e6a19-906a-43b5-b0c8-b3c7fb0db49e",
+    "parser_id": "4d9e6a19-906a-43b5-b0c8-b3c7fb0db49e",
+    "parser_name": "lacework_dns_query",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework DNS Query"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/d791a1d1-85fe-47c9-bc9e-5a4979f06d5f",
+    "parser_id": "d791a1d1-85fe-47c9-bc9e-5a4979f06d5f",
+    "parser_name": "lacework_host_vuln_details",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Host Vulnerability Details"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/85d59498-bd19-41c4-896e-b56ad9b5d71f",
+    "parser_id": "85d59498-bd19-41c4-896e-b56ad9b5d71f",
+    "parser_name": "lacework_image",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Image"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/f36f52a9-0ad2-4b6f-a8d2-ad285ceba853",
+    "parser_id": "f36f52a9-0ad2-4b6f-a8d2-ad285ceba853",
+    "parser_name": "lacework_interfaces",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Interfaces"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/c8006de9-80e8-4e31-8e4e-0c58decc5e27",
+    "parser_id": "c8006de9-80e8-4e31-8e4e-0c58decc5e27",
+    "parser_name": "lacework_internal_ipa",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Internal IP Addresses"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/0db14890-b0b8-4491-9f52-896231e88604",
+    "parser_id": "0db14890-b0b8-4491-9f52-896231e88604",
+    "parser_name": "lacework_machine_details",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Machine Details"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/91438e1a-75da-4377-b5b5-28e370fa1ca3",
+    "parser_id": "91438e1a-75da-4377-b5b5-28e370fa1ca3",
+    "parser_name": "lacework_machine_summary",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Machine Summary"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/27247142-b2cf-49ff-a28c-a0384461dfa9",
+    "parser_id": "27247142-b2cf-49ff-a28c-a0384461dfa9",
+    "parser_name": "lacework_package",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Package"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/6d789821-643d-4b66-b2cd-50c100756fc4",
+    "parser_id": "6d789821-643d-4b66-b2cd-50c100756fc4",
+    "parser_name": "lacework_pod_summary",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Pod Summary"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/ab6a434b-0b83-4950-812a-071276c14911",
+    "parser_id": "ab6a434b-0b83-4950-812a-071276c14911",
+    "parser_name": "lacework_process_summary",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework Process Summary"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/5028359f-380b-4487-8389-1b9f77b679d3",
+    "parser_id": "5028359f-380b-4487-8389-1b9f77b679d3",
+    "parser_name": "lacework_user_details",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework User Details"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/1e914f13-4271-45df-bcf5-bea72aa417bb",
+    "parser_id": "1e914f13-4271-45df-bcf5-bea72aa417bb",
+    "parser_name": "lacework_user_login",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Lacework"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Lacework User Login"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/9251930c-3ced-408c-a4db-d44dde8ca5ff",
+    "parser_id": "9251930c-3ced-408c-a4db-d44dde8ca5ff",
+    "parser_name": "microsoft365_audit_azure_active_directory",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Microsoft 365"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Microsoft 365 Entra ID Audit"
+      },
+      {
+        "key": "lw.connector",
+        "value": "m365_audit_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "audit_azure_active_directory"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/73b9d477-8493-44e3-8c5e-91338ffc3978",
+    "parser_id": "73b9d477-8493-44e3-8c5e-91338ffc3978",
+    "parser_name": "microsoft365_audit_exchange",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Microsoft 365"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Microsoft 365 Exchange Audit"
+      },
+      {
+        "key": "lw.connector",
+        "value": "m365_audit_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "audit_exchange"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/fd1eae2f-eaab-4274-8707-6c185f27e65d",
+    "parser_id": "fd1eae2f-eaab-4274-8707-6c185f27e65d",
+    "parser_name": "microsoft365_audit_general",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Microsoft 365"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Microsoft 365 General Audit"
+      },
+      {
+        "key": "lw.connector",
+        "value": "m365_audit_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "audit_general"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/07d93a26-0210-429f-9b3f-7c6d71435cbc",
+    "parser_id": "07d93a26-0210-429f-9b3f-7c6d71435cbc",
+    "parser_name": "microsoft365_audit_sharepoint",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Microsoft 365"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Microsoft 365 SharePoint Audit"
+      },
+      {
+        "key": "lw.connector",
+        "value": "m365_audit_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "audit_sharepoint"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/ebdff829-77f4-4bb2-8481-3e971956a209",
+    "parser_id": "ebdff829-77f4-4bb2-8481-3e971956a209",
+    "parser_name": "microsoft365_dlp_all",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Microsoft 365"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Microsoft 365 DLP"
+      },
+      {
+        "key": "lw.connector",
+        "value": "m365_audit_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "dlp_all"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/459df016-4336-4401-9195-7dd6e719e803",
+    "parser_id": "459df016-4336-4401-9195-7dd6e719e803",
+    "parser_name": "microsoft_graph_security_alert",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Microsoft 365"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Microsoft Graph Security Alerts"
+      },
+      {
+        "key": "lw.connector",
+        "value": "ms_graph_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "security_alerts"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/0517a896-c59e-49cd-bc35-c4d928f3ba0f",
+    "parser_id": "0517a896-c59e-49cd-bc35-c4d928f3ba0f",
+    "parser_name": "microsoftdefenderxdr_advanced_hunting",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Microsoft Defender XDR"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Microsoft Defender XDR Advanced Hunting"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/24fe690e-1b4b-4368-a537-9b1cb22741e3",
+    "parser_id": "24fe690e-1b4b-4368-a537-9b1cb22741e3",
+    "parser_name": "netskope_alert_compromisedcredential",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Alert Compromised Credential"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "alert_compromisedcredential"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/b0c70a03-3ac6-487b-af2c-19e9f7a30c98",
+    "parser_id": "b0c70a03-3ac6-487b-af2c-19e9f7a30c98",
+    "parser_name": "netskope_alert_content",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Alert Content"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "alert_content"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/909f4eef-42f8-4247-bbc4-fc1d8b12da46",
+    "parser_id": "909f4eef-42f8-4247-bbc4-fc1d8b12da46",
+    "parser_name": "netskope_alert_ctep",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Alert CTEP"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "alert_ctep"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/89b29326-2cf3-409d-8ae0-989a8a70c79e",
+    "parser_id": "89b29326-2cf3-409d-8ae0-989a8a70c79e",
+    "parser_name": "netskope_alert_device",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Alert Device"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "alert_device"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/83a2cd2f-1508-4e70-97a7-d8a876cc5860",
+    "parser_id": "83a2cd2f-1508-4e70-97a7-d8a876cc5860",
+    "parser_name": "netskope_alert_dlp",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Alert DLP"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "alert_dlp"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/73d8610b-6908-49b3-bb3b-7a83c535c908",
+    "parser_id": "73d8610b-6908-49b3-bb3b-7a83c535c908",
+    "parser_name": "netskope_alert_malsite",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Alert Malsite"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "alert_malsite"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/d3863c43-9a04-499d-a292-b9083a666e02",
+    "parser_id": "d3863c43-9a04-499d-a292-b9083a666e02",
+    "parser_name": "netskope_alert_malware",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Alert Malware"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "alert_malware"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/c53553d7-00a2-4a2e-86ed-96187924d1b4",
+    "parser_id": "c53553d7-00a2-4a2e-86ed-96187924d1b4",
+    "parser_name": "netskope_alert_policy",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Alert Policy"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "alert_policy"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/f9910570-5dce-405f-aae9-60a896e6e0f9",
+    "parser_id": "f9910570-5dce-405f-aae9-60a896e6e0f9",
+    "parser_name": "netskope_alert_quarantine",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Alert Quarantine"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "alert_quarantine"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/7dab100a-4710-4f7c-82f1-165d83b8c3e8",
+    "parser_id": "7dab100a-4710-4f7c-82f1-165d83b8c3e8",
+    "parser_name": "netskope_alert_remediation",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Alert Remediation"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "alert_remediation"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/d7785d84-cfae-4e54-9958-2e73e5caf94c",
+    "parser_id": "d7785d84-cfae-4e54-9958-2e73e5caf94c",
+    "parser_name": "netskope_alert_securityassessment",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Alert Security Assessment"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "alert_securityassessment"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/7b79e455-426f-43ee-8772-f83bdd2ffea0",
+    "parser_id": "7b79e455-426f-43ee-8772-f83bdd2ffea0",
+    "parser_name": "netskope_alert_uba",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Alert UBA"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "alert_uba"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/ac63f792-8a7a-4d95-9f7e-3da0cc40ef76",
+    "parser_id": "ac63f792-8a7a-4d95-9f7e-3da0cc40ef76",
+    "parser_name": "netskope_alert_watchlist",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Alert Watchlist"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "alert_watchlist"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/38949e98-51bc-4b23-8265-b6b133a87a23",
+    "parser_id": "38949e98-51bc-4b23-8265-b6b133a87a23",
+    "parser_name": "netskope_application",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Application"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "application"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/164e2faa-2022-4b88-ad47-047a935f114e",
+    "parser_id": "164e2faa-2022-4b88-ad47-047a935f114e",
+    "parser_name": "netskope_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Audit"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "audit"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/18625521-10e0-4413-b87a-c4ae613f185b",
+    "parser_id": "18625521-10e0-4413-b87a-c4ae613f185b",
+    "parser_name": "netskope_incident",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Incident"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "incident"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/fb3a4e93-1a1e-43c3-bcb4-eb77f5c7f953",
+    "parser_id": "fb3a4e93-1a1e-43c3-bcb4-eb77f5c7f953",
+    "parser_name": "netskope_infrastructure",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Infrastructure"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "infrastructure"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/a7f05be9-a61f-48db-a0f0-fbad52d9def7",
+    "parser_id": "a7f05be9-a61f-48db-a0f0-fbad52d9def7",
+    "parser_name": "netskope_network",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Network"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "network"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/acc2f689-f7cc-4184-9e16-2b907c837082",
+    "parser_id": "acc2f689-f7cc-4184-9e16-2b907c837082",
+    "parser_name": "netskope_page",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Netskope"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Netskope Page"
+      },
+      {
+        "key": "lw.connector",
+        "value": "netskope_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "page"
+      }
+    ]
+  },
+  {
+    "latest_version": 2,
+    "name": "builtin-parsers/118218d7-c972-43b8-9a31-49293d8cb58a",
+    "parser_id": "118218d7-c972-43b8-9a31-49293d8cb58a",
+    "parser_name": "notion_audit_logs",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Notion"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Notion Audit Logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/b666a5b4-b7dd-40bc-a63e-c69be883b1ae",
+    "parser_id": "b666a5b4-b7dd-40bc-a63e-c69be883b1ae",
+    "parser_name": "okta_system_log",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Okta"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Okta System Log"
+      },
+      {
+        "key": "lw.connector",
+        "value": "okta_system_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "system_logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/888ac709-01ce-4053-9d51-95db17463985",
+    "parser_id": "888ac709-01ce-4053-9d51-95db17463985",
+    "parser_name": "onepassword_audit_event",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "1Password"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "1Password Audit Events"
+      },
+      {
+        "key": "lw.connector",
+        "value": "one_password_event_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "audit_events"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/b5ffdadb-8d14-4570-9b3c-13623cf95a56",
+    "parser_id": "b5ffdadb-8d14-4570-9b3c-13623cf95a56",
+    "parser_name": "onepassword_item_usage",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "1Password"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "1Password Item Usage"
+      },
+      {
+        "key": "lw.connector",
+        "value": "one_password_event_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "item_usages"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/54859bb1-d584-4c7e-9573-a7422760d722",
+    "parser_id": "54859bb1-d584-4c7e-9573-a7422760d722",
+    "parser_name": "onepassword_sign_in_attempt",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "1Password"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "1Password Sign-In Attempts"
+      },
+      {
+        "key": "lw.connector",
+        "value": "one_password_event_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "sign_in_attempts"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/573fbc3e-c235-4627-8263-89a9ca32e069",
+    "parser_id": "573fbc3e-c235-4627-8263-89a9ca32e069",
+    "parser_name": "openai_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "OpenAI"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "OpenAI Audit"
+      },
+      {
+        "key": "lw.connector",
+        "value": "openai"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "audit_log_entries"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/de49ccae-7117-46c7-8a1f-8e189bf2b22c",
+    "parser_id": "de49ccae-7117-46c7-8a1f-8e189bf2b22c",
+    "parser_name": "osquery_differential",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "osquery"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "osquery Differential"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/66231edf-fce3-4377-bdaa-07ee8dcc63c2",
+    "parser_id": "66231edf-fce3-4377-bdaa-07ee8dcc63c2",
+    "parser_name": "osquery_snapshot",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "osquery"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "osquery Snapshot"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/fb93cc98-aa38-4479-864d-1941ddcb8e0c",
+    "parser_id": "fb93cc98-aa38-4479-864d-1941ddcb8e0c",
+    "parser_name": "osquery_status",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "osquery"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "osquery Status"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/cc560546-57e6-4d90-816b-3d58242087b5",
+    "parser_id": "cc560546-57e6-4d90-816b-3d58242087b5",
+    "parser_name": "pagerduty_audit_records",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "PagerDuty"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "PagerDuty Audit Records"
+      },
+      {
+        "key": "lw.connector",
+        "value": "pagerduty"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "audit_records"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/662384bc-0df3-48a3-ba4b-05525243eb03",
+    "parser_id": "662384bc-0df3-48a3-ba4b-05525243eb03",
+    "parser_name": "pagerduty_log_entries",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "PagerDuty"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "PagerDuty Log Entries"
+      },
+      {
+        "key": "lw.connector",
+        "value": "pagerduty"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "log_entries"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/21898997-fd59-43dc-a3ee-669415857d0d",
+    "parser_id": "21898997-fd59-43dc-a3ee-669415857d0d",
+    "parser_name": "pushsecurity_activity",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Push Security"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Push Security Activity"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/e9852c11-c729-47de-8ec5-cbac06c515d0",
+    "parser_id": "e9852c11-c729-47de-8ec5-cbac06c515d0",
+    "parser_name": "pushsecurity_controls",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Push Security"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Push Security Controls"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/c332e6fc-b0cb-4c34-acb7-3971677e4e88",
+    "parser_id": "c332e6fc-b0cb-4c34-acb7-3971677e4e88",
+    "parser_name": "pushsecurity_entities",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Push Security"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Push Security Entities"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/cb2ffa16-0941-44a2-ab4c-d09aaa6f156f",
+    "parser_id": "cb2ffa16-0941-44a2-ab4c-d09aaa6f156f",
+    "parser_name": "sentinelone_activities",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "SentinelOne"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "SentinelOne Activities"
+      },
+      {
+        "key": "lw.connector",
+        "value": "sentinelone_activity_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "activities"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/eaebdce4-59fd-400d-a83f-157068073cf9",
+    "parser_id": "eaebdce4-59fd-400d-a83f-157068073cf9",
+    "parser_name": "sentinelone_deep_visibility",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "SentinelOne"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "SentinelOne Deep Visibility"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/3195f509-99d9-4643-bd6d-5894d4f2a541",
+    "parser_id": "3195f509-99d9-4643-bd6d-5894d4f2a541",
+    "parser_name": "slack_access_logs",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Slack"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Slack Access Logs"
+      },
+      {
+        "key": "lw.connector",
+        "value": "slack_access_and_integration_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "access_logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/9e39d877-4ef5-4334-88fa-42460c9f9fa8",
+    "parser_id": "9e39d877-4ef5-4334-88fa-42460c9f9fa8",
+    "parser_name": "slack_audit_logs",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Slack"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Slack Audit Logs"
+      },
+      {
+        "key": "lw.connector",
+        "value": "slack_audit_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "audit_logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/a92cdec6-6f61-416a-8c31-4021479ad2bc",
+    "parser_id": "a92cdec6-6f61-416a-8c31-4021479ad2bc",
+    "parser_name": "slack_integration_logs",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Slack"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Slack Integration Logs"
+      },
+      {
+        "key": "lw.connector",
+        "value": "slack_access_and_integration_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "integration_logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/4dfb2c57-2fa2-4202-82f7-326fb879cbd0",
+    "parser_id": "4dfb2c57-2fa2-4202-82f7-326fb879cbd0",
+    "parser_name": "snyk_group_audit_logs",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Snyk"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Snyk Group Audit Logs"
+      },
+      {
+        "key": "lw.connector",
+        "value": "snyk_audit_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "group_audit_logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/765334f3-b694-447d-a489-e221a6aa0eaa",
+    "parser_id": "765334f3-b694-447d-a489-e221a6aa0eaa",
+    "parser_name": "snyk_org_audit_logs",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Snyk"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Snyk Organization Audit Logs"
+      },
+      {
+        "key": "lw.connector",
+        "value": "snyk_audit_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "org_audit_logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/97a777bd-fdff-436e-8c49-557199737d9b",
+    "parser_id": "97a777bd-fdff-436e-8c49-557199737d9b",
+    "parser_name": "sublime_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Sublime Security"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Sublime Audit"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/500b4440-1aa9-4001-8511-54258aa71703",
+    "parser_id": "500b4440-1aa9-4001-8511-54258aa71703",
+    "parser_name": "sublime_mdm",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Sublime Security"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Sublime Message Data Model"
+      }
+    ]
+  },
+  {
+    "latest_version": 2,
+    "name": "builtin-parsers/5d6290e8-9862-43c3-97f8-55b242e99738",
+    "parser_id": "5d6290e8-9862-43c3-97f8-55b242e99738",
+    "parser_name": "sublime_message_event",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Sublime Security"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Sublime Message Event"
+      }
+    ]
+  },
+  {
+    "latest_version": 2,
+    "name": "builtin-parsers/2623a425-930e-452c-822d-6f72b6ef25b0",
+    "parser_id": "2623a425-930e-452c-822d-6f72b6ef25b0",
+    "parser_name": "windows_event_logs",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Windows"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Windows Event Logs (Fluent Bit)"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/47ad3fc6-69c8-4f4d-8d4e-dfd7cf567404",
+    "parser_id": "47ad3fc6-69c8-4f4d-8d4e-dfd7cf567404",
+    "parser_name": "windows_event_logs_xml",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Windows"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Windows Event Logs (XML)"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/cfb75c92-bc58-4ab4-afc1-0aba8de806dd",
+    "parser_id": "cfb75c92-bc58-4ab4-afc1-0aba8de806dd",
+    "parser_name": "wiz_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Wiz"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Wiz Audit"
+      },
+      {
+        "key": "lw.connector",
+        "value": "wiz_audit_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "audit_log_entries"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/10cfaa79-ac28-4925-9afa-f81ab368d8f5",
+    "parser_id": "10cfaa79-ac28-4925-9afa-f81ab368d8f5",
+    "parser_name": "wiz_issues",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Wiz"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Wiz Issues"
+      },
+      {
+        "key": "lw.connector",
+        "value": "wiz_audit_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "issues"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/d000c3dd-2370-4f94-a24e-7c48a0c5c627",
+    "parser_id": "d000c3dd-2370-4f94-a24e-7c48a0c5c627",
+    "parser_name": "wiz_vulnerability_finding",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Wiz"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Wiz Vulnerability Findings"
+      },
+      {
+        "key": "lw.connector",
+        "value": "wiz_audit_logs"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "vulnerability_findings"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/f9aac140-af48-4e20-b91d-88cac7b55446",
+    "parser_id": "f9aac140-af48-4e20-b91d-88cac7b55446",
+    "parser_name": "workato_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Workato"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Workato Audit"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/d7e2dd5a-a500-4dae-a552-41e77b79029a",
+    "parser_id": "d7e2dd5a-a500-4dae-a552-41e77b79029a",
+    "parser_name": "workato_genie_conversation",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Workato"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Workato Genie Conversation"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/b5e63531-65f7-4ee0-abd0-425da822e522",
+    "parser_id": "b5e63531-65f7-4ee0-abd0-425da822e522",
+    "parser_name": "workato_job_logs",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Workato"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Workato Job Logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/b5968992-bc56-4d12-a880-fca2a234e5f8",
+    "parser_id": "b5968992-bc56-4d12-a880-fca2a234e5f8",
+    "parser_name": "workato_logging",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Workato"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Workato Logging"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/4e3e3e18-5eff-46e7-8b17-8baa04cc4273",
+    "parser_id": "4e3e3e18-5eff-46e7-8b17-8baa04cc4273",
+    "parser_name": "workday_activity",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Workday"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Workday Activity"
+      },
+      {
+        "key": "lw.connector",
+        "value": "workday_activity_logging"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "activity_logging"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/85d4a557-5900-4302-b623-0ad206b1842b",
+    "parser_id": "85d4a557-5900-4302-b623-0ad206b1842b",
+    "parser_name": "zendesk_audit",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Zendesk"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Zendesk Audit"
+      },
+      {
+        "key": "lw.connector",
+        "value": "zendesk"
+      },
+      {
+        "key": "lw.connector_source_table",
+        "value": "audit_logs"
+      }
+    ]
+  },
+  {
+    "latest_version": 2,
+    "name": "builtin-parsers/8582364d-55ac-49f4-96c5-f9688b94ca80",
+    "parser_id": "8582364d-55ac-49f4-96c5-f9688b94ca80",
+    "parser_name": "zscaler_zia_dns_log",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Zscaler"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Zscaler ZIA DNS Log"
+      }
+    ]
+  },
+  {
+    "latest_version": 2,
+    "name": "builtin-parsers/86373968-6852-4ca1-9446-366e2549652a",
+    "parser_id": "86373968-6852-4ca1-9446-366e2549652a",
+    "parser_name": "zscaler_zia_fw_log",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Zscaler"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Zscaler ZIA Firewall Log"
+      }
+    ]
+  },
+  {
+    "latest_version": 2,
+    "name": "builtin-parsers/a2e5cb7f-62af-46ef-bc2b-96520b2a6b84",
+    "parser_id": "a2e5cb7f-62af-46ef-bc2b-96520b2a6b84",
+    "parser_name": "zscaler_zia_web_log",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Zscaler"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Zscaler ZIA Web Log"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/ef0bd62c-6710-4445-9090-b277dded6e16",
+    "parser_id": "ef0bd62c-6710-4445-9090-b277dded6e16",
+    "parser_name": "zscaler_zpa_app_connector_status",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Zscaler"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Zscaler ZPA App Connector Status"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/16362fde-90c0-48f1-8280-e44876e9227f",
+    "parser_id": "16362fde-90c0-48f1-8280-e44876e9227f",
+    "parser_name": "zscaler_zpa_audit_log",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Zscaler"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Zscaler ZPA Audit Log"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/32a249f3-33b9-497c-899f-20c6975dcdb3",
+    "parser_id": "32a249f3-33b9-497c-899f-20c6975dcdb3",
+    "parser_name": "zscaler_zpa_user_activity",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Zscaler"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Zscaler ZPA User Activity"
+      }
+    ]
+  },
+  {
+    "latest_version": 1,
+    "name": "builtin-parsers/77a9065c-8edb-4400-ac70-0757885e9759",
+    "parser_id": "77a9065c-8edb-4400-ac70-0757885e9759",
+    "parser_name": "zscaler_zpa_user_status",
+    "tags": [
+      {
+        "key": "lw.vendor",
+        "value": "Zscaler"
+      },
+      {
+        "key": "lw.display_name",
+        "value": "Zscaler ZPA User Status"
+      }
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "description": "Anthropic Compliance API activity feed events.",
+  "name": "builtin-parsers/9beaa6e8-fcee-46b9-a838-82b5009b5aeb/versions/1",
+  "parser_name": "anthropic_audit_log_activities",
+  "spec": "description: \"Anthropic Compliance API activity feed events.\"\nfields:\n  - name: id\n    type: STRING\n    comment: \"Identifier of the activity.\"\n  - name: created_at\n    type: TIMESTAMP\n    time_formats: [\"#rfc3339\"]\n    comment: \"Time the activity was created.\"\n  - name: type\n    type: STRING\n    comment: \"Activity type.\"\n  - name: organization_id\n    type: STRING\n  - name: organization_uuid\n    type: STRING\n  - name: actor\n    type: VARIANT\n    comment: \"Actor of the activity.\"\n    fields:\n      - name: ip_address\n        type: STRING\n        observables: [ip]\n      - name: email_address\n        type: STRING\n        observables: [email]\n      - name: user_id\n        type: STRING\n        observables: [actor_id]\n  - name: claude_chat_id\n    type: STRING\n  - name: claude_project_id\n    type: STRING\n  - name: raw_event\n    type: VARIANT\n    comment: \"The full original activity record.\"\n\ntime:\n  coalesce:\n    - path: created_at\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Anthropic"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Anthropic Audit Log Activities"
+    },
+    {
+      "key": "lw.connector",
+      "value": "anthropic"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_log_activities"
+    }
+  ],
+  "version": 1
+}

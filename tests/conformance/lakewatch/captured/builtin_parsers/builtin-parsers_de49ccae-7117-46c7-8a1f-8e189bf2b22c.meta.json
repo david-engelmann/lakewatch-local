@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/de49ccae-7117-46c7-8a1f-8e189bf2b22c",
+  "parser_id": "de49ccae-7117-46c7-8a1f-8e189bf2b22c",
+  "parser_name": "osquery_differential",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "osquery"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "osquery Differential"
+    }
+  ]
+}

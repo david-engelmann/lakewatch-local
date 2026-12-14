@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/b666a5b4-b7dd-40bc-a63e-c69be883b1ae",
+  "parser_id": "b666a5b4-b7dd-40bc-a63e-c69be883b1ae",
+  "parser_name": "okta_system_log",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Okta"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Okta System Log"
+    },
+    {
+      "key": "lw.connector",
+      "value": "okta_system_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "system_logs"
+    }
+  ]
+}

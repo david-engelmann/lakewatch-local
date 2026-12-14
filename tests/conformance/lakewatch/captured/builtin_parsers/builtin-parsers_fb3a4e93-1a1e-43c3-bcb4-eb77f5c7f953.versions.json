@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Netskope infrastructure events from the Data Export endpoint.",
+    "name": "builtin-parsers/fb3a4e93-1a1e-43c3-bcb4-eb77f5c7f953/versions/1",
+    "version": 1
+  }
+]

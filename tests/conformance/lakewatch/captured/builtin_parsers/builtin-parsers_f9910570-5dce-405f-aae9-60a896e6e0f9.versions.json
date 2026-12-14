@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Netskope quarantine alerts from the Data Export alerts endpoint.",
+    "name": "builtin-parsers/f9910570-5dce-405f-aae9-60a896e6e0f9/versions/1",
+    "version": 1
+  }
+]

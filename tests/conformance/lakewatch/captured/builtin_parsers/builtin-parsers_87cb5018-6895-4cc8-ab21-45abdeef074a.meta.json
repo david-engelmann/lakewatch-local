@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/87cb5018-6895-4cc8-ab21-45abdeef074a",
+  "parser_id": "87cb5018-6895-4cc8-ab21-45abdeef074a",
+  "parser_name": "azure_provisioning",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Azure"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Microsoft Entra ID Provisioning"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Duo telephony log events read from the Admin API v2 telephony logs endpoint.",
+    "name": "builtin-parsers/a0610d59-2dd7-4522-9886-77582fb4bbee/versions/1",
+    "version": 1
+  }
+]

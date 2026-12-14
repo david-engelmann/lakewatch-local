@@ -1,0 +1,17 @@
+{
+  "description": "Tracks every time Lacework detects a file.",
+  "name": "builtin-parsers/90392dd9-31a6-4e68-ace0-e51be821e035/versions/1",
+  "parser_name": "lacework_all_files",
+  "spec": "description: Tracks every time Lacework detects a file.\nfields:\n- name: FILEDATA_HASH\n  type: STRING\n  required: true\n  observables:\n  - hash\n- name: FILE_PATH\n  type: STRING\n  required: true\n- name: MID\n  type: STRING\n  required: true\n- name: MTIME\n  type: TIMESTAMP\n  required: true\n  time_formats:\n  - EEE, d MMM yyyy HH:mm:ss xx\n  - yyyy-M-d HH:mm:ss.SSSSSS\n  - yyyy-M-d HH:mm:ss.SSSSSS xx\n- name: SIZE\n  type: BIGINT\n  required: true\ntime:\n  coalesce:\n  - path: CREATED_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework All Files"
+    }
+  ],
+  "version": 1
+}

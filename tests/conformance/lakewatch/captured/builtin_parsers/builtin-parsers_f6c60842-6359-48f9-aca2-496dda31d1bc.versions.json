@@ -1,0 +1,7 @@
+[
+  {
+    "description": "DNS query logs of the queries that VPC DNS resolvers forward to Route 53.",
+    "name": "builtin-parsers/f6c60842-6359-48f9-aca2-496dda31d1bc/versions/1",
+    "version": 1
+  }
+]

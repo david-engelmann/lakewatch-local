@@ -1,0 +1,30 @@
+{
+  "source": "offline-baseline",
+  "lookup_name": "bad_cidrs",
+  "cases": [
+    {
+      "input": "198.51.100.42",
+      "expected_threat_tag": "tor_exit_sim"
+    },
+    {
+      "input": "203.0.113.130",
+      "expected_threat_tag": "suspicious_proxy_sim"
+    },
+    {
+      "input": "2001:db8:bad::7",
+      "expected_threat_tag": "malicious_v6_sim"
+    },
+    {
+      "input": "198.51.100.0/24",
+      "expected_threat_tag": "tor_exit_sim"
+    },
+    {
+      "input": "10.0.0.5",
+      "expected_threat_tag": null
+    },
+    {
+      "input": "2001:db8:cafe::1",
+      "expected_threat_tag": null
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Model invocation requests, responses, and errors recorded by Amazon Bedrock.",
+    "name": "builtin-parsers/a4fc1106-b4b9-448f-919e-4da1825e0696/versions/1",
+    "version": 1
+  }
+]

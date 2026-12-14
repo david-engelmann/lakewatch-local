@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/0dc28788-ebcc-4df4-bb8d-831c4245cd5b",
+  "parser_id": "0dc28788-ebcc-4df4-bb8d-831c4245cd5b",
+  "parser_name": "azure_graph_activity",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Azure"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Microsoft Graph Activity"
+    }
+  ]
+}

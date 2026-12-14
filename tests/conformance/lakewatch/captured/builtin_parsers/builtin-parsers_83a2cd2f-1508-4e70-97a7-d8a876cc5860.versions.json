@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Netskope data loss prevention (DLP) alerts from the Data Export alerts endpoint.",
+    "name": "builtin-parsers/83a2cd2f-1508-4e70-97a7-d8a876cc5860/versions/1",
+    "version": 1
+  }
+]

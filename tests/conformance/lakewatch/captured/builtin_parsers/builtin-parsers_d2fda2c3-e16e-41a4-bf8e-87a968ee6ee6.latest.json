@@ -1,0 +1,17 @@
+{
+  "description": "HTTP and HTTPS requests handled by Google Cloud external load balancers.",
+  "name": "builtin-parsers/d2fda2c3-e16e-41a4-bf8e-87a968ee6ee6/versions/1",
+  "parser_name": "gcp_http_load_balancer",
+  "spec": "description: \"HTTP and HTTPS requests handled by Google Cloud external load balancers.\"\nfields:\n  - name: httpRequest\n    type: VARIANT\n    required: true\n    fields:\n      - name: referer\n        type: STRING\n        observables: [url]\n      - name: latency\n        type: STRING\n      - name: remoteIp\n        type: STRING\n        observables: [ip]\n      - name: requestMethod\n        type: STRING\n      - name: requestSize\n        type: BIGINT\n      - name: requestUrl\n        type: STRING\n        observables: [url]\n      - name: responseSize\n        type: BIGINT\n      - name: serverIp\n        type: STRING\n        observables: [ip]\n      - name: status\n        type: BIGINT\n      - name: userAgent\n        type: STRING\n  - name: insertId\n    type: STRING\n    required: true\n  - name: jsonPayload\n    type: VARIANT\n    required: true\n  - name: logName\n    type: STRING\n    required: true\n  - name: receiveTimestamp\n    type: TIMESTAMP\n    required: true\n    time_formats: [\"#rfc3339\"]\n  - name: resource\n    type: VARIANT\n    required: true\n    fields:\n      - name: labels\n        type: VARIANT\n        fields:\n          - name: backend_service_name\n            type: STRING\n          - name: forwarding_rule_name\n            type: STRING\n          - name: project_id\n            type: STRING\n          - name: target_proxy_name\n            type: STRING\n          - name: url_map_name\n            type: STRING\n          - name: zone\n            type: STRING\n      - name: type\n        type: STRING\n        required: true\n  - name: severity\n    type: STRING\n    required: true\n  - name: spanId\n    type: STRING\n  - name: trace\n    type: STRING\n    observables: [trace_id]\ntime:\n  coalesce:\n    - path: timestamp\n      time_formats: [\"#rfc3339\"]\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Google Cloud"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Google Cloud HTTP Load Balancer"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Access requests to Amazon S3 buckets, including requester, operation, resource, and response details.",
+    "name": "builtin-parsers/4762eabd-8cb7-4ab2-be08-801f00663225/versions/1",
+    "version": 1
+  }
+]

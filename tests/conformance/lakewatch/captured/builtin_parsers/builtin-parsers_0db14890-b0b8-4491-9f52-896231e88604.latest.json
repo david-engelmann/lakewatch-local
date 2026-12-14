@@ -1,0 +1,17 @@
+{
+  "description": "Aggregates historical data about any machines found in your environment.",
+  "name": "builtin-parsers/0db14890-b0b8-4491-9f52-896231e88604/versions/1",
+  "parser_name": "lacework_machine_details",
+  "spec": "description: Aggregates historical data about any machines found in your environment.\nfields:\n- name: AWS_INSTANCE_ID\n  type: STRING\n  observables:\n  - aws_instance_id\n- name: AWS_ZONE\n  type: STRING\n- name: TAGS\n  type: VARIANT\n- name: DOMAIN\n  type: STRING\n  required: true\n  observables:\n  - domain\n- name: HOSTNAME\n  type: STRING\n  required: true\n  observables:\n  - hostname\n- name: KERNEL\n  type: STRING\n  required: true\n- name: KERNEL_RELEASE\n  type: STRING\n  required: true\n- name: KERNEL_VERSION\n  type: STRING\n  required: true\n- name: MID\n  type: STRING\n  required: true\n- name: OS\n  type: STRING\n  required: true\n- name: OS_VERSION\n  type: STRING\n  required: true\ntime:\n  coalesce:\n  - path: CREATED_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Machine Details"
+    }
+  ],
+  "version": 1
+}

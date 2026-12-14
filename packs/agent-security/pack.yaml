@@ -1,0 +1,8 @@
+name: agent-security
+description: Open-source AI-Agent SIEM detection pack for Databricks Lakewatch (Unity Gateway, MCP, Coding-Agent CLIs)
+default_now: "2026-12-10T12:00:00Z"
+table: unified_traces
+parsers:
+  - parsers/unity_gateway_traces.yaml
+lookups:
+  bad_cidrs: lookups/known_bad_cidrs.csv

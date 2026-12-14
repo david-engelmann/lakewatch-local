@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/0dc60f15-a08b-4100-8080-bb73d7e2c4e9",
+  "parser_id": "0dc60f15-a08b-4100-8080-bb73d7e2c4e9",
+  "parser_name": "atlassian_audit",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Atlassian"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Atlassian Audit"
+    },
+    {
+      "key": "lw.connector",
+      "value": "atlassian_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_logs"
+    }
+  ]
+}

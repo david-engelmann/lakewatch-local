@@ -1,0 +1,17 @@
+{
+  "description": "Audit events recording user and administrative activity in GitLab.",
+  "name": "builtin-parsers/51006bff-977e-4703-a186-7f5586a6b366/versions/1",
+  "parser_name": "gitlab_audit",
+  "spec": "description: \"Audit events recording user and administrative activity in GitLab.\"\nfields:\n- name: severity\n  type: STRING\n  comment: The log level. Present only in audit log files.\n- name: author_id\n  type: BIGINT\n  required: true\n  comment: User id that made the change\n- name: entity_id\n  type: BIGINT\n  required: true\n  comment: Id of the entity that was modified\n- name: entity_type\n  type: STRING\n  required: true\n  comment: Type of the modified entity\n- name: change\n  type: STRING\n  comment: Type of change to the settings. Present only in audit log files.\n- name: from\n  type: STRING\n  comment: Old setting value. Present only in audit log files.\n- name: to\n  type: STRING\n  comment: New setting value. Present only in audit log files.\n- name: author_name\n  type: STRING\n  required: true\n  comment: Name of the user that made the change\n- name: target_id\n  type: BIGINT\n  comment: Target id of the modified setting\n- name: target_type\n  type: STRING\n  comment: Target type of the modified setting\n- name: target_details\n  type: STRING\n  comment: Details of the target of the modified setting\n- name: details\n  type: VARIANT\n  comment: JSON object containing additional metadata. Present only in audit event\n    streaming\n- name: entity_path\n  type: STRING\n  comment: Full path of the entity affected by the auditable event. Present only in\n    audit event streaming\n- name: event_type\n  type: STRING\n  comment: String representation of the type of audit event. Present only in audit\n    event streaming\n- name: id\n  type: STRING\n  comment: Unique identifier for the audit event. Present only in audit event streaming\n- name: ip_address\n  type: STRING\n  observables:\n  - ip\n  comment: IP address of the host used to trigger the event. Present only in audit\n    event streaming\ntime:\n  coalesce:\n  - path: time\n    time_formats:\n    - '#rfc3339'\n  - path: created_at\n    time_formats:\n    - '#rfc3339'\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "GitLab"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "GitLab Audit"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/888ac709-01ce-4053-9d51-95db17463985",
+  "parser_id": "888ac709-01ce-4053-9d51-95db17463985",
+  "parser_name": "onepassword_audit_event",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "1Password"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "1Password Audit Events"
+    },
+    {
+      "key": "lw.connector",
+      "value": "one_password_event_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "audit_events"
+    }
+  ]
+}

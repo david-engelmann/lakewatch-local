@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/4e3e3e18-5eff-46e7-8b17-8baa04cc4273",
+  "parser_id": "4e3e3e18-5eff-46e7-8b17-8baa04cc4273",
+  "parser_name": "workday_activity",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Workday"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Workday Activity"
+    },
+    {
+      "key": "lw.connector",
+      "value": "workday_activity_logging"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "activity_logging"
+    }
+  ]
+}

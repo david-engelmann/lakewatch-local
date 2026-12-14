@@ -1,0 +1,24 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/51036440-9e84-473c-96b9-ed7ff4987f2a",
+  "parser_id": "51036440-9e84-473c-96b9-ed7ff4987f2a",
+  "parser_name": "box_event_logs",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Box"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Box Audit Logs"
+    },
+    {
+      "key": "lw.connector",
+      "value": "box_audit_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "event_logs"
+    }
+  ]
+}

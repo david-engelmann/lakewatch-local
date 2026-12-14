@@ -1,0 +1,12 @@
+[
+  {
+    "description": "Authentication and authorization activity delivered by Auth0 log streams.",
+    "name": "builtin-parsers/4ffa171c-bc1b-47d2-a518-2ee33704bd10/versions/1",
+    "version": 1
+  },
+  {
+    "description": "Authentication and authorization activity delivered by Auth0 log streams.",
+    "name": "builtin-parsers/4ffa171c-bc1b-47d2-a518-2ee33704bd10/versions/2",
+    "version": 2
+  }
+]

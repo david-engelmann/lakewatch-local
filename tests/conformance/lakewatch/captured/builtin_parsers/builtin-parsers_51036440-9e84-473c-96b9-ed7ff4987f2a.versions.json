@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Enterprise Box audit events from the Box Events API (admin_logs_streaming).",
+    "name": "builtin-parsers/51036440-9e84-473c-96b9-ed7ff4987f2a/versions/1",
+    "version": 1
+  }
+]

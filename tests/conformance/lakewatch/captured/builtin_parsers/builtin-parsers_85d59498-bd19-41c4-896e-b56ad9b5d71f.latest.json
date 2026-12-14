@@ -1,0 +1,17 @@
+{
+  "description": "Provides details about any container images in your environment.",
+  "name": "builtin-parsers/85d59498-bd19-41c4-896e-b56ad9b5d71f/versions/1",
+  "parser_name": "lacework_image",
+  "spec": "description: Provides details about any container images in your environment.\nfields:\n- name: CONTAINER_TYPE\n  type: STRING\n  required: true\n- name: IMAGE_ID\n  type: STRING\n  required: true\n- name: MID\n  type: STRING\n  required: true\n- name: REPO\n  type: STRING\n  required: true\n- name: SIZE\n  type: BIGINT\n  required: true\n- name: TAG\n  type: STRING\n  required: true\ntime:\n  coalesce:\n  - path: CREATED_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Image"
+    }
+  ],
+  "version": 1
+}

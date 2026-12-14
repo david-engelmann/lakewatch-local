@@ -1,0 +1,7 @@
+[
+  {
+    "description": "GitHub webhook events describing repository activity and changes to issues, pull requests, and other resources.",
+    "name": "builtin-parsers/6c402843-d92c-4508-b5b1-4c3e4c20bea9/versions/1",
+    "version": 1
+  }
+]

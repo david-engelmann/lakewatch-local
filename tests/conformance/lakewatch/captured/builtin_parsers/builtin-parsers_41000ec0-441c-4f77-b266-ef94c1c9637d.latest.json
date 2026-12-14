@@ -1,0 +1,25 @@
+{
+  "description": "Duo administrator activity events read from the Admin API v2 activity logs endpoint.",
+  "name": "builtin-parsers/41000ec0-441c-4f77-b266-ef94c1c9637d/versions/1",
+  "parser_name": "duo_administrator",
+  "spec": "description: Duo administrator activity events read from the Admin API v2 activity logs endpoint.\nfields:\n  - name: activity_id\n    type: STRING\n    required: true\n    comment: Unique identifier of the administrator activity\n  - name: ts\n    type: TIMESTAMP\n    comment: Time the administrator activity occurred (UTC)\n  - name: akey\n    type: STRING\n    comment: Key Duo reports with the activity\n  - name: action\n    type: STRUCT\n    comment: Action that was taken\n    fields:\n      - name: name\n        type: STRING\n        comment: Name of the action\n      - name: details\n        type: STRING\n        comment: Details of the action\n  - name: actor\n    type: STRUCT\n    comment: Administrator or system component that took the action\n    fields:\n      - name: type\n        type: STRING\n        comment: Type of the actor\n      - name: key\n        type: STRING\n        comment: Duo key of the actor\n      - name: name\n        type: STRING\n        comment: Name of the actor\n      - name: details\n        type: STRING\n        comment: Details of the actor\n  - name: target\n    type: STRUCT\n    comment: Object the action applied to\n    fields:\n      - name: type\n        type: STRING\n        comment: Type of the target\n      - name: key\n        type: STRING\n        comment: Duo key of the target\n      - name: name\n        type: STRING\n        comment: Name of the target\n      - name: details\n        type: STRING\n        comment: Details of the target\n  - name: old_target\n    type: STRUCT\n    comment: State of the target before the action, when the action changed it\n    fields:\n      - name: type\n        type: STRING\n        comment: Type of the previous target\n      - name: key\n        type: STRING\n        comment: Duo key of the previous target\n      - name: name\n        type: STRING\n        comment: Name of the previous target\n      - name: details\n        type: STRING\n        comment: Details of the previous target\n  - name: outcome\n    type: STRUCT\n    comment: Outcome of the action\n    fields:\n      - name: result\n        type: STRING\n        comment: Result of the action\n  - name: access_device\n    type: STRUCT\n    comment: Device the administrator acted from, when available\n    fields:\n      - name: browser\n        type: STRING\n        comment: Browser name\n      - name: browser_version\n        type: STRING\n        comment: Browser version\n      - name: epkey\n        type: STRING\n        comment: Endpoint key\n      - name: ip\n        type: STRUCT\n        comment: Device IP information\n        fields:\n          - name: address\n            type: STRING\n            observables: [ip]\n            comment: IP address\n      - name: location\n        type: STRUCT\n        comment: Device location\n        fields:\n          - name: city\n            type: STRING\n            comment: City\n          - name: country\n            type: STRING\n            comment: Country\n          - name: state\n            type: STRING\n            comment: State\n      - name: os\n        type: STRING\n        comment: Operating system name\n      - name: os_version\n        type: STRING\n        comment: Operating system version\n  - name: application\n    type: STRUCT\n    comment: Application the activity relates to\n    fields:\n      - name: key\n        type: STRING\n        comment: Application integration key\n      - name: name\n        type: STRING\n        comment: Application name\n      - name: type\n        type: STRING\n        comment: Application type\n\ntime:\n  coalesce:\n    - path: ts\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Duo"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Duo Administrator"
+    },
+    {
+      "key": "lw.connector",
+      "value": "duo_security_logs"
+    },
+    {
+      "key": "lw.connector_source_table",
+      "value": "administrator_logs"
+    }
+  ],
+  "version": 1
+}

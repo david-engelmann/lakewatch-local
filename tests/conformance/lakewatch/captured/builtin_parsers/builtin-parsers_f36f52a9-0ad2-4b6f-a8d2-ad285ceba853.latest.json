@@ -1,0 +1,17 @@
+{
+  "description": "Monitors any discovered network interfaces across your environment.",
+  "name": "builtin-parsers/f36f52a9-0ad2-4b6f-a8d2-ad285ceba853/versions/1",
+  "parser_name": "lacework_interfaces",
+  "spec": "description: Monitors any discovered network interfaces across your environment.\nfields:\n- name: HW_ADDR\n  type: STRING\n  required: true\n- name: IP_ADDR\n  type: STRING\n  required: true\n  observables:\n  - ip\n- name: MID\n  type: STRING\n  required: true\n- name: NAME\n  type: STRING\n  required: true\ntime:\n  coalesce:\n  - path: CREATED_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Interfaces"
+    }
+  ],
+  "version": 1
+}

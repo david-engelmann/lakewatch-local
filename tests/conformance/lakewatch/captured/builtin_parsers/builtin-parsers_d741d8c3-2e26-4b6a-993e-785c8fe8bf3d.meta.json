@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/d741d8c3-2e26-4b6a-993e-785c8fe8bf3d",
+  "parser_id": "d741d8c3-2e26-4b6a-993e-785c8fe8bf3d",
+  "parser_name": "aws_security_finding_format",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "AWS"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "AWS Security Finding Format"
+    }
+  ]
+}

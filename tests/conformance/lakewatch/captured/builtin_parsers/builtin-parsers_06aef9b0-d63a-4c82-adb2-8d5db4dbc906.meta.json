@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/06aef9b0-d63a-4c82-adb2-8d5db4dbc906",
+  "parser_id": "06aef9b0-d63a-4c82-adb2-8d5db4dbc906",
+  "parser_name": "fluentd_syslog3164",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Fluentd"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Fluentd Syslog (RFC 3164)"
+    }
+  ]
+}

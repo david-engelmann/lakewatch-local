@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Requests matched by Cloudflare firewall rules and the actions taken.",
+    "name": "builtin-parsers/6811d629-a30b-4f1b-bf1c-215fd2f4a7bc/versions/1",
+    "version": 1
+  }
+]

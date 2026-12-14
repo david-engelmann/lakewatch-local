@@ -1,0 +1,17 @@
+{
+  "description": "Monitors any internal IP addresses across your environment.",
+  "name": "builtin-parsers/c8006de9-80e8-4e31-8e4e-0c58decc5e27/versions/1",
+  "parser_name": "lacework_internal_ipa",
+  "spec": "description: Monitors any internal IP addresses across your environment.\nfields:\n- name: END_TIME\n  type: TIMESTAMP\n  time_formats:\n  - EEE, d MMM yyyy HH:mm:ss xx\n  - yyyy-M-d HH:mm:ss.SSSSSS\n  - yyyy-M-d HH:mm:ss.SSSSSS xx\n- name: IP_ADDR\n  type: STRING\n  required: true\n  observables:\n  - ip\n- name: MID\n  type: STRING\n  required: true\ntime:\n  coalesce:\n  - path: START_TIME\n    time_formats:\n    - EEE, d MMM yyyy HH:mm:ss xx\n    - yyyy-M-d HH:mm:ss.SSSSSS\n    - yyyy-M-d HH:mm:ss.SSSSSS xx\n",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Lacework"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Lacework Internal IP Addresses"
+    }
+  ],
+  "version": 1
+}

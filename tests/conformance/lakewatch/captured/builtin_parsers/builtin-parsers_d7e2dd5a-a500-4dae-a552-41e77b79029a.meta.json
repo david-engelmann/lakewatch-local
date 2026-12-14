@@ -1,0 +1,16 @@
+{
+  "latest_version": 1,
+  "name": "builtin-parsers/d7e2dd5a-a500-4dae-a552-41e77b79029a",
+  "parser_id": "d7e2dd5a-a500-4dae-a552-41e77b79029a",
+  "parser_name": "workato_genie_conversation",
+  "tags": [
+    {
+      "key": "lw.vendor",
+      "value": "Workato"
+    },
+    {
+      "key": "lw.display_name",
+      "value": "Workato Genie Conversation"
+    }
+  ]
+}

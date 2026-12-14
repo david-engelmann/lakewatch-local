@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Risky-user state and user risk detection events from the Microsoft Entra ID Protection logs.",
+    "name": "builtin-parsers/5f92b295-f1dd-4a09-aac0-33e91f9189ec/versions/1",
+    "version": 1
+  }
+]

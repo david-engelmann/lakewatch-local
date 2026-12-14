@@ -1,0 +1,7 @@
+[
+  {
+    "description": "Attacks and security control events detected by Push Security.",
+    "name": "builtin-parsers/e9852c11-c729-47de-8ec5-cbac06c515d0/versions/1",
+    "version": 1
+  }
+]
