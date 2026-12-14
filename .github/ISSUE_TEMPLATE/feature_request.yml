@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a Databricks Lakewatch parity improvement, Sigma feature, or rule pack addition
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or parity gap
+      description: Describe the Lakewatch workflow, Pipe Syntax operator, or Sigma feature needed.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed UX / behavior
+      description: Example CLI flags, YAML schema, or expected output.
+    validations:
+      required: false

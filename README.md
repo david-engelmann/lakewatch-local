@@ -1,5 +1,11 @@
 # `lakewatch-local`
 
+[![CI](https://github.com/david-engelmann/lakewatch-local/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/lakewatch-local/actions/workflows/ci.yml)
+[![Crates.io](https://img.shields.io/crates/v/lw-cli.svg)](https://crates.io/crates/lw-cli)
+[![docs.rs](https://docs.rs/lw-engine/badge.svg)](https://docs.rs/lw-engine)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![MSRV 1.94+](https://img.shields.io/badge/MSRV-1.94%2B-orange.svg)](rust-toolchain.toml)
+
 `lakewatch-local` is an open-source, offline Rust and Apache DataFusion Detection-as-Code runtime for security and detection engineers building on Databricks Lakewatch. Author, validate, unit-test, Sigma-compile, and MITRE-map Lakewatch YAML parsers and SQL / Pipe Syntax (`|>`) detection rules locally or in CI in milliseconds with zero Spark clusters or Databricks workspaces.
 
 > Not affiliated with or endorsed by Databricks.
