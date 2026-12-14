@@ -30,7 +30,7 @@ tokio = { version = "1", features = ["full"] }
 chrono = { version = "0.4", features = ["serde"] }
 ipnet = "2"
 regex = "1"
-datafusion = "55.2"
+datafusion = "56.0"
 arrow = "59"
 parquet = "59"
 csv = "1"
