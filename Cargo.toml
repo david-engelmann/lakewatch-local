@@ -31,7 +31,7 @@ chrono = { version = "0.4", features = ["serde"] }
 ipnet = "2"
 regex = "1"
 datafusion = "55.2"
-arrow = "59"
+arrow = "60"
 parquet = "59"
 csv = "1"
 sha2 = "0.10"
