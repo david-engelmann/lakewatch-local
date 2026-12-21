@@ -1,11 +1,39 @@
 # Security Policy
 
+## Supported Versions
+
+| Version | Supported |
+| --- | --- |
+| `0.2.x` | :white_check_mark: |
+| `< 0.2.0` | :x: |
+
 ## Reporting a Vulnerability
 
 Please report security vulnerabilities (such as parser/decoder panics on untrusted input, SQL injection in query compilers, or accidental secret retention in fixture scrubbers) privately rather than opening a public issue:
 
-- Open a GitHub Security Advisory on the repository if enabled, or contact the repository maintainer directly with reproduction steps, affected crate/version, and minimal sanitized proof-of-concept input.
+- Submit a private report via [GitHub Private Vulnerability Reporting](https://github.com/david-engelmann/lakewatch-local/security/advisories/new) with reproduction steps, affected crate/version, and minimal sanitized proof-of-concept input.
 - Avoid including real Databricks tokens, workspace IDs, hostnames, or private email addresses in any report or reproduction payload.
+
+## Verifying Release Artifacts
+
+Every tagged GitHub Release (`v*`) publishes `SHA256SUMS.txt` and SLSA build provenance attestations (`actions/attest-build-provenance`):
+
+```bash
+# Verify SHA-256 checksums
+shasum -a 256 -c SHA256SUMS.txt
+
+# Verify SLSA build provenance attestation via GitHub CLI
+gh attestation verify lakewatch-local-v0.2.2-*.tar.gz --owner david-engelmann
+```
+
+## Continuous Security & Supply-Chain Controls
+
+- **Least-privilege GitHub Actions:** All workflows set top-level `permissions: {}` and grant minimal per-job permissions.
+- **Static analysis:** Weekly and PR/push **CodeQL** analysis for Rust (`.github/workflows/security.yml`).
+- **Supply-chain gates:** `cargo deny check`, `cargo deny --all-features check` (`deny.toml`), and `cargo audit` run in both CI and weekly security scans.
+- **Dependency hygiene:** **Dependabot alerts**, **Dependabot security updates**, and grouped weekly version PRs (`.github/dependabot.yml`) with MSRV `1.94.0` guards.
+- **Secret protection:** GitHub **Secret scanning** and **Push protection** are enabled on the repository alongside `scripts/scrub_conformance.py --check-leaks` in CI.
+- **Repository protection:** Active GitHub Rulesets guard `main` and `refs/tags/v*` against deletion, force pushes, and failing status checks.
 
 ## Conformance Scrubber & Secret-Safety Guarantees
 

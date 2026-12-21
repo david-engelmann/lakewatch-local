@@ -9,7 +9,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
 rust-version = "1.94.0"
 license = "MIT"
@@ -26,12 +26,12 @@ serde_json = { version = "1", features = ["preserve_order"] }
 serde-saphyr = "3.1"
 clap = { version = "4", features = ["derive"] }
 clap_complete = "4"
-pipesql-core = "0.1"
+pipesql-core = "0.2"
 tokio = { version = "1", features = ["full"] }
 chrono = { version = "0.4", features = ["serde"] }
 ipnet = "2"
 regex = "1"
-datafusion = "55.2"
+datafusion = "55.3"
 arrow = "59"
 parquet = "59"
 csv = "1"

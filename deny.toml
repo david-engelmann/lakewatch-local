@@ -8,14 +8,15 @@ no-default-features = false
 version = 2
 yanked = "warn"
 ignore = [
-    # Transitive dependencies pinned via Apache DataFusion 55.2 / Apache Arrow 59.3 / object_store 0.13.
-    { id = "RUSTSEC-2026-0543", reason = "chrono 0.4.x unmaintained notice; required by datafusion 55.2 and arrow 59.3" },
-    { id = "RUSTSEC-2026-0555", reason = "chrono-tz unmaintained notice; transitive dependency of datafusion 55.2" },
+    # Transitive dependencies pinned via Apache DataFusion 55.3 / Apache Arrow 59.3 / object_store 0.13.
+    { id = "RUSTSEC-2026-0543", reason = "chrono 0.4.x unmaintained notice; required by datafusion 55.3 and arrow 59.3" },
+    { id = "RUSTSEC-2026-0555", reason = "chrono-tz unmaintained notice; transitive dependency of datafusion 55.3" },
     { id = "RUSTSEC-2026-0542", reason = "humantime unmaintained notice; transitive dependency in DataFusion logging/object_store stack" },
 ]
 
 [licenses]
 version = 2
+unused-allowed-license = "allow"
 allow = [
     "MIT",
     "Apache-2.0",

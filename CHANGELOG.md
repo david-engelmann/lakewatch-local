@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-21
+
+### Security
+- **Least-privilege GitHub Actions permissions**: Set top-level `permissions: {}` across `ci.yml`, `release.yml`, and `security.yml` with minimal explicit per-job permissions.
+- **SLSA build provenance attestations**: Added `actions/attest-build-provenance@v2` to `release.yml` covering all release tarballs and `SHA256SUMS.txt` (`gh attestation verify`).
+- **Continuous CodeQL & supply-chain auditing**: Added `.github/workflows/security.yml` (weekly + push/PR **CodeQL for Rust**, `cargo deny check`, `cargo deny --all-features check`, and `cargo audit`) and added `cargo audit` directly into CI.
+- **Updated `SECURITY.md`**: Added Supported Versions table, direct link to GitHub Private Vulnerability Reporting, release artifact checksum & attestation verification instructions, and documented active ruleset protections.
+
+### Changed
+- Upgraded dependencies cleanly within MSRV `1.94.0` (`datafusion` `55.2.0 -> 55.3.0`, `tokio` `1.54.1 -> 1.55.0`, opt-in `pipesql-core` `0.1.0 -> 0.2.0`, plus compatible patch updates).
+- Set `unused-allowed-license = "allow"` in `deny.toml` so default-feature `cargo deny check` reports zero warnings for `ISC` (used under `--all-features` via `pipesql-core`).
+
 ## [0.2.1] - 2026-12-21
 
 ### Added

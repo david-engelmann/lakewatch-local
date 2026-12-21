@@ -25,10 +25,10 @@ name = "lakewatch-local"
 path = "src/main.rs"
 
 [dependencies]
-lw-parser = { version = "0.2.1", path = "../lw-parser" }
-lw-engine = { version = "0.2.1", path = "../lw-engine" }
-lw-sigma = { version = "0.2.1", path = "../lw-sigma" }
-lw-attack = { version = "0.2.1", path = "../lw-attack" }
+lw-parser = { version = "0.2.2", path = "../lw-parser" }
+lw-engine = { version = "0.2.2", path = "../lw-engine" }
+lw-sigma = { version = "0.2.2", path = "../lw-sigma" }
+lw-attack = { version = "0.2.2", path = "../lw-attack" }
 clap.workspace = true
 clap_complete.workspace = true
 tokio.workspace = true
