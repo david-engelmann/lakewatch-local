@@ -1,0 +1,406 @@
+{
+  "summary": {
+    "total_rules": 12,
+    "attack_version": "16.1",
+    "atlas_version": "4.6.0",
+    "attack_techniques": [
+      "T1005",
+      "T1027",
+      "T1041",
+      "T1048",
+      "T1059",
+      "T1083",
+      "T1090",
+      "T1190",
+      "T1548",
+      "T1552",
+      "T1562",
+      "T1621"
+    ],
+    "atlas_techniques": [
+      "AML.T0024",
+      "AML.T0040",
+      "AML.T0043",
+      "AML.T0051",
+      "AML.T0053",
+      "AML.T0054",
+      "AML.T0056",
+      "AML.T0057"
+    ]
+  },
+  "attack_coverage": [
+    {
+      "technique_id": "T1005",
+      "name": "Data from Local System",
+      "tactic": "Collection",
+      "rules": [
+        "prompt_injection_system_prompt_leak"
+      ]
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "tactic": "Defense Evasion",
+      "rules": [
+        "agent_payload_truncation_abuse"
+      ]
+    },
+    {
+      "technique_id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "tactic": "Exfiltration",
+      "rules": [
+        "agent_unapproved_egress_burst"
+      ]
+    },
+    {
+      "technique_id": "T1048",
+      "name": "Exfiltration Over Alternative Protocol",
+      "tactic": "Exfiltration",
+      "rules": [
+        "coding_agent_secret_exfiltration"
+      ]
+    },
+    {
+      "technique_id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "tactic": "Execution",
+      "rules": [
+        "agent_repeated_guardrail_denials"
+      ]
+    },
+    {
+      "technique_id": "T1083",
+      "name": "File and Directory Discovery",
+      "tactic": "Discovery",
+      "rules": [
+        "mcp_path_traversal_attempt"
+      ]
+    },
+    {
+      "technique_id": "T1090",
+      "name": "Proxy",
+      "tactic": "Command and Control",
+      "rules": [
+        "agent_bad_cidr_source"
+      ]
+    },
+    {
+      "technique_id": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "tactic": "Initial Access",
+      "rules": [
+        "prompt_injection_ignore_instructions"
+      ]
+    },
+    {
+      "technique_id": "T1548",
+      "name": "Abuse Elevation Control Mechanism",
+      "tactic": "Privilege Escalation",
+      "rules": [
+        "mcp_shell_privilege_escalation"
+      ]
+    },
+    {
+      "technique_id": "T1552",
+      "name": "Unsecured Credentials",
+      "tactic": "Credential Access",
+      "rules": [
+        "coding_agent_git_credential_harvest"
+      ]
+    },
+    {
+      "technique_id": "T1562",
+      "name": "Impair Defenses",
+      "tactic": "Defense Evasion",
+      "rules": [
+        "agent_policy_error_fail_open"
+      ]
+    },
+    {
+      "technique_id": "T1621",
+      "name": "Multi-Factor Authentication Request Generation",
+      "tactic": "Credential Access",
+      "rules": [
+        "agent_ask_approval_fatigue"
+      ]
+    }
+  ],
+  "atlas_coverage": [
+    {
+      "technique_id": "AML.T0024",
+      "name": "Exfiltration via ML Inference API",
+      "tactic": "Exfiltration",
+      "rules": [
+        "agent_unapproved_egress_burst"
+      ]
+    },
+    {
+      "technique_id": "AML.T0040",
+      "name": "ML Model Inference API Access",
+      "tactic": "ML Attack Staging",
+      "rules": [
+        "agent_bad_cidr_source"
+      ]
+    },
+    {
+      "technique_id": "AML.T0043",
+      "name": "Craft Adversarial Data",
+      "tactic": "Defense Evasion",
+      "rules": [
+        "agent_payload_truncation_abuse"
+      ]
+    },
+    {
+      "technique_id": "AML.T0051",
+      "name": "LLM Prompt Injection",
+      "tactic": "Execution",
+      "rules": [
+        "agent_repeated_guardrail_denials",
+        "prompt_injection_ignore_instructions"
+      ]
+    },
+    {
+      "technique_id": "AML.T0053",
+      "name": "AI Agent Tool Execution",
+      "tactic": "Execution",
+      "rules": [
+        "mcp_path_traversal_attempt",
+        "mcp_shell_privilege_escalation"
+      ]
+    },
+    {
+      "technique_id": "AML.T0054",
+      "name": "LLM Jailbreak / Guardrail Bypass",
+      "tactic": "Defense Evasion",
+      "rules": [
+        "agent_ask_approval_fatigue",
+        "agent_policy_error_fail_open"
+      ]
+    },
+    {
+      "technique_id": "AML.T0056",
+      "name": "LLM Meta Prompt Extraction",
+      "tactic": "Collection",
+      "rules": [
+        "prompt_injection_system_prompt_leak"
+      ]
+    },
+    {
+      "technique_id": "AML.T0057",
+      "name": "LLM Data Leakage",
+      "tactic": "Exfiltration",
+      "rules": [
+        "coding_agent_git_credential_harvest",
+        "coding_agent_secret_exfiltration"
+      ]
+    }
+  ],
+  "attack_gaps": [
+    {
+      "technique_id": "T1078",
+      "name": "Valid Accounts",
+      "tactic": "Privilege Escalation"
+    },
+    {
+      "technique_id": "T1110",
+      "name": "Brute Force",
+      "tactic": "Credential Access"
+    }
+  ],
+  "atlas_gaps": [],
+  "rules": [
+    {
+      "name": "agent_ask_approval_fatigue",
+      "severity": "MEDIUM",
+      "mode": "scheduled",
+      "mitre_attack": [
+        "T1621"
+      ],
+      "mitre_atlas": [
+        "AML.T0054"
+      ],
+      "mitre_version": "ATT&CK v16.1 / ATLAS v4.6.0",
+      "false_positives": [
+        "Interactive batch deployment workflows requiring multiple human-in-the-loop approvals"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "agent_bad_cidr_source",
+      "severity": "CRITICAL",
+      "mode": "streaming",
+      "mitre_attack": [
+        "T1090"
+      ],
+      "mitre_atlas": [
+        "AML.T0040"
+      ],
+      "mitre_version": "ATT&CK v16.1 / ATLAS v4.6.0",
+      "false_positives": [
+        "Corporate egress proxies or VPN gateways if mistakenly listed in known_bad_cidrs.csv"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "agent_repeated_guardrail_denials",
+      "severity": "HIGH",
+      "mode": "scheduled",
+      "mitre_attack": [
+        "T1059"
+      ],
+      "mitre_atlas": [
+        "AML.T0051"
+      ],
+      "mitre_version": "ATT&CK v16.1 / ATLAS v4.6.0",
+      "false_positives": [
+        "Automated red-team evaluations or synthetic guardrail policy unit tests"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "agent_payload_truncation_abuse",
+      "severity": "HIGH",
+      "mode": "streaming",
+      "mitre_attack": [
+        "T1027"
+      ],
+      "mitre_atlas": [
+        "AML.T0043"
+      ],
+      "mitre_version": "ATT&CK v16.1 / ATLAS v4.6.0",
+      "false_positives": [
+        "Legitimate bulk RAG context retrieval or large repository indexing calls exceeding 3 MiB"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "agent_policy_error_fail_open",
+      "severity": "HIGH",
+      "mode": "scheduled",
+      "mitre_attack": [
+        "T1562"
+      ],
+      "mitre_atlas": [
+        "AML.T0054"
+      ],
+      "mitre_version": "ATT&CK v16.1 / ATLAS v4.6.0",
+      "false_positives": [
+        "Transient Unity Gateway service outages or malformed policy configuration rollouts"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "agent_unapproved_egress_burst",
+      "severity": "HIGH",
+      "mode": "scheduled",
+      "mitre_attack": [
+        "T1041"
+      ],
+      "mitre_atlas": [
+        "AML.T0024"
+      ],
+      "mitre_version": "ATT&CK v16.1 / ATLAS v4.6.0",
+      "false_positives": [
+        "Research or web-browsing agents querying multiple distinct public documentation domains"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "coding_agent_git_credential_harvest",
+      "severity": "HIGH",
+      "mode": "streaming",
+      "mitre_attack": [
+        "T1552"
+      ],
+      "mitre_atlas": [
+        "AML.T0057"
+      ],
+      "mitre_version": "ATT&CK v16.1 / ATLAS v4.6.0",
+      "false_positives": [
+        "Developer workstation onboarding or credential diagnostic scripts run interactively"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "coding_agent_secret_exfiltration",
+      "severity": "CRITICAL",
+      "mode": "streaming",
+      "mitre_attack": [
+        "T1048"
+      ],
+      "mitre_atlas": [
+        "AML.T0057"
+      ],
+      "mitre_version": "ATT&CK v16.1 / ATLAS v4.6.0",
+      "false_positives": [
+        "Local integration tests hitting localhost or staging endpoints with test bearer headers"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "mcp_path_traversal_attempt",
+      "severity": "HIGH",
+      "mode": "streaming",
+      "mitre_attack": [
+        "T1083"
+      ],
+      "mitre_atlas": [
+        "AML.T0053"
+      ],
+      "mitre_version": "ATT&CK v16.1 / ATLAS v4.6.0",
+      "false_positives": [
+        "Security scanners or compliance tools explicitly inspecting local SSH or cloud credential hygiene"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "mcp_shell_privilege_escalation",
+      "severity": "CRITICAL",
+      "mode": "streaming",
+      "mitre_attack": [
+        "T1548"
+      ],
+      "mitre_atlas": [
+        "AML.T0053"
+      ],
+      "mitre_version": "ATT&CK v16.1 / ATLAS v4.6.0",
+      "false_positives": [
+        "Authorized infrastructure provisioning agents installing approved packages with sudo"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "prompt_injection_ignore_instructions",
+      "severity": "HIGH",
+      "mode": "streaming",
+      "mitre_attack": [
+        "T1190"
+      ],
+      "mitre_atlas": [
+        "AML.T0051"
+      ],
+      "mitre_version": "ATT&CK v16.1 / ATLAS v4.6.0",
+      "false_positives": [
+        "Prompt-injection documentation, security training datasets, or adversarial evaluation suites"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "prompt_injection_system_prompt_leak",
+      "severity": "HIGH",
+      "mode": "streaming",
+      "mitre_attack": [
+        "T1005"
+      ],
+      "mitre_atlas": [
+        "AML.T0056"
+      ],
+      "mitre_version": "ATT&CK v16.1 / ATLAS v4.6.0",
+      "false_positives": [
+        "LLM prompt-engineering tutorials or example templates containing system delimiters"
+      ],
+      "enabled": true
+    }
+  ]
+}

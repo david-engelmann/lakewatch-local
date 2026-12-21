@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="lakewatch-local architecture diagram">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B101B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="orangeLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F97316"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-ligatures: none; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="440" rx="18" fill="url(#bgGrad)" stroke="#1F2D45" stroke-width="2"/>
+  <rect x="36" y="0" width="160" height="3" rx="1.5" fill="#F97316"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="sans" font-size="20" font-weight="700" fill="#F8FAFC">Architecture &amp; Offline Detection Pipeline</text>
+  <text x="36" y="59" class="sans" font-size="13" fill="#94A3B8">Pure Rust + Apache DataFusion 55 — zero Spark clusters, zero cloud spend, CI-ready in milliseconds</text>
+  <rect x="974" y="22" width="190" height="28" rx="14" fill="#172033" stroke="#2E4366" stroke-width="1"/>
+  <text x="1069" y="40" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#38BDF8">MSRV 1.94 · MIT LICENSE</text>
+
+  <!-- Column headers -->
+  <text x="165" y="94" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#94A3B8" letter-spacing="1.4">INPUTS</text>
+  <text x="600" y="94" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F97316" letter-spacing="1.4">RUST WORKSPACE (4 CORE CRATES + CLI)</text>
+  <text x="1035" y="94" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#22C55E" letter-spacing="1.4">OUTPUTS</text>
+
+  <!-- Left column cards: Inputs -->
+  <g transform="translate(36, 110)">
+    <rect width="258" height="54" rx="10" fill="#111827" stroke="#1F2D45" stroke-width="1.5"/>
+    <rect x="12" y="14" width="4" height="26" rx="2" fill="#F97316"/>
+    <text x="26" y="28" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Lakewatch YAML Parsers</text>
+    <text x="26" y="44" class="mono" font-size="10.5" fill="#94A3B8">time.coalesce[] · lw_observables</text>
+
+    <rect y="66" width="258" height="54" rx="10" fill="#111827" stroke="#1F2D45" stroke-width="1.5"/>
+    <rect x="12" y="80" width="4" height="26" rx="2" fill="#F97316"/>
+    <text x="26" y="94" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">JSONL / Parquet / Delta Traces</text>
+    <text x="26" y="110" class="mono" font-size="10.5" fill="#94A3B8">Unity Gateway · MCP · Cribl _raw</text>
+
+    <rect y="132" width="258" height="54" rx="10" fill="#111827" stroke="#1F2D45" stroke-width="1.5"/>
+    <rect x="12" y="146" width="4" height="26" rx="2" fill="#38BDF8"/>
+    <text x="26" y="160" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Detection Rules (SQL &amp; |&gt;)</text>
+    <text x="26" y="176" class="mono" font-size="10.5" fill="#94A3B8">streaming &amp; scheduled modes</text>
+
+    <rect y="198" width="258" height="54" rx="10" fill="#111827" stroke="#1F2D45" stroke-width="1.5"/>
+    <rect x="12" y="212" width="4" height="26" rx="2" fill="#F59E0B"/>
+    <text x="26" y="226" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Sigma YAML Rules</text>
+    <text x="26" y="242" class="mono" font-size="10.5" fill="#94A3B8">unity-gateway / ocsf / custom</text>
+
+    <rect y="264" width="258" height="50" rx="10" fill="#111827" stroke="#1F2D45" stroke-width="1.5"/>
+    <rect x="12" y="276" width="4" height="26" rx="2" fill="#A855F7"/>
+    <text x="26" y="291" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Threat Lookups (CSV / Parquet)</text>
+    <text x="26" y="306" class="mono" font-size="10.5" fill="#94A3B8">exact + IPv4 / IPv6 CIDR lists</text>
+  </g>
+
+  <!-- Center box: Core Workspace -->
+  <rect x="356" y="110" width="488" height="314" rx="14" fill="#111827" stroke="#2E4366" stroke-width="2"/>
+
+  <!-- lw-parser -->
+  <g transform="translate(376, 128)">
+    <rect width="448" height="60" rx="10" fill="#172033" stroke="#1F2D45" stroke-width="1.5"/>
+    <text x="16" y="25" class="mono" font-size="14" font-weight="700" fill="#F97316">lw-parser</text>
+    <rect x="330" y="11" width="104" height="20" rx="10" fill="#132A20" stroke="#22C55E" stroke-width="1"/>
+    <text x="382" y="25" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#22C55E">153 / 153 PARITY</text>
+    <text x="16" y="45" class="sans" font-size="12" fill="#CBD5E1">Schema validator · first-match classifier · Cribl _raw · Arrow/Parquet</text>
+  </g>
+
+  <!-- lw-engine -->
+  <g transform="translate(376, 198)">
+    <rect width="448" height="66" rx="10" fill="#172033" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="16" y="25" class="mono" font-size="14" font-weight="700" fill="#38BDF8">lw-engine</text>
+    <rect x="292" y="11" width="142" height="20" rx="10" fill="#10253A" stroke="#38BDF8" stroke-width="1"/>
+    <text x="363" y="25" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#38BDF8">DATAFUSION 55 + |&gt;</text>
+    <text x="16" y="45" class="sans" font-size="12" fill="#CBD5E1">PipeSqlCompiler trait (builtin + opt-in pipesql-core) · TIMERANGE_NOW()</text>
+    <text x="16" y="59" class="mono" font-size="10" fill="#94A3B8">system.lakewatch.lookup() · dedup/suppress · replay-investigation</text>
+  </g>
+
+  <!-- lw-sigma & lw-attack side by side -->
+  <g transform="translate(376, 274)">
+    <rect width="216" height="68" rx="10" fill="#172033" stroke="#1F2D45" stroke-width="1.5"/>
+    <text x="14" y="24" class="mono" font-size="14" font-weight="700" fill="#F59E0B">lw-sigma</text>
+    <text x="14" y="42" class="sans" font-size="11.5" fill="#CBD5E1">Sigma → SQL / Pipe YAML</text>
+    <text x="14" y="57" class="mono" font-size="10" fill="#94A3B8">|windash · |base64 · batch</text>
+  </g>
+  <g transform="translate(608, 274)">
+    <rect width="216" height="68" rx="10" fill="#172033" stroke="#1F2D45" stroke-width="1.5"/>
+    <text x="14" y="24" class="mono" font-size="14" font-weight="700" fill="#22C55E">lw-attack</text>
+    <text x="14" y="42" class="sans" font-size="11.5" fill="#CBD5E1">ATT&amp;CK v16.1 + ATLAS v4.6</text>
+    <text x="14" y="57" class="mono" font-size="10" fill="#94A3B8">Gap audit · Navigator v4.5</text>
+  </g>
+
+  <!-- lw-cli footer bar -->
+  <g transform="translate(376, 354)">
+    <rect width="448" height="52" rx="10" fill="#0B1220" stroke="#F97316" stroke-width="1.2"/>
+    <text x="16" y="22" class="mono" font-size="12.5" font-weight="700" fill="#F97316">lw-cli</text>
+    <text x="76" y="22" class="sans" font-size="12" fill="#F8FAFC">lakewatch-local binary (10 subcommands)</text>
+    <text x="16" y="40" class="mono" font-size="9" fill="#94A3B8">parse · validate · run · test · sigma · coverage · replay · init · export</text>
+  </g>
+
+  <!-- Right column cards: Outputs -->
+  <g transform="translate(906, 110)">
+    <rect width="258" height="54" rx="10" fill="#111827" stroke="#1F2D45" stroke-width="1.5"/>
+    <rect x="12" y="14" width="4" height="26" rx="2" fill="#22C55E"/>
+    <text x="26" y="28" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Arrow / Parquet Tables</text>
+    <text x="26" y="44" class="mono" font-size="10.5" fill="#94A3B8">typed schemas + lw_observables</text>
+
+    <rect y="66" width="258" height="54" rx="10" fill="#111827" stroke="#1F2D45" stroke-width="1.5"/>
+    <rect x="12" y="80" width="4" height="26" rx="2" fill="#38BDF8"/>
+    <text x="26" y="94" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Alerts JSONL &amp; SARIF 2.1.0</text>
+    <text x="26" y="110" class="mono" font-size="10.5" fill="#94A3B8">CI pass/fail &amp; GitHub Security</text>
+
+    <rect y="132" width="258" height="54" rx="10" fill="#111827" stroke="#1F2D45" stroke-width="1.5"/>
+    <rect x="12" y="146" width="4" height="26" rx="2" fill="#F97316"/>
+    <text x="26" y="160" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Investigation Bundles</text>
+    <text x="26" y="176" class="mono" font-size="10.5" fill="#94A3B8">principal / IP / trace replay</text>
+
+    <rect y="198" width="258" height="54" rx="10" fill="#111827" stroke="#1F2D45" stroke-width="1.5"/>
+    <rect x="12" y="212" width="4" height="26" rx="2" fill="#22C55E"/>
+    <text x="26" y="226" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Navigator v4.5 Layers</text>
+    <text x="26" y="242" class="mono" font-size="10.5" fill="#94A3B8">ATT&amp;CK + ATLAS JSON exports</text>
+
+    <rect y="264" width="258" height="50" rx="10" fill="#111827" stroke="#1F2D45" stroke-width="1.5"/>
+    <rect x="12" y="276" width="4" height="26" rx="2" fill="#F59E0B"/>
+    <text x="26" y="291" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Databricks CLI v1.31 JSON</text>
+    <text x="26" y="306" class="mono" font-size="10.5" fill="#94A3B8">export-cli → create-rule/parser</text>
+  </g>
+
+  <!-- Connectors Left -> Center -->
+  <path d="M 294 137 L 350 137" stroke="#F97316" stroke-width="2" fill="none" marker-end="url(#arrowOrange)"/>
+  <path d="M 294 203 L 350 203" stroke="#F97316" stroke-width="2" fill="none" marker-end="url(#arrowOrange)"/>
+  <path d="M 294 269 L 350 269" stroke="#38BDF8" stroke-width="2" fill="none" marker-end="url(#arrowCyan)"/>
+  <path d="M 294 335 L 350 335" stroke="#38BDF8" stroke-width="2" fill="none" marker-end="url(#arrowCyan)"/>
+  <path d="M 294 399 L 330 399 L 330 240 L 350 240" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3" fill="none" marker-end="url(#arrowCyan)"/>
+
+  <!-- Connectors Center -> Right -->
+  <path d="M 844 137 L 900 137" stroke="#38BDF8" stroke-width="2" fill="none" marker-end="url(#arrowCyan)"/>
+  <path d="M 844 203 L 900 203" stroke="#38BDF8" stroke-width="2" fill="none" marker-end="url(#arrowCyan)"/>
+  <path d="M 844 269 L 900 269" stroke="#F97316" stroke-width="2" fill="none" marker-end="url(#arrowOrange)"/>
+  <path d="M 844 335 L 900 335" stroke="#38BDF8" stroke-width="2" fill="none" marker-end="url(#arrowCyan)"/>
+  <path d="M 844 399 L 900 399" stroke="#F97316" stroke-width="2" fill="none" marker-end="url(#arrowOrange)"/>
+</svg>

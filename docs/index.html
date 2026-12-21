@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>lakewatch-local — Millisecond Offline Detection-as-Code for Databricks Lakewatch</title>
+  <meta name="description" content="Interactive demo for lakewatch-local: author, validate, unit-test, Sigma-compile, and MITRE-map Databricks Lakewatch parsers and SQL / Pipe Syntax rules offline in milliseconds.">
+  <meta property="og:title" content="lakewatch-local — Offline Detection-as-Code">
+  <meta property="og:description" content="152k events/s parsing, 1.05ms DataFusion 55 SQL, 153/153 Lakewatch built-in parser parity, and 12 shipped AI-agent security rules.">
+  <meta property="og:image" content="assets/hero-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">|&gt;</span>
+        <span>lakewatch-local</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#demo">Demo</a>
+        <a href="#playground">Rule Playground</a>
+        <a href="#sigma">Sigma Compiler</a>
+        <a href="#mitre">MITRE Matrix</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#conformance">Parity</a>
+        <a class="nav-cta" href="https://github.com/david-engelmann/lakewatch-local" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container hero">
+      <div class="hero-pill">
+        <span class="hero-dot"></span>
+        <span id="version-pill">v0.2.2 · Rust + Apache DataFusion 55 · MSRV 1.94</span>
+      </div>
+      <h1>Offline Detection-as-Code<br><span class="gradient-text">for Databricks Lakewatch</span></h1>
+      <p class="hero-sub">
+        Validate YAML parsers, run SQL &amp; Pipe Syntax (<code>|&gt;</code>) rules, compile Sigma detections,
+        and audit MITRE ATT&amp;CK + ATLAS coverage in milliseconds — zero Spark clusters, zero cloud spend.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#playground">Try Rule Playground</a>
+        <a class="btn" href="#sigma">Sigma → Pipe Compiler</a>
+        <a class="btn" href="https://crates.io/crates/lw-cli" target="_blank" rel="noopener">crates.io</a>
+        <a class="btn" href="https://github.com/david-engelmann/lakewatch-local/releases" target="_blank" rel="noopener">Releases</a>
+      </div>
+
+      <div class="install-box">
+        <div class="install-tabs" role="tablist" aria-label="Install methods">
+          <button class="install-tab active" data-cmd="cargo binstall lw-cli">cargo-binstall</button>
+          <button class="install-tab" data-cmd="cargo install lw-cli --locked">crates.io</button>
+          <button class="install-tab" data-cmd="cargo install lw-cli --features pipesql --locked">--features pipesql</button>
+          <button class="install-tab" data-cmd="lakewatch-local test --pack packs/agent-security/ --now 2026-12-10T12:00:00Z">Run Pack Tests</button>
+        </div>
+        <div class="install-cmd-row">
+          <pre class="install-cmd"><span class="prompt">$ </span><code id="install-cmd-text">cargo binstall lw-cli</code></pre>
+          <button class="copy-btn" id="install-copy-btn">Copy</button>
+        </div>
+      </div>
+
+      <div class="metric-strip">
+        <div class="metric-card">
+          <div class="metric-val" style="color: var(--orange);" id="m-eps">152k ev/s</div>
+          <div class="metric-lbl">ParserPipeline Throughput</div>
+          <div class="metric-sub" id="m-eps-sub">10,000 JSONL → Parquet in 65.8ms</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" style="color: var(--cyan);" id="m-p50">1.05 ms</div>
+          <div class="metric-lbl">Streaming SQL p50</div>
+          <div class="metric-sub" id="m-p50-sub">DataFusion 55 · p99 8.99ms</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" style="color: var(--green);" id="m-parsers">153 / 153</div>
+          <div class="metric-lbl">Built-in Parser Parity</div>
+          <div class="metric-sub">Official Lakewatch corpus</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" style="color: var(--amber);">12 Rules · $0</div>
+          <div class="metric-lbl">AI-Agent Security Pack</div>
+          <div class="metric-sub">ATT&amp;CK v16.1 + ATLAS v4.6.0</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="demo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Terminal Showcase</div>
+            <h2>The entire Detection-as-Code loop in seconds</h2>
+            <p class="section-desc">Real, unedited output captured from <code>lakewatch-local v0.2.2</code> running offline against <code>packs/agent-security/</code>.</p>
+          </div>
+        </div>
+        <div class="demo-frame">
+          <img src="assets/demo.gif" alt="Animated terminal demo running lakewatch-local test, compile-sigma, and run --format sarif">
+        </div>
+        <div class="demo-steps">
+          <div class="demo-step">
+            <div class="demo-step-num">01 / TEST PACK</div>
+            <h3>Unit-test all 12 rules in CI</h3>
+            <p>Runs positive (must alert) and negative (must not alert) JSONL fixtures against embedded DataFusion 55 and checks every MITRE ID.</p>
+          </div>
+          <div class="demo-step">
+            <div class="demo-step-num">02 / COMPILE SIGMA</div>
+            <h3>Sigma YAML → Pipe Syntax</h3>
+            <p>Translates portable Sigma rules into Databricks Lakewatch <code>FROM ... |&gt; WHERE ... TIMERANGE_NOW()</code> with explicit unsupported-feature errors.</p>
+          </div>
+          <div class="demo-step">
+            <div class="demo-step-num">03 / EMIT SARIF 2.1.0</div>
+            <h3>Parse, detect &amp; correlate</h3>
+            <p>Classifies Unity Gateway traces into Parquet, enriches IPv4/IPv6 CIDRs locally, and outputs SARIF 2.1.0 for GitHub Security.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="playground">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Interactive Explorer</div>
+            <h2>Agent Security Rule Playground</h2>
+            <p class="section-desc">Inspect all 12 shipped rules from <code>packs/agent-security/</code>, switch between positive and negative trace fixtures, and replay real precomputed alerts, SARIF 2.1.0, and investigation bundles.</p>
+          </div>
+        </div>
+
+        <div class="playground">
+          <aside class="pg-sidebar">
+            <div class="pg-filters">
+              <div class="filter-row" id="sev-filters">
+                <button class="chip active" data-sev="ALL">ALL</button>
+                <button class="chip" data-sev="CRITICAL">CRITICAL</button>
+                <button class="chip" data-sev="HIGH">HIGH</button>
+                <button class="chip" data-sev="MEDIUM">MEDIUM</button>
+              </div>
+              <div class="filter-row" id="mode-filters">
+                <button class="chip active" data-mode="ALL">ALL MODES</button>
+                <button class="chip" data-mode="streaming">streaming</button>
+                <button class="chip" data-mode="scheduled">scheduled</button>
+              </div>
+            </div>
+            <div class="rule-list" id="rule-list" role="listbox" aria-label="Detection rules"></div>
+          </aside>
+
+          <div class="pg-main" id="pg-main">
+            <div class="pg-header">
+              <div>
+                <h3 class="pg-title" id="pg-title">Loading rules…</h3>
+                <p class="pg-desc" id="pg-desc"></p>
+              </div>
+              <div id="pg-badges" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+            </div>
+
+            <div class="pg-fp" id="pg-fp"></div>
+
+            <div class="code-panel">
+              <div class="code-bar">
+                <span id="pg-query-label">Databricks SQL / Pipe Syntax</span>
+                <button class="copy-btn" id="pg-copy-query">Copy Query</button>
+              </div>
+              <pre id="pg-query"></pre>
+            </div>
+
+            <div class="tester-controls">
+              <div class="seg-group" role="tablist" aria-label="Fixture input selector">
+                <button class="seg-btn active" data-fixture="positive">Positive Trace (Must Alert)</button>
+                <button class="seg-btn" data-fixture="negative">Negative Trace (Clean)</button>
+              </div>
+              <button class="btn btn-primary" id="run-rule-btn">▶ Run Rule Locally</button>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-bar">
+                <span id="pg-fixture-label">Input Fixture JSONL</span>
+                <span id="pg-fixture-count"></span>
+              </div>
+              <pre id="pg-fixture"></pre>
+            </div>
+
+            <div class="run-status" id="run-status">Select a fixture and click <strong>Run Rule Locally</strong> to inspect the real emitted output.</div>
+
+            <div class="code-panel">
+              <div class="code-bar">
+                <div class="seg-group" role="tablist" aria-label="Output format">
+                  <button class="seg-btn active" data-out="alerts">Alert JSON</button>
+                  <button class="seg-btn" data-out="sarif">SARIF 2.1.0</button>
+                  <button class="seg-btn" data-out="investigation">Investigation Bundle</button>
+                </div>
+                <span id="pg-out-meta">Real v0.2.2 output</span>
+              </div>
+              <pre id="pg-output"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sigma">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Sigma Compiler</div>
+            <h2>Sigma YAML → Lakewatch Pipe Syntax</h2>
+            <p class="section-desc">Real output from <code>lakewatch-local compile-sigma --profile unity-gateway</code> across all three compilation targets.</p>
+          </div>
+          <div class="seg-group" id="sigma-mode-tabs">
+            <button class="seg-btn active" data-sigma="scheduled-pipe">scheduled-pipe</button>
+            <button class="seg-btn" data-sigma="scheduled-sql">scheduled-sql</button>
+            <button class="seg-btn" data-sigma="streaming">streaming</button>
+          </div>
+        </div>
+        <div class="split-grid">
+          <div class="code-panel">
+            <div class="code-bar">
+              <span>Input · packs/agent-security/examples/sigma_agent_exfil.yaml</span>
+              <button class="copy-btn" id="sigma-copy-in">Copy</button>
+            </div>
+            <pre id="sigma-input"></pre>
+          </div>
+          <div class="code-panel">
+            <div class="code-bar">
+              <span id="sigma-out-label">Output · --mode scheduled-pipe</span>
+              <button class="copy-btn" id="sigma-copy-out">Copy</button>
+            </div>
+            <pre id="sigma-output"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mitre">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Threat Coverage</div>
+            <h2>MITRE ATT&amp;CK v16.1 &amp; ATLAS v4.6.0 Explorer</h2>
+            <p class="section-desc">Click any covered technique to inspect the rules protecting it, or download real Navigator v4.5 layers directly.</p>
+          </div>
+          <div class="mitre-controls">
+            <a class="btn" href="data/attack-navigator.json" download>↓ ATT&amp;CK Navigator JSON</a>
+            <a class="btn" href="data/atlas-navigator.json" download>↓ ATLAS Navigator JSON</a>
+          </div>
+        </div>
+
+        <div class="asset-card">
+          <img src="assets/mitre-heatmap.svg" alt="MITRE ATT&CK v16.1 and ATLAS v4.6.0 coverage heatmap">
+        </div>
+
+        <div class="mitre-controls" style="margin-bottom:14px;">
+          <div class="seg-group" id="mitre-fw-tabs">
+            <button class="seg-btn active" data-fw="attack">ATT&amp;CK Enterprise (12)</button>
+            <button class="seg-btn" data-fw="atlas">ATLAS AI / Agent (8)</button>
+          </div>
+        </div>
+
+        <div class="mitre-grid" id="mitre-grid"></div>
+        <div class="mitre-detail" id="mitre-detail" hidden></div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">System Design</div>
+            <h2>Architecture &amp; Benchmarks</h2>
+            <p class="section-desc">Modular five-crate Rust workspace with swappable <code>PipeSqlCompiler</code> backends and sub-2ms local query execution.</p>
+          </div>
+        </div>
+        <div class="asset-card">
+          <img src="assets/architecture.svg" alt="lakewatch-local modular Rust architecture">
+        </div>
+        <div class="asset-card">
+          <img src="assets/benchmarks.svg" alt="lakewatch-local offline release benchmark dashboard">
+        </div>
+      </div>
+    </section>
+
+    <section id="conformance">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Measured Parity</div>
+            <h2>Live Databricks Lakewatch Conformance</h2>
+            <p class="section-desc">Tested against Databricks CLI <code>v1.31.0</code> and a <code>2X-Small</code> Serverless SQL warehouse. Full matrix in <a href="https://github.com/david-engelmann/lakewatch-local/blob/main/COMPATIBILITY.md" target="_blank" rel="noopener">COMPATIBILITY.md</a>.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Surface</th>
+                <th>Status</th>
+                <th>Measured Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="conformance-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>lakewatch-local</strong> · Open-source MIT License · Built by David Engelmann
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/david-engelmann/lakewatch-local">GitHub</a>
+          <a href="https://crates.io/crates/lw-cli">crates.io</a>
+          <a href="https://docs.rs/lw-engine">docs.rs</a>
+          <a href="https://github.com/david-engelmann/lakewatch-local/blob/main/SECURITY.md">SECURITY.md</a>
+          <a href="https://github.com/david-engelmann/lakewatch-local/blob/main/CHANGELOG.md">CHANGELOG.md</a>
+          <a href="https://github.com/david-engelmann/lakewatch-local/blob/main/COMPATIBILITY.md">COMPATIBILITY.md</a>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong>Disclaimer:</strong> Not affiliated with or endorsed by Databricks. Databricks product names ("Databricks", "Lakewatch", "Unity Catalog", "Unity Gateway", "Delta") are used solely to describe format and query compatibility.
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

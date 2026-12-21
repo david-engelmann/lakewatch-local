@@ -1,0 +1,119 @@
+{
+  "name": "lakewatch-local MITRE ATLAS Coverage",
+  "versions": {
+    "attack": "4.6.0",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "mitre-atlas",
+  "description": "Offline Lakewatch rule coverage across 12 rules (MITRE ATLAS v4.6.0)",
+  "filters": {
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows",
+      "Cloud",
+      "SaaS"
+    ]
+  },
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "AML.T0024",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: agent_unapproved_egress_burst",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "AML.T0040",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: agent_bad_cidr_source",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "AML.T0043",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: agent_payload_truncation_abuse",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "AML.T0051",
+      "score": 2,
+      "color": "#1b7837",
+      "comment": "Covered by: agent_repeated_guardrail_denials, prompt_injection_ignore_instructions",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "AML.T0053",
+      "score": 2,
+      "color": "#1b7837",
+      "comment": "Covered by: mcp_path_traversal_attempt, mcp_shell_privilege_escalation",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "AML.T0054",
+      "score": 2,
+      "color": "#1b7837",
+      "comment": "Covered by: agent_ask_approval_fatigue, agent_policy_error_fail_open",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "AML.T0056",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: prompt_injection_system_prompt_leak",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "AML.T0057",
+      "score": 2,
+      "color": "#1b7837",
+      "comment": "Covered by: coding_agent_git_credential_harvest, coding_agent_secret_exfiltration",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#f7f7f7",
+      "#5aae61",
+      "#1b7837"
+    ],
+    "minValue": 0,
+    "maxValue": 3
+  },
+  "legendItems": [
+    {
+      "label": "Single rule coverage",
+      "color": "#5aae61"
+    },
+    {
+      "label": "Multi-rule defense in depth",
+      "color": "#1b7837"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "mitre_atlas_gaps",
+      "value": ""
+    }
+  ],
+  "showTacticRowBackground": true
+}

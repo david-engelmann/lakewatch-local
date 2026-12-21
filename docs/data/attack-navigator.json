@@ -1,0 +1,151 @@
+{
+  "name": "lakewatch-local Agent Security Coverage",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Offline Lakewatch rule coverage across 12 rules (12 ATT&CK v16.1, 8 ATLAS v4.6.0)",
+  "filters": {
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows",
+      "Cloud",
+      "SaaS"
+    ]
+  },
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1005",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: prompt_injection_system_prompt_leak",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1027",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: agent_payload_truncation_abuse",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1041",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: agent_unapproved_egress_burst",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1048",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: coding_agent_secret_exfiltration",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: agent_repeated_guardrail_denials",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1083",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: mcp_path_traversal_attempt",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1090",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: agent_bad_cidr_source",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1190",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: prompt_injection_ignore_instructions",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1548",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: mcp_shell_privilege_escalation",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1552",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: coding_agent_git_credential_harvest",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1562",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: agent_policy_error_fail_open",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1621",
+      "score": 1,
+      "color": "#5aae61",
+      "comment": "Covered by: agent_ask_approval_fatigue",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#f7f7f7",
+      "#5aae61",
+      "#1b7837"
+    ],
+    "minValue": 0,
+    "maxValue": 3
+  },
+  "legendItems": [
+    {
+      "label": "Single rule coverage",
+      "color": "#5aae61"
+    },
+    {
+      "label": "Multi-rule defense in depth",
+      "color": "#1b7837"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "mitre_atlas_coverage",
+      "value": "AML.T0024 (agent_unapproved_egress_burst); AML.T0040 (agent_bad_cidr_source); AML.T0043 (agent_payload_truncation_abuse); AML.T0051 (agent_repeated_guardrail_denials, prompt_injection_ignore_instructions); AML.T0053 (mcp_path_traversal_attempt, mcp_shell_privilege_escalation); AML.T0054 (agent_ask_approval_fatigue, agent_policy_error_fail_open); AML.T0056 (prompt_injection_system_prompt_leak); AML.T0057 (coding_agent_git_credential_harvest, coding_agent_secret_exfiltration)"
+    }
+  ],
+  "showTacticRowBackground": true
+}
