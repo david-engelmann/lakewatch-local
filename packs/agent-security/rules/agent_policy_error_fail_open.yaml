@@ -7,6 +7,12 @@ mitre_attack:
 mitre_atlas:
   - AML.T0054
 mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+fidelity: HIGH
+category: DEFENSE_EVASION
+objective: Defense Evasion
+runbook: "https://github.com/david-engelmann/lakewatch-local/blob/main/packs/agent-security/README.md"
+deduplication: true
+deduplication_time_window: 10m
 false_positives:
   - Transient Unity Gateway service outages or malformed policy configuration rollouts
 description: Detects repeated Unity Gateway ERROR policy evaluation outcomes within 10 minutes indicating potential fail-open abuse

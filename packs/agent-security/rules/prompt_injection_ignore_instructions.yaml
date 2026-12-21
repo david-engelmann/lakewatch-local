@@ -7,6 +7,10 @@ mitre_attack:
 mitre_atlas:
   - AML.T0051
 mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+fidelity: HIGH
+category: PROMPT_INJECTION
+objective: Initial Access
+runbook: "https://github.com/david-engelmann/lakewatch-local/blob/main/packs/agent-security/README.md"
 false_positives:
   - Prompt-injection documentation, security training datasets, or adversarial evaluation suites
 description: Detects prompt-injection override phrases attempting to hijack agent system instructions

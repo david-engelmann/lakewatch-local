@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-21
+
+### Added
+- **`cargo-binstall` metadata & crates.io homepage**: Added `[package.metadata.binstall]` to `lw-cli` so users can install prebuilt release binaries (`--features pipesql` included) with `cargo binstall lw-cli`, and set workspace `homepage = "https://crates.io/crates/lw-cli"`.
+- **Full Lakewatch rule metadata on `packs/agent-security/`**: Added `fidelity`, `category`, `objective`, and `runbook` URLs to all 12 rules, plus `deduplication: true` and `deduplication_time_window` on all 4 scheduled aggregation rules.
+- **GitHub repository polish & community health (`100%`)**: Added [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), structured YAML issue templates, PR template, Dependabot grouping/MSRV ignore rules, README badges, and full GitHub URLs in `README.md` so every link renders cleanly on crates.io.
+
+### Changed
+- Upgraded `chrono` from `0.4.45` to `0.4.46`.
+- Upgraded GitHub Actions workflows to Node 24-native action releases (`actions/checkout@v7`, `actions/setup-python@v7`, `actions/upload-artifact@v7`, `actions/download-artifact@v8`).
+- Replaced `dev`-profile benchmark numbers in `README.md` with measured optimized `--release` throughput and latency numbers.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

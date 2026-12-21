@@ -140,3 +140,16 @@
 - **Packaging:** `cargo package --workspace --allow-dirty --offline --no-verify` -> **PASS** across all 5 crates at `0.2.0`
 - **Pack Self-Test:** `lakewatch-local test --pack packs/agent-security/ --now 2026-12-10T12:00:00Z` -> **All 12 rules passed in 889.6ms** (`12` ATT&CK `v16.1`, `8` ATLAS `v4.6.0`)
 - **Offline Benchmark (`cargo run --offline --example bench`, unoptimized dev profile, 10,000 events, 5 runs):** `ParserPipeline` 17652.0ms (`567 events/s`), `Streaming SQL` p50 `49.10ms` / p99 `292.35ms` (`alerts=500`), `Scheduled Pipe` p50 `115.88ms` / p99 `202.03ms` (`alerts=5`).
+
+---
+
+## 9. `v0.2.1` Launch-Polish Verification (2026-12-21)
+
+- **Workspace Metadata & Packaging:** `homepage = "https://crates.io/crates/lw-cli"` set across all 5 crates (0 manifest warnings), `[package.metadata.binstall]` added to `lw-cli`, `chrono` bumped `0.4.45 -> 0.4.46`, `cargo package --workspace --allow-dirty --offline --no-verify` -> **PASS**.
+- **Rule Pack Metadata:** Added `fidelity`, `category`, `objective`, and `runbook` to all 12 `packs/agent-security/rules/*.yaml` rules, plus `deduplication: true` and `deduplication_time_window` on the 4 scheduled rules (preserving exact `rule_execution_parity.json` alert counts).
+- **Format / Clippy / Docs / MSRV:** `cargo fmt --all -- --check`, `cargo clippy` (default & `--features pipesql`, `-D warnings`), `cargo doc --workspace --no-deps --offline`, and `cargo +1.94.0 check --workspace --offline` -> **PASS** (0 warnings).
+- **Workspace Tests:** default **57 unit/integration + 4 doc-tests passed**, `--features lw-engine/pipesql,lw-cli/pipesql` **58 unit/integration + 4 doc-tests passed**, 0 failed, 0 ignored.
+- **Release Pack Self-Test:** `cargo run --release --offline --bin lakewatch-local -- test --pack packs/agent-security/ --now 2026-12-10T12:00:00Z` -> **All 12 rules passed in 61.5ms** (`12` ATT&CK `v16.1`, `8` ATLAS `v4.6.0`).
+- **Release Benchmark (`cargo run --release --offline --example bench`, 10,000 events, 5 runs):** `ParserPipeline` `65.8ms` (`152071 events/s`), `Streaming SQL` p50 `1.05ms` / p99 `8.99ms` (`alerts=500`), `Scheduled Pipe` p50 `1.93ms` / p99 `5.35ms` (`alerts=5`).
+- **Supply Chain, Workflows & Leaks:** `cargo deny check`, `cargo deny --all-features check`, `cargo audit` (scanning 1,673 advisories across 363 deps), `actionlint` (with Node 24-native `checkout@v7`, `setup-python@v7`, `upload-artifact@v7`, `download-artifact@v8`), and `scrub_conformance.py --self-test && --check-leaks` (9 paths) -> **PASS**.
+- **GitHub Repository Settings & UI:** Description, homepage (`https://crates.io/crates/lw-cli`), 12 topics, `hasWikiEnabled: false`, Community Health `100%`, custom `1280x640` dark-mode Social preview banner uploaded and visually confirmed, `Private vulnerability reporting`, `Dependency graph`, `Dependabot alerts`, `Dependabot security updates`, `Secret scanning`, and `Push protection` all enabled.

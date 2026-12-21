@@ -6,10 +6,16 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+homepage.workspace = true
 repository.workspace = true
 documentation = "https://docs.rs/lw-cli"
 keywords.workspace = true
 categories.workspace = true
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/lakewatch-local-v{ version }-{ target }{ archive-suffix }"
+bin-dir = "lakewatch-local-v{ version }-{ target }/{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
 
 [features]
 pipesql = ["lw-engine/pipesql"]
@@ -19,10 +25,10 @@ name = "lakewatch-local"
 path = "src/main.rs"
 
 [dependencies]
-lw-parser = { version = "0.2.0", path = "../lw-parser" }
-lw-engine = { version = "0.2.0", path = "../lw-engine" }
-lw-sigma = { version = "0.2.0", path = "../lw-sigma" }
-lw-attack = { version = "0.2.0", path = "../lw-attack" }
+lw-parser = { version = "0.2.1", path = "../lw-parser" }
+lw-engine = { version = "0.2.1", path = "../lw-engine" }
+lw-sigma = { version = "0.2.1", path = "../lw-sigma" }
+lw-attack = { version = "0.2.1", path = "../lw-attack" }
 clap.workspace = true
 clap_complete.workspace = true
 tokio.workspace = true

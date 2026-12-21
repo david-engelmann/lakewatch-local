@@ -32,7 +32,7 @@ fn top_level_help_and_version_document_exit_codes() {
     let ver = Command::new(bin_path()).arg("--version").output().unwrap();
     assert!(ver.status.success());
     let ver_out = String::from_utf8_lossy(&ver.stdout);
-    assert!(ver_out.contains("lakewatch-local 0.2.0"));
+    assert!(ver_out.contains("lakewatch-local 0.2.1"));
 }
 
 #[test]

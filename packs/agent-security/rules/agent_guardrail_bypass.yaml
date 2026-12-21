@@ -7,6 +7,12 @@ mitre_attack:
 mitre_atlas:
   - AML.T0051
 mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+fidelity: HIGH
+category: AI_AGENT_ABUSE
+objective: Execution
+runbook: "https://github.com/david-engelmann/lakewatch-local/blob/main/packs/agent-security/README.md"
+deduplication: true
+deduplication_time_window: 5m
 false_positives:
   - Automated red-team evaluations or synthetic guardrail policy unit tests
 description: Detects an agent principal triggering repeated Unity Gateway DENY verdicts within 5 minutes

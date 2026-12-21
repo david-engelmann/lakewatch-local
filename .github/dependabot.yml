@@ -5,8 +5,27 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    groups:
+      apache-datafusion:
+        patterns:
+          - "datafusion*"
+          - "arrow*"
+          - "parquet*"
+    ignore:
+      # Keep MSRV 1.94.0 compatible; DataFusion 56+ requires rustc 1.95.0+.
+      - dependency-name: "datafusion"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "arrow"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "parquet"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "sha2"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    ignore:
+      # Pinned deliberately to enforce MSRV 1.94.0 in CI.
+      - dependency-name: "dtolnay/rust-toolchain"

@@ -6,6 +6,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+homepage.workspace = true
 repository.workspace = true
 documentation = "https://docs.rs/lw-engine"
 keywords.workspace = true
@@ -15,7 +16,7 @@ categories.workspace = true
 pipesql = ["dep:pipesql-core"]
 
 [dependencies]
-lw-parser = { version = "0.2.0", path = "../lw-parser" }
+lw-parser = { version = "0.2.1", path = "../lw-parser" }
 serde.workspace = true
 serde_json.workspace = true
 serde-saphyr.workspace = true

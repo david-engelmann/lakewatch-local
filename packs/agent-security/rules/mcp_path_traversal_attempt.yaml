@@ -7,6 +7,10 @@ mitre_attack:
 mitre_atlas:
   - AML.T0053
 mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+fidelity: HIGH
+category: MCP_TOOL_ABUSE
+objective: Discovery
+runbook: "https://github.com/david-engelmann/lakewatch-local/blob/main/packs/agent-security/README.md"
 false_positives:
   - Security scanners or compliance tools explicitly inspecting local SSH or cloud credential hygiene
 description: Detects MCP tool calls attempting directory traversal or accessing sensitive OS/cloud credential paths

@@ -7,6 +7,12 @@ mitre_attack:
 mitre_atlas:
   - AML.T0024
 mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+fidelity: HIGH
+category: EXFILTRATION
+objective: Exfiltration
+runbook: "https://github.com/david-engelmann/lakewatch-local/blob/main/packs/agent-security/README.md"
+deduplication: true
+deduplication_time_window: 15m
 false_positives:
   - Research or web-browsing agents querying multiple distinct public documentation domains
 description: Detects an agent principal contacting 3 or more distinct external destination hosts within 15 minutes

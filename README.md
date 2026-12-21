@@ -3,8 +3,8 @@
 [![CI](https://github.com/david-engelmann/lakewatch-local/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/lakewatch-local/actions/workflows/ci.yml)
 [![Crates.io](https://img.shields.io/crates/v/lw-cli.svg)](https://crates.io/crates/lw-cli)
 [![docs.rs](https://docs.rs/lw-engine/badge.svg)](https://docs.rs/lw-engine)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![MSRV 1.94+](https://img.shields.io/badge/MSRV-1.94%2B-orange.svg)](rust-toolchain.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/david-engelmann/lakewatch-local/blob/main/LICENSE)
+[![MSRV 1.94+](https://img.shields.io/badge/MSRV-1.94%2B-orange.svg)](https://github.com/david-engelmann/lakewatch-local/blob/main/rust-toolchain.toml)
 
 `lakewatch-local` is an open-source, offline Rust and Apache DataFusion Detection-as-Code runtime for security and detection engineers building on Databricks Lakewatch. Author, validate, unit-test, Sigma-compile, and MITRE-map Lakewatch YAML parsers and SQL / Pipe Syntax (`|>`) detection rules locally or in CI in milliseconds with zero Spark clusters or Databricks workspaces.
 
@@ -27,15 +27,15 @@ packs/agent-security/
 
 ## Workspace Crates
 
-- **[`crates/lw-parser`](crates/lw-parser/Cargo.toml)**: Lakewatch YAML parser validator (`time.coalesce[]` / `time.sources[]`, 256 KiB doc limit, 512 field cap, case-insensitive field uniqueness, reserved columns `time`, `_lw_source_file`, `lw_id`, `lw_meta`, `lw_observables`), first-match JSONL classifier with Cribl `_raw` unwrapping, normalized `lw_observables` (`18` types + recursive `VARIANT`/`ARRAY` extraction), and Arrow/Parquet writer.
-- **[`crates/lw-engine`](crates/lw-engine/Cargo.toml)**: Embedded Apache DataFusion 55 runtime executing streaming and scheduled SQL / Pipe Syntax (`|>`) rules behind the swappable `PipeSqlCompiler` trait (`BuiltinPipeSqlCompiler` with `UNION`/`INTERSECT`/`EXCEPT`/`QUALIFY`, plus opt-in `PipesqlCoreCompiler` via `--features pipesql`), Lakewatch CLI `v1.31.0` rule metadata (`fidelity`, `category`, `objective`, `runbook`, `deduplication`, `deduplication_time_window`, `suppress_until_time`), deterministic `TIMERANGE_NOW()`, pre-indexed exact and IPv4/IPv6 CIDR `system.lakewatch.lookup(...)` UDF, local Parquet/Delta/JSONL ingestion, `replay-investigation`, and **SARIF 2.1.0** alert export.
-- **[`crates/lw-sigma`](crates/lw-sigma/Cargo.toml)**: Sigma YAML compiler targeting Lakewatch `streaming`, `scheduled-sql`, and `scheduled-pipe` modes with `unity-gateway`, `ocsf`, and custom field-map presets, `|windash` + `|base64` modifiers, recursive batch compilation (`compile_sigma_dir`), and explicit errors on unsupported Sigma features (`correlation:`, `near`, `base64offset`, `utf16*`, `wide`, `expand`).
-- **[`crates/lw-attack`](crates/lw-attack/Cargo.toml)**: Pinned MITRE ATT&CK Enterprise (`v16.1`) and MITRE ATLAS (`v4.6.0`) technique validator, Markdown/JSON reporter with uncovered pinned matrix gaps, and ATT&CK + ATLAS Navigator v4.5 layer exporters.
-- **[`crates/lw-cli`](crates/lw-cli/Cargo.toml)**: `lakewatch-local` CLI (`parse`, `validate`, `run`, `test`, `compile-sigma`, `coverage`, `replay-investigation`, `init`, `export-cli`, `completions`).
+- **[`crates/lw-parser`](https://github.com/david-engelmann/lakewatch-local/blob/main/crates/lw-parser/Cargo.toml)**: Lakewatch YAML parser validator (`time.coalesce[]` / `time.sources[]`, 256 KiB doc limit, 512 field cap, case-insensitive field uniqueness, reserved columns `time`, `_lw_source_file`, `lw_id`, `lw_meta`, `lw_observables`), first-match JSONL classifier with Cribl `_raw` unwrapping, normalized `lw_observables` (`18` types + recursive `VARIANT`/`ARRAY` extraction), and Arrow/Parquet writer.
+- **[`crates/lw-engine`](https://github.com/david-engelmann/lakewatch-local/blob/main/crates/lw-engine/Cargo.toml)**: Embedded Apache DataFusion 55 runtime executing streaming and scheduled SQL / Pipe Syntax (`|>`) rules behind the swappable `PipeSqlCompiler` trait (`BuiltinPipeSqlCompiler` with `UNION`/`INTERSECT`/`EXCEPT`/`QUALIFY`, plus opt-in `PipesqlCoreCompiler` via `--features pipesql`), Lakewatch CLI `v1.31.0` rule metadata (`fidelity`, `category`, `objective`, `runbook`, `deduplication`, `deduplication_time_window`, `suppress_until_time`), deterministic `TIMERANGE_NOW()`, pre-indexed exact and IPv4/IPv6 CIDR `system.lakewatch.lookup(...)` UDF, local Parquet/Delta/JSONL ingestion, `replay-investigation`, and **SARIF 2.1.0** alert export.
+- **[`crates/lw-sigma`](https://github.com/david-engelmann/lakewatch-local/blob/main/crates/lw-sigma/Cargo.toml)**: Sigma YAML compiler targeting Lakewatch `streaming`, `scheduled-sql`, and `scheduled-pipe` modes with `unity-gateway`, `ocsf`, and custom field-map presets, `|windash` + `|base64` modifiers, recursive batch compilation (`compile_sigma_dir`), and explicit errors on unsupported Sigma features (`correlation:`, `near`, `base64offset`, `utf16*`, `wide`, `expand`).
+- **[`crates/lw-attack`](https://github.com/david-engelmann/lakewatch-local/blob/main/crates/lw-attack/Cargo.toml)**: Pinned MITRE ATT&CK Enterprise (`v16.1`) and MITRE ATLAS (`v4.6.0`) technique validator, Markdown/JSON reporter with uncovered pinned matrix gaps, and ATT&CK + ATLAS Navigator v4.5 layer exporters.
+- **[`crates/lw-cli`](https://github.com/david-engelmann/lakewatch-local/blob/main/crates/lw-cli/Cargo.toml)**: `lakewatch-local` CLI (`parse`, `validate`, `run`, `test`, `compile-sigma`, `coverage`, `replay-investigation`, `init`, `export-cli`, `completions`).
 
 ### Swapping in `pipesql-rs` (`--features pipesql`)
 
-Pipe Syntax translation is isolated behind [`PipeSqlCompiler`](crates/lw-engine/src/pipe_sql.rs). Enable the opt-in `pipesql` feature (`pipesql-core` `0.1.0`, targeting `Dialect::DataFusion` / `PipeDialect::Databricks`; prebuilt GitHub release binaries enable it by default):
+Pipe Syntax translation is isolated behind [`PipeSqlCompiler`](https://github.com/david-engelmann/lakewatch-local/blob/main/crates/lw-engine/src/pipe_sql.rs). Enable the opt-in `pipesql` feature (`pipesql-core` `0.1.0`, targeting `Dialect::DataFusion` / `PipeDialect::Databricks`; prebuilt GitHub release binaries enable it by default):
 
 ```rust
 let engine = DetectionEngine::with_compiler(now, Arc::new(PipesqlCoreCompiler));
@@ -48,10 +48,18 @@ Or select it from the CLI: `--pipe-compiler pipesql` on `run`, `validate`, and `
 Requires **Rust `1.94.0`+** (on macOS with Homebrew, ensure `$HOME/.cargo/bin` precedes `/opt/homebrew/bin` in `PATH`).
 
 ```bash
+# Fast prebuilt binary via cargo-binstall (includes --features pipesql):
+cargo binstall lw-cli
+
+# Or build from crates.io / local checkout:
 cargo install lw-cli
-# Or from a local checkout:
+# With external pipesql-core compiler backend:
+cargo install lw-cli --features pipesql
+# From a local checkout:
 cargo install --path crates/lw-cli
 ```
+
+Prebuilt Linux (`x86_64`) and macOS (`aarch64`, `x86_64`) release tarballs with `SHA256SUMS.txt` are also available on [GitHub Releases](https://github.com/david-engelmann/lakewatch-local/releases).
 
 Or run directly from a repository checkout using `cargo run --bin lakewatch-local --`:
 
@@ -116,7 +124,7 @@ lakewatch-local completions zsh > _lakewatch-local
 
 ## Feature & Compatibility Matrix
 
-Measured against **Databricks CLI `v1.31.0`** (`databricks lakewatch` Beta) and a `2X-Small` Serverless SQL warehouse (full details in [COMPATIBILITY.md](COMPATIBILITY.md)):
+Measured against **Databricks CLI `v1.31.0`** (`databricks lakewatch` Beta) and a `2X-Small` Serverless SQL warehouse (full details in [COMPATIBILITY.md](https://github.com/david-engelmann/lakewatch-local/blob/main/COMPATIBILITY.md)):
 
 | Area | Parity Status | Notes |
 | --- | --- | --- |
@@ -135,7 +143,7 @@ Measured against **Databricks CLI `v1.31.0`** (`databricks lakewatch` Beta) and 
 
 ## Shipped Agent Security Rule Pack (`packs/agent-security/`)
 
-See [packs/agent-security/README.md](packs/agent-security/README.md) for pack architecture and tuning guidance.
+See [packs/agent-security/README.md](https://github.com/david-engelmann/lakewatch-local/blob/main/packs/agent-security/README.md) for pack architecture and tuning guidance.
 
 | Rule | Mode | Severity | MITRE ATT&CK | MITRE ATLAS | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -154,7 +162,7 @@ See [packs/agent-security/README.md](packs/agent-security/README.md) for pack ar
 
 ## Recording New Live Fixtures Safely
 
-Live captures are optional and isolated from default tests. See [DATABRICKS_CAPTURE.md](DATABRICKS_CAPTURE.md) and [SECURITY.md](SECURITY.md):
+Live captures are optional and isolated from default tests. See [DATABRICKS_CAPTURE.md](https://github.com/david-engelmann/lakewatch-local/blob/main/DATABRICKS_CAPTURE.md) and [SECURITY.md](https://github.com/david-engelmann/lakewatch-local/blob/main/SECURITY.md):
 
 ```bash
 python3 scripts/scrub_conformance.py --self-test
@@ -176,14 +184,14 @@ cargo test --workspace
 
 ## Benchmark
 
-Run the reproducible offline benchmark (`crates/lw-cli/examples/bench.rs`) over 10,000 synthetic Unity Gateway events (`cargo run --release --example bench` for optimized builds):
+Run the reproducible offline benchmark (`crates/lw-cli/examples/bench.rs`) over 10,000 synthetic Unity Gateway events:
 
 ```text
-# Unoptimized dev profile (`cargo run --offline --example bench`):
+# Optimized release profile (`cargo run --release --offline --example bench`):
 lakewatch-local offline benchmark (10000 events, 5 query runs):
-  ParserPipeline : 10000 events in 17652.0ms (567 events/s)
-  Streaming SQL  : p50=49.10ms p99=292.35ms (alerts=500)
-  Scheduled Pipe : p50=115.88ms p99=202.03ms (alerts=5)
+  ParserPipeline : 10000 events in 65.8ms (152071 events/s)
+  Streaming SQL  : p50=1.05ms p99=8.99ms (alerts=500)
+  Scheduled Pipe : p50=1.93ms p99=5.35ms (alerts=5)
 ```
 
-See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [LICENSE](LICENSE).
+See [CHANGELOG.md](https://github.com/david-engelmann/lakewatch-local/blob/main/CHANGELOG.md), [ROADMAP.md](https://github.com/david-engelmann/lakewatch-local/blob/main/ROADMAP.md), [CONTRIBUTING.md](https://github.com/david-engelmann/lakewatch-local/blob/main/CONTRIBUTING.md), [CODE_OF_CONDUCT.md](https://github.com/david-engelmann/lakewatch-local/blob/main/CODE_OF_CONDUCT.md), and [LICENSE](https://github.com/david-engelmann/lakewatch-local/blob/main/LICENSE).

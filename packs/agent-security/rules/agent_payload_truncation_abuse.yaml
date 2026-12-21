@@ -7,6 +7,10 @@ mitre_attack:
 mitre_atlas:
   - AML.T0043
 mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+fidelity: MEDIUM
+category: DEFENSE_EVASION
+objective: Defense Evasion
+runbook: "https://github.com/david-engelmann/lakewatch-local/blob/main/packs/agent-security/README.md"
 false_positives:
   - Legitimate bulk RAG context retrieval or large repository indexing calls exceeding 3 MiB
 description: Detects oversized (>3 MiB) or truncated Unity Gateway trace payloads that can evade downstream inspection

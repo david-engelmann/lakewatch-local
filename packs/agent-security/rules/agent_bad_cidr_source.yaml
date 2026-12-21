@@ -7,6 +7,10 @@ mitre_attack:
 mitre_atlas:
   - AML.T0040
 mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+fidelity: HIGH
+category: NETWORK_THREAT_INTEL
+objective: Command and Control
+runbook: "https://github.com/david-engelmann/lakewatch-local/blob/main/packs/agent-security/README.md"
 false_positives:
   - Corporate egress proxies or VPN gateways if mistakenly listed in known_bad_cidrs.csv
 description: Detects AI agent trace traffic originating from an IPv4 or IPv6 CIDR in the known_bad_cidrs lookup

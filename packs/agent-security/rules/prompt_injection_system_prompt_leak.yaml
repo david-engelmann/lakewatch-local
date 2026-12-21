@@ -7,6 +7,10 @@ mitre_attack:
 mitre_atlas:
   - AML.T0056
 mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+fidelity: HIGH
+category: PROMPT_INJECTION
+objective: Collection
+runbook: "https://github.com/david-engelmann/lakewatch-local/blob/main/packs/agent-security/README.md"
 false_positives:
   - LLM prompt-engineering tutorials or example templates containing system delimiters
 description: Detects model responses leaking internal system prompt delimiters or meta-instructions

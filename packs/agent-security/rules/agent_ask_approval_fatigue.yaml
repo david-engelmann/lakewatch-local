@@ -7,6 +7,12 @@ mitre_attack:
 mitre_atlas:
   - AML.T0054
 mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+fidelity: MEDIUM
+category: AI_AGENT_ABUSE
+objective: Credential Access
+runbook: "https://github.com/david-engelmann/lakewatch-local/blob/main/packs/agent-security/README.md"
+deduplication: true
+deduplication_time_window: 10m
 false_positives:
   - Interactive batch deployment workflows requiring multiple human-in-the-loop approvals
 description: Detects an agent principal triggering repeated Unity Gateway ASK approval prompts within 10 minutes

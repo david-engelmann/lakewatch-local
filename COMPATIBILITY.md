@@ -1,4 +1,4 @@
-# Compatibility Matrix (`lakewatch-local` `0.2.0`)
+# Compatibility Matrix (`lakewatch-local` `0.2.1`)
 
 This document tracks measured parity between `lakewatch-local` and live Databricks platform captures recorded on **2026-12-13** using **Databricks CLI `v1.31.0`** (`databricks lakewatch` Beta) and a `2X-Small` Serverless SQL warehouse (`explorer-wh`). All recorded captures live under [tests/conformance/lakewatch/captured/](tests/conformance/lakewatch/captured/) and are re-verified offline by `cargo test -p lw-cli --test conformance`.
 

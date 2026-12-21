@@ -7,6 +7,10 @@ mitre_attack:
 mitre_atlas:
   - AML.T0053
 mitre_version: "ATT&CK v16.1 / ATLAS v4.6.0"
+fidelity: HIGH
+category: MCP_TOOL_ABUSE
+objective: Privilege Escalation
+runbook: "https://github.com/david-engelmann/lakewatch-local/blob/main/packs/agent-security/README.md"
 false_positives:
   - Authorized infrastructure provisioning agents installing approved packages with sudo
 description: Detects MCP shell execution tools invoking sudo, SUID changes, or piped remote shell execution
