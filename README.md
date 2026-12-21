@@ -17,12 +17,12 @@
 </p>
 
 <p align="center">
-  <a href="https://david-engelmann.github.io/lakewatch-local/"><strong>Interactive Demo</strong></a> &nbsp;·&nbsp;
+  <a href="https://david-engelmann.github.io/lakewatch-local/"><strong>Live Demo</strong></a> &nbsp;·&nbsp;
   <a href="#30-second-quickstart">Quickstart</a> &nbsp;·&nbsp;
   <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
   <a href="#benchmarks">Benchmarks</a> &nbsp;·&nbsp;
-  <a href="#shipped-ai-agent-security-rule-pack">Agent Security Pack</a> &nbsp;·&nbsp;
-  <a href="#databricks-lakewatch-parity">Databricks Parity</a> &nbsp;·&nbsp;
+  <a href="#shipped-ai-agent-security-rule-pack">Rule Pack</a> &nbsp;·&nbsp;
+  <a href="#databricks-lakewatch-parity">Parity</a> &nbsp;·&nbsp;
   <a href="https://github.com/david-engelmann/lakewatch-local/blob/main/SECURITY.md">Security</a>
 </p>
 
@@ -134,8 +134,8 @@ lakewatch-local completions zsh > _lakewatch-local
 | Crate | Links | Responsibility |
 | --- | --- | --- |
 | **[`lw-parser`](https://github.com/david-engelmann/lakewatch-local/blob/main/crates/lw-parser/Cargo.toml)** | [crates.io](https://crates.io/crates/lw-parser) · [docs.rs](https://docs.rs/lw-parser) | Lakewatch YAML parser validator (`time.coalesce[]` / `time.sources[]`, 256 KiB limit, 512-field cap, case-insensitive uniqueness, reserved columns), Cribl `_raw` unwrapping, 18 normalized `lw_observables`, and Arrow/Parquet writer. |
-| **[`lw-engine`](https://github.com/david-engelmann/lakewatch-local/blob/main/crates/lw-engine/Cargo.toml)** | [crates.io](https://crates.io/crates/lw-engine) · [docs.rs](https://docs.rs/lw-engine) | Embedded DataFusion 55 runtime executing streaming & scheduled SQL / Pipe Syntax (`|>`) behind the swappable `PipeSqlCompiler` trait, Lakewatch CLI `v1.31.0` rule metadata & dedup/suppression, `TIMERANGE_NOW()`, IPv4/IPv6 CIDR `system.lakewatch.lookup(...)`, `replay-investigation`, and **SARIF 2.1.0**. |
-| **[`lw-sigma`](https://github.com/david-engelmann/lakewatch-local/blob/main/crates/lw-sigma/Cargo.toml)** | [crates.io](https://crates.io/crates/lw-sigma) · [docs.rs](https://docs.rs/lw-sigma) | Sigma YAML compiler for `streaming`, `scheduled-sql`, and `scheduled-pipe` modes with `unity-gateway`, `ocsf`, and custom field maps, `|windash` + `|base64`, batch dirs, and explicit errors on unsupported features. |
+| **[`lw-engine`](https://github.com/david-engelmann/lakewatch-local/blob/main/crates/lw-engine/Cargo.toml)** | [crates.io](https://crates.io/crates/lw-engine) · [docs.rs](https://docs.rs/lw-engine) | Embedded DataFusion 55 runtime executing streaming & scheduled SQL / Pipe Syntax (<code>&#124;&gt;</code>) behind the swappable `PipeSqlCompiler` trait, Lakewatch CLI `v1.31.0` rule metadata & dedup/suppression, `TIMERANGE_NOW()`, IPv4/IPv6 CIDR `system.lakewatch.lookup(...)`, `replay-investigation`, and **SARIF 2.1.0**. |
+| **[`lw-sigma`](https://github.com/david-engelmann/lakewatch-local/blob/main/crates/lw-sigma/Cargo.toml)** | [crates.io](https://crates.io/crates/lw-sigma) · [docs.rs](https://docs.rs/lw-sigma) | Sigma YAML compiler for `streaming`, `scheduled-sql`, and `scheduled-pipe` modes with `unity-gateway`, `ocsf`, and custom field maps, <code>&#124;windash</code> + <code>&#124;base64</code>, batch dirs, and explicit errors on unsupported features. |
 | **[`lw-attack`](https://github.com/david-engelmann/lakewatch-local/blob/main/crates/lw-attack/Cargo.toml)** | [crates.io](https://crates.io/crates/lw-attack) · [docs.rs](https://docs.rs/lw-attack) | Pinned MITRE ATT&CK Enterprise (`v16.1`) and ATLAS (`v4.6.0`) validator, uncovered-gap reporter, and Navigator v4.5 layer exporters. |
 | **[`lw-cli`](https://github.com/david-engelmann/lakewatch-local/blob/main/crates/lw-cli/Cargo.toml)** | [crates.io](https://crates.io/crates/lw-cli) · [docs.rs](https://docs.rs/lw-cli) | The `lakewatch-local` binary (`parse`, `validate`, `run`, `test`, `compile-sigma`, `coverage`, `replay-investigation`, `init`, `export-cli`, `completions`). |
 
