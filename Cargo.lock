@@ -2673,9 +2673,9 @@ checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "pipesql-core"
-version = "0.2.0"
+version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "80282d906af02188aca723677e9a3ead9219d9a8cdba94a3d2aeb5644aab1bd3"
+checksum = "33770faac216b0bbf50297bb47e4caca7bac3db0cbde965e01d717dc41605eed"
 dependencies = [
  "miette",
  "serde",
