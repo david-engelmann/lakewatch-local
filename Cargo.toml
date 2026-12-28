@@ -9,11 +9,11 @@ members = [
 ]
 
 [workspace.package]
-version = "0.2.2"
+version = "0.2.3"
 edition = "2021"
 rust-version = "1.94.0"
 license = "MIT"
-homepage = "https://crates.io/crates/lw-cli"
+homepage = "https://david-engelmann.github.io/lakewatch-local/"
 repository = "https://github.com/david-engelmann/lakewatch-local"
 documentation = "https://docs.rs/lw-parser"
 keywords = ["databricks", "lakewatch", "siem", "datafusion", "sigma"]

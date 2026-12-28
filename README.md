@@ -35,7 +35,7 @@
 </p>
 
 <p align="center">
-  <sub>Real <code>lakewatch-local v0.2.2</code> output running 100% offline. <a href="https://david-engelmann.github.io/lakewatch-local/"><strong>Open the interactive Rule Playground, Sigma Compiler &amp; MITRE Matrix →</strong></a></sub>
+  <sub>Real <code>lakewatch-local v0.2.3</code> output running 100% offline. <a href="https://david-engelmann.github.io/lakewatch-local/"><strong>Open the interactive Rule Playground, Sigma Compiler &amp; MITRE Matrix →</strong></a></sub>
 </p>
 
 ---
@@ -142,7 +142,7 @@ lakewatch-local completions zsh > _lakewatch-local
 <details>
 <summary><strong>Swapping in <code>pipesql-rs</code> (<code>--features pipesql</code>)</strong></summary>
 
-Pipe Syntax translation is isolated behind [`PipeSqlCompiler`](https://github.com/david-engelmann/lakewatch-local/blob/main/crates/lw-engine/src/pipe_sql.rs). Enable the opt-in `pipesql` feature (`pipesql-core` `0.2.0`, targeting `Dialect::DataFusion` / `PipeDialect::Databricks`; prebuilt GitHub release binaries enable it by default):
+Pipe Syntax translation is isolated behind [`PipeSqlCompiler`](https://github.com/david-engelmann/lakewatch-local/blob/main/crates/lw-engine/src/pipe_sql.rs). Enable the opt-in `pipesql` feature (`pipesql-core` `0.2.2`, targeting `Dialect::DataFusion` / `PipeDialect::Databricks`; prebuilt GitHub release binaries enable it by default):
 
 ```rust
 let engine = DetectionEngine::with_compiler(now, Arc::new(PipesqlCoreCompiler));

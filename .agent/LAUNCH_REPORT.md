@@ -169,3 +169,14 @@
 - **Format / Clippy / Docs / MSRV / Packaging:** `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --offline -- -D warnings`, `cargo clippy --workspace --features lw-engine/pipesql,lw-cli/pipesql --all-targets --offline -- -D warnings`, `cargo doc --workspace --no-deps --offline`, `cargo +1.94.0 check --workspace --offline`, and `cargo package --workspace --allow-dirty --offline --no-verify` (all 5 crates) -> **PASS** (0 warnings).
 - **Workspace Tests:** default **57 unit/integration + 4 doc-tests passed**, `--features lw-engine/pipesql,lw-cli/pipesql` **58 unit/integration + 4 doc-tests passed**, 0 failed, 0 ignored.
 - **Secret Leak Check:** `python3 scripts/scrub_conformance.py --self-test && python3 scripts/scrub_conformance.py --check-leaks tests/conformance/lakewatch packs/agent-security README.md SECURITY.md CHANGELOG.md COMPATIBILITY.md .github .agent/LAUNCH_REPORT.md` -> **PASS** across 8 paths.
+
+---
+
+## 11. `v0.2.3` Launch Polish, Dependabot Sync & crates.io README Refresh (2026-12-28)
+
+- **GitHub Release Notes Polished:** Applied full release notes to `v0.2.1` (1,973 chars) and `v0.2.2` (2,113 chars), both carrying Linux `x86_64` and macOS `aarch64`/`x86_64` tarballs plus `SHA256SUMS.txt`.
+- **Flagship README, Visual Assets & Interactive Demo Synced:** Updated workspace `homepage` to `https://david-engelmann.github.io/lakewatch-local/`, rebuilt `lakewatch-local 0.2.3 --release`, and regenerated `docs/data/` and `assets/` (`hero-banner.png`, `demo.gif` showing all 12 rules passing in `67.6ms`, `architecture.svg`, `benchmarks.svg`, `mitre-heatmap.svg`). Visually verified `hero-banner.png` and `demo_frame_1.png`.
+- **GitHub Actions & Dependency Upgrades (Superseding Dependabot PRs `#14`–`#20`):**
+  - Actions: `github/codeql-action` `v3 -> v4`, `actions/attest-build-provenance` `v2 -> v4`, `actions/configure-pages` `v5 -> v6`, `actions/upload-pages-artifact` `v3 -> v5`, `actions/deploy-pages` `v4 -> v5` (`actionlint` -> **PASS** across all 4 workflows).
+  - Crates: `thiserror` `2.0.21 -> 2.0.27`, opt-in `pipesql-core` `0.2.0 -> 0.2.2`, `tokio` `1.55.0 -> 1.55.1`, `serde-saphyr` `3.1.0 -> 3.2.0`, `uuid` `1.29.3 -> 1.30.0`, `flate2` `1.1.11 -> 1.2.0`, `zstd` `0.14.5 -> 0.14.6` (`363` dependencies).
+- **Local Verification:** `cargo +1.94.0 check --workspace --offline`, `cargo fmt --all -- --check`, `cargo clippy` (default & `--features pipesql`, `-D warnings`), `cargo doc --workspace --no-deps --offline`, `cargo test` (default & `--features pipesql`, 0 failed, 0 ignored), `cargo package --workspace --allow-dirty --offline --no-verify` (all 5 crates at `0.2.3`), `cargo deny check` (default & `--all-features`), `cargo audit` (1,695 advisories scanned across 363 deps), and `scrub_conformance.py --self-test && --check-leaks` (10 paths) -> **PASS**.

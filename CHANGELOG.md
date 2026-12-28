@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-28
+
+### Added
+- **Flagship README, visual assets & interactive GitHub Pages demo**: Published `hero-banner.png`, real `demo.gif` terminal showcase, `architecture.svg`, `benchmarks.svg`, and `mitre-heatmap.svg`, plus the live interactive Rule Playground, Sigma-to-Pipe compiler, and MITRE ATT&CK/ATLAS explorer at <https://david-engelmann.github.io/lakewatch-local/>.
+
+### Changed
+- **Sync flagship README & demo homepage to crates.io**: Pointed workspace `homepage` to `https://david-engelmann.github.io/lakewatch-local/` and updated published README metadata across all 5 crates.
+- **GitHub Actions upgrades**: Upgraded `github/codeql-action` (`v3 -> v4`), `actions/attest-build-provenance` (`v2 -> v4`), `actions/configure-pages` (`v5 -> v6`), `actions/upload-pages-artifact` (`v3 -> v5`), and `actions/deploy-pages` (`v4 -> v5`).
+- **Dependency updates**: Updated `thiserror` (`2.0.21 -> 2.0.27`), opt-in `pipesql-core` (`0.2.0 -> 0.2.2`), `tokio` (`1.55.0 -> 1.55.1`), `serde-saphyr` (`3.1.0 -> 3.2.0`), `uuid` (`1.29.3 -> 1.30.0`), and compatible lockfile patch releases within MSRV `1.94.0`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Security
