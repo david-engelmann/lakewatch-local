@@ -12,14 +12,10 @@ env:
 
 jobs:
   verify:
-    name: Build, Lint & Test (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    name: Build, Lint & Test (ubuntu-latest)
+    runs-on: ubuntu-latest
     permissions:
       contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable

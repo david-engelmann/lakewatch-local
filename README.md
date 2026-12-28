@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://david-engelmann.github.io/lakewatch-local/"><img src="https://img.shields.io/badge/Live_Demo-Interactive_Playground-F97316?style=flat-square&logo=githubpages&logoColor=white" alt="Live Demo"></a>
+  <a href="https://lakewatch.localhouse.dev/"><img src="https://img.shields.io/badge/Live_Demo-lakewatch.localhouse.dev-F97316?style=flat-square&logo=cloudflare&logoColor=white" alt="Live Demo"></a>
   <a href="https://github.com/david-engelmann/lakewatch-local/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/david-engelmann/lakewatch-local/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
   <a href="https://github.com/david-engelmann/lakewatch-local/actions/workflows/security.yml"><img src="https://img.shields.io/github/actions/workflow/status/david-engelmann/lakewatch-local/security.yml?branch=main&style=flat-square&label=Security" alt="Security"></a>
   <a href="https://crates.io/crates/lw-cli"><img src="https://img.shields.io/crates/v/lw-cli?style=flat-square&color=38BDF8" alt="Crates.io"></a>
@@ -17,25 +17,26 @@
 </p>
 
 <p align="center">
-  <a href="https://david-engelmann.github.io/lakewatch-local/"><strong>Live Demo</strong></a> &nbsp;·&nbsp;
+  <a href="https://lakewatch.localhouse.dev/"><strong>Live Demo</strong></a> &nbsp;·&nbsp;
   <a href="#30-second-quickstart">Quickstart</a> &nbsp;·&nbsp;
   <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
   <a href="#benchmarks">Benchmarks</a> &nbsp;·&nbsp;
   <a href="#shipped-ai-agent-security-rule-pack">Rule Pack</a> &nbsp;·&nbsp;
   <a href="#databricks-lakewatch-parity">Parity</a> &nbsp;·&nbsp;
+  <a href="https://localhouse.dev">localhouse.dev</a> &nbsp;·&nbsp;
   <a href="https://github.com/david-engelmann/lakewatch-local/blob/main/SECURITY.md">Security</a>
 </p>
 
 ---
 
 <p align="center">
-  <a href="https://david-engelmann.github.io/lakewatch-local/">
+  <a href="https://lakewatch.localhouse.dev/">
     <img src="https://raw.githubusercontent.com/david-engelmann/lakewatch-local/main/assets/demo.gif" alt="lakewatch-local terminal demo: testing 12 rules, compiling Sigma to Pipe Syntax, and emitting SARIF 2.1.0" width="92%">
   </a>
 </p>
 
 <p align="center">
-  <sub>Real <code>lakewatch-local v0.2.3</code> output running 100% offline. <a href="https://david-engelmann.github.io/lakewatch-local/"><strong>Open the interactive Rule Playground, Sigma Compiler &amp; MITRE Matrix →</strong></a></sub>
+  <sub>Real <code>lakewatch-local v0.2.3</code> output running 100% offline. <a href="https://lakewatch.localhouse.dev/"><strong>Open the interactive Rule Playground, Sigma Compiler &amp; MITRE Matrix →</strong></a></sub>
 </p>
 
 ---
@@ -57,7 +58,10 @@
 Requires **Rust `1.94.0`+** if building from source (on macOS with Homebrew, ensure `$HOME/.cargo/bin` precedes `/opt/homebrew/bin` in `PATH`).
 
 ```bash
-# Fast prebuilt binary via cargo-binstall (includes --features pipesql):
+# Fast SHA-256 verified prebuilt binary (Linux x86_64, macOS arm64/x86_64):
+curl -fsSL https://get.localhouse.dev/lakewatch | sh
+
+# Or via cargo-binstall (includes --features pipesql):
 cargo binstall lw-cli
 
 # Or install from crates.io:
@@ -235,6 +239,17 @@ cargo test --workspace
 ```
 
 </details>
+
+---
+
+## Part of [localhouse.dev](https://localhouse.dev)
+
+*LocalStack for the Modern Lakehouse* — offline-first Rust tools for testing Databricks, Delta Lake, and Iceberg pipelines in CI with zero cloud credentials:
+
+- [`zerobus-local`](https://zerobus.localhouse.dev) ([GitHub](https://github.com/david-engelmann/zerobus-local)) — Wire-compatible Databricks Zerobus Ingest daemon landing ACID Delta Lake tables.
+- [`pipesql-rs`](https://pipesql.localhouse.dev) ([GitHub](https://github.com/david-engelmann/pipesql-rs)) — Databricks SQL &amp; GoogleSQL Pipe Syntax (`|>`) compiler, formatter, DataFusion runner &amp; live WASM playground.
+- [`opensharing-rs`](https://opensharing.localhouse.dev) ([GitHub](https://github.com/david-engelmann/opensharing-rs)) — Native Rust OpenSharing v2 &amp; Delta Sharing server, async Arrow client, and CLI.
+- [`icegauge`](https://icegauge.localhouse.dev) ([GitHub](https://github.com/david-engelmann/icegauge)) — Multi-engine Apache Iceberg REST conformance suite and token-scrubbing VCR replay proxy.
 
 ---
 
